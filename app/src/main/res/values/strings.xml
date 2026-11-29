@@ -367,4 +367,12 @@
     <string name="notif_dnd_permission_title">Rahatsız Etmeyin İzni Gerekli</string>
     <string name="notif_dnd_permission_msg">Namaz vakitlerinde telefonu otomatik sessize alabilmek için ayarlar ekranından Hilalim uygulamasına izin vermelisiniz.</string>
     <string name="notif_dnd_go_settings">Ayarlara Git</string>
+
+        <!-- Tahircan Etap 1 -->
+    <string name="qibla_mode_compass">Pusula</string>
+    <string name="qibla_mode_map">Harita</string>
+    <string name="qibla_recenter_map">Konumuma Odaklan</string>
+    <string name="qibla_map_hint">Bulunduğunuz binayı yaklaştırıp altın kıble çizgisinin yönüne doğru dönün.</string>
+    <string name="qibla_user_marker">Konumunuz</string>
+    <string name="qibla_kaaba_marker">Kabe (Mekke)</string>
 </resources>

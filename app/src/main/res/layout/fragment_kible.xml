@@ -78,18 +78,50 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Mode Switcher: Pusula | Harita -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggle_qibla_mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:checkedButton="@id/btn_mode_compass"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_qibla_location"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mode_compass"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="@string/qibla_mode_compass"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_explore_24" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mode_map"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="@string/qibla_mode_map"
+            android:textAllCaps="false"
+            app:icon="@drawable/ic_location_rounded" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
     <!-- Compass Visualization Card -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/compass_card"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginHorizontal="20dp"
-        android:layout_marginVertical="12dp"
+        android:layout_marginVertical="10dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
         app:cardCornerRadius="28dp"
         app:cardElevation="3dp"
         app:layout_constraintBottom_toTopOf="@id/calibration_card"
-        app:layout_constraintTop_toBottomOf="@id/card_qibla_location"
+        app:layout_constraintTop_toBottomOf="@id/toggle_qibla_mode"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -99,7 +131,6 @@
             android:layout_height="match_parent"
             android:padding="12dp">
 
-            <!-- Fixed Top Alignment Marker -->
             <View
                 android:id="@+id/view_top_marker"
                 android:layout_width="14dp"
@@ -110,7 +141,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Rotating Compass Dial -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/compass_area"
                 android:layout_width="260dp"
@@ -141,7 +171,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Cardinal Points -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -190,7 +219,6 @@
                     app:layout_constraintStart_toStartOf="@id/outer_circle"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Qibla Needle -->
                 <ImageView
                     android:id="@+id/qibla_indicator"
                     android:layout_width="112dp"
@@ -203,7 +231,6 @@
                     app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Degree & Alignment Status -->
             <LinearLayout
                 android:id="@+id/status_container"
                 android:layout_width="wrap_content"
@@ -236,7 +263,61 @@
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
 
+    <!-- Map Qibla Card (Shown in Map Mode) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/map_card"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="12dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="3dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toggle_qibla_mode"
+        app:strokeColor="@color/card_stroke"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/qibla_map"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toTopOf="@id/txt_map_hint"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_recenter_map"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:contentDescription="@string/qibla_recenter_map"
+                android:src="@drawable/ic_location_rounded"
+                app:backgroundTint="@color/gold"
+                app:fabSize="mini"
+                app:layout_constraintBottom_toBottomOf="@id/qibla_map"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:tint="@color/deep_charcoal" />
+
+            <TextView
+                android:id="@+id/txt_map_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/colorSurfaceContainer"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="@string/qibla_map_hint"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.google.android.material.card.MaterialCardView>
 

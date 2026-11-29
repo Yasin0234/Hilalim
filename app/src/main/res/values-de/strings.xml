@@ -347,4 +347,11 @@
     <string name="notif_dnd_permission_title">Bitte-nicht-stören-Berechtigung nötig</string>
     <string name="notif_dnd_permission_msg">Bitte erteilen Sie Hilalim in den Einstellungen die Berechtigung für Bitte nicht stören.</string>
     <string name="notif_dnd_go_settings">Einstellungen</string>
+        <!-- Tahircan Etap 1 -->
+    <string name="qibla_mode_compass">Kompass</string>
+    <string name="qibla_mode_map">Karte</string>
+    <string name="qibla_recenter_map">Standort zentrieren</string>
+    <string name="qibla_map_hint">Zoomen Sie auf Ihr Gebäude und richten Sie sich nach der goldenen Qibla-Linie aus.</string>
+    <string name="qibla_user_marker">Ihr Standort</string>
+    <string name="qibla_kaaba_marker">Kaaba (Mekka)</string>
 </resources>

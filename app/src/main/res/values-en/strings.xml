@@ -347,4 +347,12 @@
     <string name="notif_dnd_permission_title">Do Not Disturb Access Needed</string>
     <string name="notif_dnd_permission_msg">Please grant Do Not Disturb access to Hilalim in settings to mute your phone automatically during prayer times.</string>
     <string name="notif_dnd_go_settings">Open Settings</string>
+
+        <!-- Tahircan Etap 1 -->
+    <string name="qibla_mode_compass">Compass</string>
+    <string name="qibla_mode_map">Map</string>
+    <string name="qibla_recenter_map">Center on Location</string>
+    <string name="qibla_map_hint">Zoom into your building and face along the gold Qibla line.</string>
+    <string name="qibla_user_marker">Your Location</string>
+    <string name="qibla_kaaba_marker">Kaaba (Makkah)</string>
 </resources>

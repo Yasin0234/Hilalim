@@ -347,4 +347,12 @@
     <string name="notif_dnd_permission_title">مطلوب إذن عدم الإزعاج</string>
     <string name="notif_dnd_permission_msg">يرجى منح تطبيق هلالي إذن الوصول إلى عدم الإزعاج من الإعدادات لكتم الصوت تلقائياً.</string>
     <string name="notif_dnd_go_settings">الانتقال إلى الإعدادات</string>
+
+        <!-- Tahircan Etap 1 -->
+    <string name="qibla_mode_compass">البوصلة</string>
+    <string name="qibla_mode_map">الخريطة</string>
+    <string name="qibla_recenter_map">توسيط الموقع</string>
+    <string name="qibla_map_hint">كبّر الخريطة على مبناك واتجه نحو خط القبلة الذهبي.</string>
+    <string name="qibla_user_marker">موقعك</string>
+    <string name="qibla_kaaba_marker">الكعبة المشرفة (مكة)</string>
 </resources>
