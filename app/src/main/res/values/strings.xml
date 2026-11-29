@@ -375,4 +375,34 @@
     <string name="qibla_map_hint">Bulunduğunuz binayı yaklaştırıp altın kıble çizgisinin yönüne doğru dönün.</string>
     <string name="qibla_user_marker">Konumunuz</string>
     <string name="qibla_kaaba_marker">Kabe (Mekke)</string>
+
+    <!-- Tahircan Etap 2 -->
+    <string name="mosques_title">Yakınımdaki Camiler</string>
+    <string name="mosques_radius_info">3 km yarıçapındaki camiler mesafeye göre listelenir.</string>
+    <string name="mosques_open_all_maps">Google Haritalar\'da Gör</string>
+    <string name="mosques_load_error">Yakındaki camiler yüklenemedi. Google Haritalar\'ı kullanabilirsiniz.</string>
+    <string name="mosques_empty">Yakında kayıtlı cami bulunamadı.</string>
+    <string name="mosque_default_name">Cami</string>
+    <string name="mosques_walk_format">Tahmini ~%d dk yürüme</string>
+
+    <!-- Tahircan Etap 3 -->
+    <string name="guide_tab_prayers">Namaz Rehberi</string>
+    <string name="guide_tab_abdest">Abdest &amp; Temizlik</string>
+    <string name="guide_tab_special">Özel Namazlar</string>
+
+    <!-- Tahircan Etap 4 -->
+    <string name="zekat_tab_zekat">Zekat</string>
+    <string name="zekat_tab_fitre">Fitre &amp; Fidye</string>
+    <string name="zekat_forex_hint">Döviz Karşılığı (TL)</string>
+    <string name="zekat_silver_hint">Gümüş (Gram)</string>
+    <string name="silver_price_per_gram">Gram Gümüş (TL)</string>
+    <string name="zekat_trade_goods_hint">Ticari Mal / Hisse (TL)</string>
+    <string name="zekat_debts_hint">Düşülecek Borçlar (TL)</string>
+    <string name="zekat_result_initial">Hesaplamak için bilgileri girip butona dokunun.</string>
+    <string name="zekat_detailed_result_eligible">Net Varlık: %.2f TL\nNisap Sınırı: %.2f TL\nVerilecek Zekat (%%2.5): %.2f TL</string>
+    <string name="zekat_detailed_result_below">Net Varlık: %.2f TL\nVarlığınız Nisap sınırının (%.2f TL) altındadır. Zekat düşmez.</string>
+    <string name="fitre_person_count_hint">Kişi Sayısı</string>
+    <string name="fitre_days_hint">Gün Sayısı (Fitre için 1)</string>
+    <string name="fitre_amount_hint">Kişi Başı Günlük Tutar (TL)</string>
+    <string name="fitre_result_format">Toplam Fitre / Fidye: %.2f TL</string>
 </resources>

@@ -354,4 +354,34 @@
     <string name="qibla_map_hint">Zoomen Sie auf Ihr Gebäude und richten Sie sich nach der goldenen Qibla-Linie aus.</string>
     <string name="qibla_user_marker">Ihr Standort</string>
     <string name="qibla_kaaba_marker">Kaaba (Mekka)</string>
+
+    <!-- Tahircan Etap 2 -->
+    <string name="mosques_title">Moscheen in der Nähe</string>
+    <string name="mosques_radius_info">Moscheen im Umkreis von 3 km nach Entfernung sortiert.</string>
+    <string name="mosques_open_all_maps">Auf Google Maps ansehen</string>
+    <string name="mosques_load_error">Moscheen konnten nicht geladen werden. Nutzen Sie Google Maps.</string>
+    <string name="mosques_empty">Keine Moscheen in der Nähe gefunden.</string>
+    <string name="mosque_default_name">Moschee</string>
+    <string name="mosques_walk_format">Ca. ~%d Min. zu Fuß</string>
+
+    <!-- Tahircan Etap 3 -->
+    <string name="guide_tab_prayers">Gebetsführer</string>
+    <string name="guide_tab_abdest">Wudu &amp; Reinheit</string>
+    <string name="guide_tab_special">Besondere Gebete</string>
+
+    <!-- Tahircan Etap 4 -->
+    <string name="zekat_tab_zekat">Zakat</string>
+    <string name="zekat_tab_fitre">Fitr &amp; Fidyah</string>
+    <string name="zekat_forex_hint">Fremdwährung (TL)</string>
+    <string name="zekat_silver_hint">Silber (Gramm)</string>
+    <string name="silver_price_per_gram">Silberpreis/g (TL)</string>
+    <string name="zekat_trade_goods_hint">Handelswaren / Aktien (TL)</string>
+    <string name="zekat_debts_hint">Abzugsfähige Schulden (TL)</string>
+    <string name="zekat_result_initial">Werte eingeben und auf Berechnen tippen.</string>
+    <string name="zekat_detailed_result_eligible">Nettovermögen: %.2f TL\nNisab-Grenze: %.2f TL\nFällige Zakat (2,5%%): %.2f TL</string>
+    <string name="zekat_detailed_result_below">Nettovermögen: %.2f TL\nIhr Vermögen liegt unter dem Nisab (%.2f TL). Keine Zakat fällig.</string>
+    <string name="fitre_person_count_hint">Anzahl Personen</string>
+    <string name="fitre_days_hint">Anzahl Tage (1 für Fitr)</string>
+    <string name="fitre_amount_hint">Tagesbetrag pro Person (TL)</string>
+    <string name="fitre_result_format">Gesamt Fitr / Fidyah: %.2f TL</string>
 </resources>

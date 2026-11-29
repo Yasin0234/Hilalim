@@ -265,21 +265,8 @@ public class HomeFragment extends Fragment {
     }
 
     private void openNearestMosquesOnMap() {
-        if (getContext() == null) return;
-        try {
-            Uri gmmIntentUri = Uri.parse("geo:0,0?q=cami");
-            Intent mapIntent = new Intent(Intent.ACTION_VIEW, gmmIntentUri);
-            mapIntent.setPackage("com.google.android.apps.maps");
-            if (mapIntent.resolveActivity(requireActivity().getPackageManager()) != null) {
-                startActivity(mapIntent);
-            } else {
-                Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/cami/"));
-                startActivity(webIntent);
-            }
-        } catch (Exception e) {
-            Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/cami/"));
-            startActivity(webIntent);
-        }
+        if (getActivity() == null) return;
+        startActivity(new Intent(getActivity(), YakinCamilerActivity.class));
     }
 
     private void loadCachedData() {

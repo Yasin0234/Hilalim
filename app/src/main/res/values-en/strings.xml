@@ -355,4 +355,34 @@
     <string name="qibla_map_hint">Zoom into your building and face along the gold Qibla line.</string>
     <string name="qibla_user_marker">Your Location</string>
     <string name="qibla_kaaba_marker">Kaaba (Makkah)</string>
+
+    <!-- Tahircan Etap 2 -->
+    <string name="mosques_title">Nearby Mosques</string>
+    <string name="mosques_radius_info">Mosques within 3 km sorted by distance.</string>
+    <string name="mosques_open_all_maps">View on Google Maps</string>
+    <string name="mosques_load_error">Could not load nearby mosques. You can open Google Maps.</string>
+    <string name="mosques_empty">No mosques found nearby.</string>
+    <string name="mosque_default_name">Mosque</string>
+    <string name="mosques_walk_format">Approx. ~%d min walk</string>
+
+    <!-- Tahircan Etap 3 -->
+    <string name="guide_tab_prayers">Prayer Guide</string>
+    <string name="guide_tab_abdest">Wudu &amp; Purity</string>
+    <string name="guide_tab_special">Special Prayers</string>
+
+    <!-- Tahircan Etap 4 -->
+    <string name="zekat_tab_zekat">Zakat</string>
+    <string name="zekat_tab_fitre">Fitr &amp; Fidyah</string>
+    <string name="zekat_forex_hint">Foreign Currency (TL)</string>
+    <string name="zekat_silver_hint">Silver (Grams)</string>
+    <string name="silver_price_per_gram">Silver Price/g (TL)</string>
+    <string name="zekat_trade_goods_hint">Trade Goods / Stocks (TL)</string>
+    <string name="zekat_debts_hint">Deductible Debts (TL)</string>
+    <string name="zekat_result_initial">Enter your values and tap Calculate.</string>
+    <string name="zekat_detailed_result_eligible">Net Wealth: %.2f TL\nNisab Threshold: %.2f TL\nZakat Due (2.5%%): %.2f TL</string>
+    <string name="zekat_detailed_result_below">Net Wealth: %.2f TL\nYour net wealth is below Nisab (%.2f TL). No Zakat due.</string>
+    <string name="fitre_person_count_hint">Number of People</string>
+    <string name="fitre_days_hint">Number of Days (1 for Fitr)</string>
+    <string name="fitre_amount_hint">Daily Amount per Person (TL)</string>
+    <string name="fitre_result_format">Total Fitr / Fidyah: %.2f TL</string>
 </resources>

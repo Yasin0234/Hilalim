@@ -1,0 +1,62 @@
+[
+  {
+    "id": "abdest",
+    "title": "Abdest Nasıl Alınır?",
+    "subtitle": "Farzları, Sünnetleri ve 10 Adımda Alınışı",
+    "icon": "info",
+    "sections": [
+      {
+        "heading": "Abdestin Farzları (4 Farz)",
+        "posture": "",
+        "arabic": "",
+        "body": "1. Yüzü bir kez yıkamak.\n2. Elleri dirseklerle beraber bir kez yıkamak.\n3. Başın en az dörtte birini mesh etmek.\n4. Ayakları topuk kemikleriyle beraber bir kez yıkamak."
+      },
+      {
+        "heading": "Adım Adım Abdestin Alınışı",
+        "posture": "",
+        "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ",
+        "body": "1. Niyet edilir ve Besmele çekilir.\n2. Eller bileklere kadar üç kez yıkanır, parmak araları hilallenir.\n3. Sağ avuç ile ağza üç kez su alınıp çalkalanır.\n4. Sağ avuç ile buruna üç kez su çekilip sol elle temizlenir.\n5. Yüz, alın saç bitiminden çene altına ve kulak yumuşaklarına kadar üç kez yıkanır.\n6. Önce sağ kol, sonra sol kol dirseklerle beraber üç kez yıkanır.\n7. Islak ellerle başın tamamı bir kez mesh edilir.\n8. Serçe parmaklarla kulak içi, başparmaklarla kulak arkası mesh edilir; ellerin dışıyla ense mesh edilir.\n9. Önce sağ ayak, sonra sol ayak topuklarla beraber üç kez yıkanır."
+      },
+      {
+        "heading": "Abdesti Bozan Başlıca Durumlar",
+        "posture": "",
+        "arabic": "",
+        "body": "• Tuvalet ihtiyacını gidermek veya yel çıkmak.\n• Vücudun herhangi bir yerinden kan, irin veya sarı su akması.\n• Ağız dolusu kusmak.\n• Uyumak (yan yatarak veya yaslanarak), bayılmak.\n• Namazda yanındakilerin duyacağı şekilde gülmek."
+      }
+    ]
+  },
+  {
+    "id": "gusul",
+    "title": "Gusül (Boy) Abdesti",
+    "subtitle": "3 Farzı ve Sünnete Uygun Alınışı",
+    "icon": "info",
+    "sections": [
+      {
+        "heading": "Guslün Farzları (3 Farz)",
+        "posture": "",
+        "arabic": "",
+        "body": "1. Ağza su verip boğaza kadar çalkalamak (Mazmaza).\n2. Buruna genize kadar su çekmek (İstinşak).\n3. Vücutta iğne ucu kadar kuru yer kalmayacak şekilde baştan ayağa yıkanmak."
+      },
+      {
+        "heading": "Sünnete Uygun Gusül Sırası",
+        "posture": "",
+        "arabic": "",
+        "body": "1. Besmele ve niyet: \"Niyet ettim Allah rızası için gusül abdesti almaya.\"\n2. Eller ve vücuttaki necaset (varsa) yıkanır.\n3. Normal namaz abdesti alınır (su birikiyorsa ayaklar en sona bırakılır).\n4. Önce başa, sonra sağ omuza, ardından sol omuza üçer kez su dökülüp bütün vücut ovularak yıkanır."
+      }
+    ]
+  },
+  {
+    "id": "teyemmum",
+    "title": "Teyemmüm Nasıl Alınır?",
+    "subtitle": "Su Bulunmadığında veya Kullanılamadığında",
+    "icon": "info",
+    "sections": [
+      {
+        "heading": "Teyemmümün Farzları ve Alınışı",
+        "posture": "",
+        "arabic": "",
+        "body": "Farzları: 1) Niyet etmek. 2) İki darbe ile yüzü ve kolları mesh etmek.\n\nAlınışı:\n1. Temiz toprak, taş, kum veya kireç cinsinden temiz bir yüzeye niyet ederek eller vurulur, fazla toz silkelenir ve yüz mesh edilir.\n2. Eller tekrar temiz toprağa vurulur, sol elin içiyle sağ kol dirsekle beraber, sağ elin içiyle sol kol dirsekle beraber mesh edilir."
+      }
+    ]
+  }
+]

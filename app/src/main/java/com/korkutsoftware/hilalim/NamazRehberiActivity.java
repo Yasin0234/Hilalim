@@ -16,6 +16,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
@@ -28,6 +29,11 @@ import java.util.concurrent.Executors;
 
 public class NamazRehberiActivity extends BaseActivity {
 
+    private final List<GuideCategory> allPrayerCategories = new ArrayList<>();
+    private final List<GuideCategory> abdestCategories = new ArrayList<>();
+    private CategoryAdapter adapter;
+    private String currentAssetFile = "namaz_rehberi.json";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -36,23 +42,51 @@ public class NamazRehberiActivity extends BaseActivity {
         applySystemBarInsets(findViewById(android.R.id.content));
 
         findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-
         setupPostureCards();
 
         RecyclerView rv = findViewById(R.id.rv_guide);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        CategoryAdapter adapter = new CategoryAdapter(new ArrayList<>());
+        adapter = new CategoryAdapter(new ArrayList<>());
         rv.setAdapter(adapter);
+
+        Chip chipPrayers = findViewById(R.id.chip_guide_fard);
+        Chip chipAbdest = findViewById(R.id.chip_guide_abdest);
+        Chip chipSpecial = findViewById(R.id.chip_guide_special);
+
+        if (chipPrayers != null) chipPrayers.setOnClickListener(v -> showTab("fard"));
+        if (chipAbdest != null) chipAbdest.setOnClickListener(v -> showTab("abdest"));
+        if (chipSpecial != null) chipSpecial.setOnClickListener(v -> showTab("special"));
 
         Handler mainHandler = new Handler(Looper.getMainLooper());
         Executors.newSingleThreadExecutor().execute(() -> {
-            List<GuideCategory> categories = loadCategories();
+            List<GuideCategory> prayers = loadCategoriesFrom("namaz_rehberi.json");
+            List<GuideCategory> abdest = loadCategoriesFrom("abdest_rehberi.json");
             mainHandler.post(() -> {
-                if (!isFinishing() && !isDestroyed() && categories != null) {
-                    adapter.setItems(categories);
-                }
+                if (isFinishing() || isDestroyed()) return;
+                if (prayers != null) allPrayerCategories.addAll(prayers);
+                if (abdest != null) abdestCategories.addAll(abdest);
+                showTab("fard");
             });
         });
+    }
+
+    private void showTab(String tab) {
+        if ("abdest".equals(tab)) {
+            currentAssetFile = "abdest_rehberi.json";
+            adapter.setItems(abdestCategories);
+            return;
+        }
+        currentAssetFile = "namaz_rehberi.json";
+        List<GuideCategory> filtered = new ArrayList<>();
+        for (GuideCategory c : allPrayerCategories) {
+            boolean isSpecial = "special".equals(c.category);
+            if ("special".equals(tab) && isSpecial) {
+                filtered.add(c);
+            } else if ("fard".equals(tab) && !isSpecial) {
+                filtered.add(c);
+            }
+        }
+        adapter.setItems(filtered);
     }
 
     private void setupPostureCards() {
@@ -62,21 +96,18 @@ public class NamazRehberiActivity extends BaseActivity {
                         "Kıbleye karşı ayaklar 4 parmak açık şekilde dik durulur. İftitah tekbirinde erkekler başparmakları kulak memesine, kadınlar omuz hizasına kaldırır; ardından erkekler göbek altında, kadınlar göğüs üstünde bağlar.",
                         R.drawable.img_posture_kiyam
                 ));
-
         findViewById(R.id.card_posture_ruku).setOnClickListener(v ->
                 showPostureDialog(
                         getString(R.string.posture_ruku),
                         "\"Allahü ekber\" diyerek eğilinir. Eller dizlere konur, sırt ve baş aynı hizada tutulur. En az bir tesbih süresi durulup 3 kez \"Sübhâne rabbiyel-azîm\" denir.",
                         R.drawable.img_posture_ruku
                 ));
-
         findViewById(R.id.card_posture_secde).setOnClickListener(v ->
                 showPostureDialog(
                         getString(R.string.posture_secde),
                         "Önce dizler, sonra eller, ardından alın ve burun yere konur. 3 kez \"Sübhâne rabbiyel-a'lâ\" denir. Erkekler dirsekleri yerden ve yanlardan uzak, kadınlar vücuda yakın tutar.",
                         R.drawable.img_posture_secde
                 ));
-
         findViewById(R.id.card_posture_kade).setOnClickListener(v ->
                 showPostureDialog(
                         getString(R.string.posture_kade),
@@ -100,8 +131,8 @@ public class NamazRehberiActivity extends BaseActivity {
                 .show();
     }
 
-    private List<GuideCategory> loadCategories() {
-        try (InputStream is = getAssets().open("namaz_rehberi.json")) {
+    private List<GuideCategory> loadCategoriesFrom(String assetName) {
+        try (InputStream is = getAssets().open(assetName)) {
             int size = is.available();
             byte[] buffer = new byte[size];
             int offset = 0;
@@ -120,6 +151,7 @@ public class NamazRehberiActivity extends BaseActivity {
 
     private static class GuideCategory {
         String id;
+        String category;
         String title;
         String subtitle;
         String icon;
@@ -134,7 +166,7 @@ public class NamazRehberiActivity extends BaseActivity {
 
         void setItems(List<GuideCategory> newItems) {
             items.clear();
-            items.addAll(newItems);
+            if (newItems != null) items.addAll(newItems);
             notifyDataSetChanged();
         }
 
@@ -156,6 +188,7 @@ public class NamazRehberiActivity extends BaseActivity {
                 intent.putExtra("category_id", item.id);
                 intent.putExtra("category_title", item.title);
                 intent.putExtra("category_subtitle", item.subtitle);
+                intent.putExtra(NamazDetailActivity.EXTRA_ASSET_FILE, currentAssetFile);
                 startActivity(intent);
             });
         }
@@ -163,22 +196,14 @@ public class NamazRehberiActivity extends BaseActivity {
         private int resolveCategoryIcon(String iconKey) {
             if (iconKey == null) return R.drawable.ic_mosque;
             switch (iconKey) {
-                case "imsak":
-                    return R.drawable.ic_imsak;
-                case "ogle":
-                    return R.drawable.ic_ogle;
-                case "ikindi":
-                    return R.drawable.ic_ikindi;
-                case "aksam":
-                    return R.drawable.ic_aksam;
-                case "yatsi":
-                    return R.drawable.ic_yatsi;
-                case "quran":
-                    return R.drawable.ic_book;
-                case "info":
-                    return R.drawable.ic_info_rounded;
-                default:
-                    return R.drawable.ic_mosque;
+                case "imsak": return R.drawable.ic_imsak;
+                case "ogle": return R.drawable.ic_ogle;
+                case "ikindi": return R.drawable.ic_ikindi;
+                case "aksam": return R.drawable.ic_aksam;
+                case "yatsi": return R.drawable.ic_yatsi;
+                case "quran": return R.drawable.ic_book;
+                case "info": return R.drawable.ic_info_rounded;
+                default: return R.drawable.ic_mosque;
             }
         }
 

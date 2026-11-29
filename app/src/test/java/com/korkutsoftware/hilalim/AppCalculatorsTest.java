@@ -82,4 +82,32 @@ public class AppCalculatorsTest {
         assertEquals(-18, AppCalculators.computeDaysUntilTurkishDate("2 Mart 2026", base));
         assertEquals(Integer.MIN_VALUE, AppCalculators.computeDaysUntilTurkishDate("invalid", base));
     }
+
+    @Test
+    public void detailedZekat_subtractsDebtsBeforeNisapCheck() {
+        AppCalculators.DetailedZekatResult below = AppCalculators.calculateDetailedZekat(
+                200000, 0, 50, 3000, 0, 38, 0, 120000);
+        assertFalse(below.isEligible);
+        assertEquals(0.0, below.zekatAmount, 0.01);
+
+        AppCalculators.DetailedZekatResult eligible = AppCalculators.calculateDetailedZekat(
+                250000, 50000, 50, 3000, 0, 38, 50000, 100000);
+        assertTrue(eligible.isEligible);
+        assertEquals(400000.0, eligible.netWealth, 0.01);
+        assertEquals(10000.0, eligible.zekatAmount, 0.01);
+    }
+
+    @Test
+    public void fitreFidye_multipliesPersonsDaysAndAmount() {
+        assertEquals(720.0, AppCalculators.calculateFitreFidye(4, 1, 180.0), 0.01);
+        assertEquals(0.0, AppCalculators.calculateFitreFidye(0, 5, 180.0), 0.01);
+    }
+
+    @Test
+    public void distanceMeters_andWalkingTime_areReasonable() {
+        double dist = AppCalculators.calculateDistanceMeters(41.0082, 28.9784, 41.0160, 28.9640);
+        assertTrue(dist > 1200.0 && dist < 1700.0);
+        assertEquals(5, AppCalculators.estimateWalkingMinutes(400.0));
+        assertEquals(1, AppCalculators.estimateWalkingMinutes(20.0));
+    }
 }

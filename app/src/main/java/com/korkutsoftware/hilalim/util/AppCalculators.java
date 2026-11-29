@@ -173,4 +173,86 @@ public final class AppCalculators {
             default: return -1;
         }
     }
+
+    public static final double NISAP_SILVER_GRAMS = 595.0;
+    public static final double EARTH_RADIUS_METERS = 6_371_000.0;
+
+    public static class DetailedZekatResult {
+        public final double grossWealth;
+        public final double debts;
+        public final double netWealth;
+        public final double nisapThreshold;
+        public final double zekatAmount;
+        public final boolean isEligible;
+
+        public DetailedZekatResult(double grossWealth, double debts, double netWealth,
+                                   double nisapThreshold, double zekatAmount, boolean isEligible) {
+            this.grossWealth = grossWealth;
+            this.debts = debts;
+            this.netWealth = netWealth;
+            this.nisapThreshold = nisapThreshold;
+            this.zekatAmount = zekatAmount;
+            this.isEligible = isEligible;
+        }
+    }
+
+    /**
+     * Nakit, döviz, altın, gümüş ve ticari mallardan borçları düşerek zekat hesaplar.
+     * Diyanet standardı: 80.18 gr altın nisabı (altın fiyatı 0 ise gümüş nisabı).
+     */
+    public static DetailedZekatResult calculateDetailedZekat(
+            double cash,
+            double forexTl,
+            double goldGrams,
+            double goldPricePerGram,
+            double silverGrams,
+            double silverPricePerGram,
+            double tradeGoods,
+            double debts) {
+
+        double gross = Math.max(0.0, cash)
+                + Math.max(0.0, forexTl)
+                + (Math.max(0.0, goldGrams) * Math.max(0.0, goldPricePerGram))
+                + (Math.max(0.0, silverGrams) * Math.max(0.0, silverPricePerGram))
+                + Math.max(0.0, tradeGoods);
+        double cleanDebts = Math.max(0.0, debts);
+        double net = Math.max(0.0, gross - cleanDebts);
+
+        double nisapThreshold = goldPricePerGram > 0
+                ? NISAP_GOLD_GRAMS * goldPricePerGram
+                : NISAP_SILVER_GRAMS * Math.max(0.0, silverPricePerGram);
+
+        boolean eligible = nisapThreshold > 0 && net >= nisapThreshold;
+        double zekat = eligible ? net * ZEKAT_RATE : 0.0;
+        return new DetailedZekatResult(gross, cleanDebts, net, nisapThreshold, zekat, eligible);
+    }
+
+    /**
+     * Fitre veya Fidye tutarını (kişi x gün x birim tutar) hesaplar.
+     */
+    public static double calculateFitreFidye(int personCount, int days, double amountPerPerson) {
+        if (personCount <= 0 || days <= 0 || amountPerPerson <= 0) return 0.0;
+        return personCount * days * amountPerPerson;
+    }
+
+    /**
+     * İki koordinat arasındaki kuş uçuşu mesafeyi metre cinsinden hesaplar (Haversine).
+     */
+    public static double calculateDistanceMeters(double lat1, double lng1, double lat2, double lng2) {
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLng = Math.toRadians(lng2 - lng1);
+        double a = Math.sin(dLat / 2.0) * Math.sin(dLat / 2.0)
+                + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
+                * Math.sin(dLng / 2.0) * Math.sin(dLng / 2.0);
+        double c = 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
+        return EARTH_RADIUS_METERS * c;
+    }
+
+    /**
+     * Ortalama 80 m/dk yürüme hızına göre tahmini dakika döner (en az 1 dk).
+     */
+    public static int estimateWalkingMinutes(double distanceMeters) {
+        if (distanceMeters <= 0) return 1;
+        return Math.max(1, (int) Math.round(distanceMeters / 80.0));
+    }
 }

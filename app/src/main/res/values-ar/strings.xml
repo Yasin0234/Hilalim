@@ -355,4 +355,34 @@
     <string name="qibla_map_hint">كبّر الخريطة على مبناك واتجه نحو خط القبلة الذهبي.</string>
     <string name="qibla_user_marker">موقعك</string>
     <string name="qibla_kaaba_marker">الكعبة المشرفة (مكة)</string>
+
+    <!-- Tahircan Etap 2 -->
+    <string name="mosques_title">المساجد القريبة</string>
+    <string name="mosques_radius_info">المساجد ضمن نطاق ٣ كم مرتبة حسب المسافة.</string>
+    <string name="mosques_open_all_maps">عرض على خرائط Google</string>
+    <string name="mosques_load_error">تعذر تحميل المساجد القريبة. يمكنك استخدام خرائط Google.</string>
+    <string name="mosques_empty">لم يتم العثور على مساجد قريبة.</string>
+    <string name="mosque_default_name">مسجد</string>
+    <string name="mosques_walk_format">حوالي ~%d دقيقة سيراً</string>
+
+    <!-- Tahircan Etap 3 -->
+    <string name="guide_tab_prayers">دليل الصلاة</string>
+    <string name="guide_tab_abdest">الوضوء والطهارة</string>
+    <string name="guide_tab_special">صلوات خاصة</string>
+
+    <!-- Tahircan Etap 4 -->
+    <string name="zekat_tab_zekat">الزكاة</string>
+    <string name="zekat_tab_fitre">زكاة الفطر والفدية</string>
+    <string name="zekat_forex_hint">العملات الأجنبية (TL)</string>
+    <string name="zekat_silver_hint">الفضة (غرام)</string>
+    <string name="silver_price_per_gram">سعر غرام الفضة (TL)</string>
+    <string name="zekat_trade_goods_hint">عروض التجارة / الأسهم (TL)</string>
+    <string name="zekat_debts_hint">الديون المستحقة للخصم (TL)</string>
+    <string name="zekat_result_initial">أدخل القيم ثم اضغط على احسب.</string>
+    <string name="zekat_detailed_result_eligible">صافي الثروة: %.2f TL\nحد النصاب: %.2f TL\nالزكاة الواجبة (٢٫٥%%): %.2f TL</string>
+    <string name="zekat_detailed_result_below">صافي الثروة: %.2f TL\nثروتك أقل من النصاب (%.2f TL). لا تجب الزكاة.</string>
+    <string name="fitre_person_count_hint">عدد الأشخاص</string>
+    <string name="fitre_days_hint">عدد الأيام (١ لزكاة الفطر)</string>
+    <string name="fitre_amount_hint">المبلغ اليومي للشخص (TL)</string>
+    <string name="fitre_result_format">إجمالي الفطر / الفدية: %.2f TL</string>
 </resources>

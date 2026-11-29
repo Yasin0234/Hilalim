@@ -300,5 +300,80 @@
         "body": "Abdestin bozulması, konuşmak, yemek-içmek, kıbleden yön değiştirmek, kahkaha ile gülmek ve çok hareket etmek (amel-i kesir)."
       }
     ]
+  },
+  {
+    "id": "cuma",
+    "category": "special",
+    "title": "Cuma Namazı",
+    "subtitle": "16 Rekât (4 İlk Sünnet + 2 Farz + 4 Son Sünnet + ...)",
+    "icon": "ogle",
+    "sections": [
+      {
+        "heading": "Cuma Namazının Yapısı",
+        "posture": "kiyam",
+        "arabic": "",
+        "body": "• 4 rekât ilk sünnet (öğle sünneti gibi).\n• Hutbe dinlenir.\n• Cemaatle 2 rekât farz kılınır.\n• 4 rekât son sünnet kılınır."
+      }
+    ]
+  },
+  {
+    "id": "teravih",
+    "category": "special",
+    "title": "Teravih Namazı",
+    "subtitle": "20 Rekât • Ramazan Geceleri Sünneti",
+    "icon": "yatsi",
+    "sections": [
+      {
+        "heading": "Kılınışı",
+        "posture": "kiyam",
+        "arabic": "",
+        "body": "Yatsı namazından sonra vitirden önce 2'şer veya 4'er rekâtlar halinde 20 rekât olarak kılınır. Her 4 rekâtta kısa tesbih veya salavat ile dinlenilir."
+      }
+    ]
+  },
+  {
+    "id": "bayram",
+    "category": "special",
+    "title": "Bayram Namazı",
+    "subtitle": "2 Rekât • Vacip (Zevaid Tekbirli)",
+    "icon": "gunes",
+    "sections": [
+      {
+        "heading": "Bayram Namazı Tekbirleri",
+        "posture": "kiyam",
+        "arabic": "اَللّٰهُ أَكْبَرُ",
+        "body": "1. Rekât: İftitah tekbiri + Sübhaneke, ardından 3 zevaid tekbiri (ilk ikisinde eller yanlara bırakılır, üçüncüde bağlanır), sonra Fatiha + Sure.\n2. Rekât: Fatiha + Sure okunur, rükûya eğilmeden önce 3 zevaid tekbiri alınır ve 4. tekbirle rükûya gidilir."
+      }
+    ]
+  },
+  {
+    "id": "cenaze",
+    "category": "special",
+    "title": "Cenaze Namazı",
+    "subtitle": "Farz-ı Kifâye • Rükû ve Secdesiz 4 Tekbir",
+    "icon": "info",
+    "sections": [
+      {
+        "heading": "4 Tekbir Sırası",
+        "posture": "kiyam",
+        "arabic": "",
+        "body": "1. Tekbir: Sübhaneke (\"ve celle senâük\" eklenerek) okunur.\n2. Tekbir: Allâhümme Salli ve Allâhümme Bârik okunur.\n3. Tekbir: Cenaze duası (bilmeyenler Rabbenâ âtinâ veya Fatiha'yı dua niyetiyle) okunur.\n4. Tekbir: Eller yanlara bırakılıp sağa ve sola selam verilir."
+      }
+    ]
+  },
+  {
+    "id": "seferi",
+    "category": "special",
+    "title": "Seferi (Yolcu) Namazı",
+    "subtitle": "90 km Üzeri Yolculukta Kasr Hükmü",
+    "icon": "info",
+    "sections": [
+      {
+        "heading": "Yolculukta Kısaltma",
+        "posture": "kiyam",
+        "arabic": "",
+        "body": "90 km (yaklaşık 18 saatlik yürüyüş) mesafeye 15 günden az kalmak üzere yola çıkan kişi 4 rekâtlı farzları (Öğle, İkindi, Yatsı) 2 rekât olarak kılar. Sabah (2) ve Akşam (3) farzları ile Vitir (3) değişmez."
+      }
+    ]
   }
 ]

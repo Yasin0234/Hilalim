@@ -26,6 +26,9 @@ import java.util.concurrent.Executors;
 
 public class NamazDetailActivity extends BaseActivity {
 
+    public static final String EXTRA_ASSET_FILE = "extra_asset_file";
+    private String assetFile = "namaz_rehberi.json";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,6 +41,10 @@ public class NamazDetailActivity extends BaseActivity {
         String categoryId = getIntent().getStringExtra("category_id");
         String title = getIntent().getStringExtra("category_title");
         String subtitle = getIntent().getStringExtra("category_subtitle");
+        String extraFile = getIntent().getStringExtra(EXTRA_ASSET_FILE);
+        if (extraFile != null && !extraFile.isEmpty()) {
+            assetFile = extraFile;
+        }
 
         TextView txtTitle = findViewById(R.id.txt_detail_title);
         TextView txtSubtitle = findViewById(R.id.txt_detail_subtitle);
@@ -62,7 +69,7 @@ public class NamazDetailActivity extends BaseActivity {
 
     private List<Section> loadSections(String categoryId) {
         if (categoryId == null) return new ArrayList<>();
-        try (InputStream is = getAssets().open("namaz_rehberi.json")) {
+        try (InputStream is = getAssets().open(assetFile)) {
             int size = is.available();
             byte[] buffer = new byte[size];
             int offset = 0;
@@ -143,16 +150,11 @@ public class NamazDetailActivity extends BaseActivity {
         private int resolvePostureDrawable(String posture) {
             if (posture == null) return 0;
             switch (posture) {
-                case "kiyam":
-                    return R.drawable.img_posture_kiyam;
-                case "ruku":
-                    return R.drawable.img_posture_ruku;
-                case "secde":
-                    return R.drawable.img_posture_secde;
-                case "kade":
-                    return R.drawable.img_posture_kade;
-                default:
-                    return 0;
+                case "kiyam": return R.drawable.img_posture_kiyam;
+                case "ruku": return R.drawable.img_posture_ruku;
+                case "secde": return R.drawable.img_posture_secde;
+                case "kade": return R.drawable.img_posture_kade;
+                default: return 0;
             }
         }
 
