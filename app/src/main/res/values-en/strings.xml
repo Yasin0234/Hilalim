@@ -385,4 +385,5 @@
     <string name="fitre_days_hint">Number of Days (1 for Fitr)</string>
     <string name="fitre_amount_hint">Daily Amount per Person (TL)</string>
     <string name="fitre_result_format">Total Fitr / Fidyah: %.2f TL</string>
+    <string name="ad_label">Ad</string>
 </resources>

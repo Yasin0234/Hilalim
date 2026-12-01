@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.google.android.gms.ads.AdError;
 import com.google.android.gms.ads.AdListener;
@@ -19,47 +20,95 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.RequestConfiguration;
 import com.google.android.gms.ads.interstitial.InterstitialAd;
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.korkutsoftware.hilalim.BuildConfig;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AdManager {
 
-    private static final long INTERSTITIAL_COOLDOWN_MS = 90_000L;
-    private static boolean isInitialized = false;
+    private static final long INTERSTITIAL_COOLDOWN_MS = 120_000L;
+    private static boolean isInitializing = false;
+    private static boolean isSdkInitialized = false;
+    private static final List<Runnable> pendingInitCallbacks = new ArrayList<>();
     private static InterstitialAd interstitialAd = null;
     private static boolean isLoadingInterstitial = false;
     private static long lastInterstitialShownMs = 0L;
 
     public static void init(@NonNull Context context) {
-        if (isInitialized) return;
-        isInitialized = true;
+        init(context, null);
+    }
+
+    private static void init(@NonNull Context context, @Nullable Runnable onReady) {
+        if (isSdkInitialized) {
+            if (onReady != null) {
+                onReady.run();
+            }
+            return;
+        }
+        if (onReady != null) {
+            pendingInitCallbacks.add(onReady);
+        }
+        if (isInitializing) return;
+        isInitializing = true;
+        if (lastInterstitialShownMs == 0L) {
+            lastInterstitialShownMs = System.currentTimeMillis();
+        }
         try {
             Context appContext = context.getApplicationContext();
+            // Families Policy: configure child-directed treatment, under-age consent,
+            // and G-rated ad content BEFORE initializing MobileAds or loading any ad.
+            RequestConfiguration requestConfiguration = MobileAds.getRequestConfiguration()
+                    .toBuilder()
+                    .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE)
+                    .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE)
+                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_G)
+                    .build();
+            MobileAds.setRequestConfiguration(requestConfiguration);
+
             MobileAds.initialize(appContext, initializationStatus ->
-                    new Handler(Looper.getMainLooper()).post(() -> preloadInterstitial(appContext))
+                    new Handler(Looper.getMainLooper()).post(() -> {
+                        isSdkInitialized = true;
+                        isInitializing = false;
+                        List<Runnable> callbacks = new ArrayList<>(pendingInitCallbacks);
+                        pendingInitCallbacks.clear();
+                        for (Runnable callback : callbacks) {
+                            callback.run();
+                        }
+                        preloadInterstitial(appContext);
+                    })
             );
         } catch (Throwable ignored) {
+            isInitializing = false;
+            pendingInitCallbacks.clear();
         }
     }
 
     public static AdView loadBanner(@NonNull Activity activity, @NonNull FrameLayout container) {
+        return loadBanner(activity, container, container);
+    }
+
+    public static AdView loadBanner(@NonNull Activity activity, @NonNull View visibilityTarget, @NonNull FrameLayout container) {
         try {
-            init(activity);
             AdView adView = new AdView(activity);
             adView.setAdUnitId(BuildConfig.ADMOB_BANNER_ID);
             adView.setAdSize(getAdaptiveBannerSize(activity));
 
-            container.setVisibility(View.GONE);
+            visibilityTarget.setVisibility(View.GONE);
             adView.setAdListener(new AdListener() {
                 @Override
                 public void onAdLoaded() {
-                    container.setVisibility(View.VISIBLE);
+                    if (!activity.isFinishing() && !activity.isDestroyed()) {
+                        visibilityTarget.setVisibility(View.VISIBLE);
+                    }
                 }
 
                 @Override
                 public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
-                    container.setVisibility(View.GONE);
+                    visibilityTarget.setVisibility(View.GONE);
                 }
             });
 
@@ -69,7 +118,11 @@ public class AdManager {
                     ViewGroup.LayoutParams.WRAP_CONTENT
             ));
 
-            adView.loadAd(new AdRequest.Builder().build());
+            init(activity, () -> {
+                if (!activity.isFinishing() && !activity.isDestroyed()) {
+                    adView.loadAd(new AdRequest.Builder().build());
+                }
+            });
             return adView;
         } catch (Throwable ignored) {
             return null;
@@ -84,7 +137,7 @@ public class AdManager {
     }
 
     public static void preloadInterstitial(@NonNull Context context) {
-        if (interstitialAd != null || isLoadingInterstitial) return;
+        if (!isSdkInitialized || interstitialAd != null || isLoadingInterstitial) return;
         isLoadingInterstitial = true;
 
         try {
@@ -113,8 +166,11 @@ public class AdManager {
     }
 
     public static void showInterstitialIfReady(@NonNull Activity activity, @NonNull Runnable onProceed) {
+        if (activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
         long now = System.currentTimeMillis();
-        if (interstitialAd == null || (now - lastInterstitialShownMs) < INTERSTITIAL_COOLDOWN_MS) {
+        if (!isSdkInitialized || interstitialAd == null || (now - lastInterstitialShownMs) < INTERSTITIAL_COOLDOWN_MS) {
             preloadInterstitial(activity);
             onProceed.run();
             return;

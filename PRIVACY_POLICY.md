@@ -43,8 +43,9 @@ Hilalim Ezan Vakti, temel işlevlerini yerine getirebilmek için sınırlı mikt
 
 Hilalim Ezan Vakti, kişisel verilerinizi hiçbir koşulda satmaz, kiralamaz veya pazarlama amacıyla üçüncü taraf şirketlerle paylaşmaz.
 
-Uygulama içinde yalnızca aşağıdaki standart altyapı hizmetleri kullanılabilir:
-- **Google Play Hizmetleri (Google Play Services / Location API):** Cihazınızın konumunu güvenli ve hızlı bir şekilde tespit etmek amacıyla Google servisleri kullanılır. Google'ın privacy politikasına [Google Privacy Policy](https://policies.google.com/privacy) adresinden ulaşabilirsiniz.
+Uygulama içinde yalnızca aşağıdaki standart altyapı ve reklam hizmetleri kullanılabilir:
+- **Google Play Hizmetleri (Google Play Services / Location API):** Cihazınızın konumunu güvenli ve hızlı bir şekilde tespit etmek amacıyla Google servisleri kullanılır. Google'ın gizlilik politikasına [Google Privacy Policy](https://policies.google.com/privacy) adresinden ulaşabilirsiniz.
+- **Google AdMob (Aile Politikası Uyumlu, Kişiselleştirilmemiş Reklamlar):** Uygulama içinde Google Play Aileler İçin İçerik Üretici Onaylı Reklam SDK'sı (Google Mobile Ads SDK) kullanılır. Tüm reklam istekleri çocuklara yönelik (`tagForChildDirectedTreatment`) ve genel izleyici (`G` içerik derecelendirmesi) modunda gönderilir; Reklam Kimliği (`AD_ID`) toplanmaz ve kişiselleştirilmiş/ilgi alanına dayalı reklamcılık yapılmaz.
 
 ---
 

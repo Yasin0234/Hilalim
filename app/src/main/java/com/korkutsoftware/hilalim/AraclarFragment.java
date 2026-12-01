@@ -62,7 +62,9 @@ public class AraclarFragment extends Fragment {
         });
 
         view.findViewById(R.id.card_zikirmatik).setOnClickListener(v -> {
-            openToolWithAd(ZikirmatikActivity.class);
+            if (getActivity() != null) {
+                startActivity(new Intent(getActivity(), ZikirmatikActivity.class));
+            }
         });
 
         view.findViewById(R.id.card_zekat).setOnClickListener(v -> {
@@ -90,7 +92,9 @@ public class AraclarFragment extends Fragment {
         }
 
         view.findViewById(R.id.card_namaz_rehberi).setOnClickListener(v -> {
-            openToolWithAd(NamazRehberiActivity.class);
+            if (getActivity() != null) {
+                startActivity(new Intent(getActivity(), NamazRehberiActivity.class));
+            }
         });
 
         View cardDualar = view.findViewById(R.id.card_dualar);
@@ -100,7 +104,11 @@ public class AraclarFragment extends Fragment {
 
         View cardNotifications = view.findViewById(R.id.card_notifications);
         if (cardNotifications != null) {
-            cardNotifications.setOnClickListener(v -> openToolWithAd(NotificationSettingsActivity.class));
+            cardNotifications.setOnClickListener(v -> {
+                if (getActivity() != null) {
+                    startActivity(new Intent(getActivity(), NotificationSettingsActivity.class));
+                }
+            });
         }
 
         View cardNamazTakip = view.findViewById(R.id.card_namaz_takip);

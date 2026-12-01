@@ -21,7 +21,7 @@ Namaz vakitleri, vakit bildirimleri, kıble pusulası, Zikirmatik ve Kur'an okum
 
 **Hilalim Ezan Vakti – İslami Yoldaşınız**
 
-Hilalim Ezan Vakti, günlük ibadetlerinizi vaktinde, kolay ve huzur içinde eda edebilmeniz için geliştirilmiş kapsamlı bir İslami rehber uygulamasıdır. Sade arayüzü, gelişmiş özellikleri ve reklamsız/kullanıcı dostu yapısıyla ihtiyaç duyduğunuz tüm dini araçları tek bir uygulamada bir araya getirir.
+Hilalim Ezan Vakti, günlük ibadetlerinizi vaktinde, kolay ve huzur içinde eda edebilmeniz için geliştirilmiş kapsamlı bir İslami rehber uygulamasıdır. Sade arayüzü, gelişmiş özellikleri ve kullanıcı dostu yapısıyla ihtiyaç duyduğunuz tüm dini araçları tek bir uygulamada bir araya getirir.
 
 ---
 

@@ -105,9 +105,10 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
             navigationView.setCheckedItem(R.id.nav_home);
         }
 
+        View adBannerWrapper = findViewById(R.id.ad_banner_wrapper);
         FrameLayout adContainer = findViewById(R.id.ad_banner_container);
         if (adContainer != null) {
-            bannerAdView = AdManager.loadBanner(this, adContainer);
+            bannerAdView = AdManager.loadBanner(this, adBannerWrapper != null ? adBannerWrapper : adContainer, adContainer);
         }
 
         View mainContent = findViewById(R.id.main_content);

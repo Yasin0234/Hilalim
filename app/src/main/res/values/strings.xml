@@ -405,4 +405,5 @@
     <string name="fitre_days_hint">Gün Sayısı (Fitre için 1)</string>
     <string name="fitre_amount_hint">Kişi Başı Günlük Tutar (TL)</string>
     <string name="fitre_result_format">Toplam Fitre / Fidye: %.2f TL</string>
+    <string name="ad_label">Reklam</string>
 </resources>

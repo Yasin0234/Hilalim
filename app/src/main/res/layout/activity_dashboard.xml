@@ -60,15 +60,50 @@
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintBottom_toTopOf="@id/ad_banner_container"
+            app:layout_constraintBottom_toTopOf="@id/ad_banner_wrapper"
             app:layout_constraintTop_toBottomOf="@id/app_bar" />
 
-        <!-- Banner Ad Container -->
-        <FrameLayout
-            android:id="@+id/ad_banner_container"
+        <!-- Clearly Separated & Labeled Banner Ad Container (Families Policy) -->
+        <LinearLayout
+            android:id="@+id/ad_banner_wrapper"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toTopOf="@id/bottom_navigation_container" />
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="6dp"
+            android:background="?attr/colorSurfaceContainer"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/bottom_navigation_container">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/card_stroke" />
+
+            <TextView
+                android:id="@+id/txt_ad_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:paddingTop="3dp"
+                android:paddingBottom="2dp"
+                android:text="@string/ad_label"
+                android:textAllCaps="true"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:id="@+id/ad_banner_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="6dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/card_stroke" />
+        </LinearLayout>
 
         <!-- Bottom Navigation with rounded card style -->
         <com.google.android.material.card.MaterialCardView

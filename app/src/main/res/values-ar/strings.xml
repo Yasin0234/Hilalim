@@ -385,4 +385,5 @@
     <string name="fitre_days_hint">عدد الأيام (١ لزكاة الفطر)</string>
     <string name="fitre_amount_hint">المبلغ اليومي للشخص (TL)</string>
     <string name="fitre_result_format">إجمالي الفطر / الفدية: %.2f TL</string>
+    <string name="ad_label">إعلان</string>
 </resources>
