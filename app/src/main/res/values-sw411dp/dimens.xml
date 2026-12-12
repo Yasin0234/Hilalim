@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Ekran ve Kart Boşlukları -->
+    <dimen name="screen_padding_h">20dp</dimen>
+    <dimen name="screen_padding_v">14dp</dimen>
+    <dimen name="screen_bottom_pad">28dp</dimen>
+    <dimen name="content_max_width">560dp</dimen>
+    <dimen name="card_margin_h">20dp</dimen>
+    <dimen name="card_margin_v">10dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    <dimen name="card_padding_compact">16dp</dimen>
+    <dimen name="card_radius_lg">24dp</dimen>
+    <dimen name="card_radius_md">20dp</dimen>
+    <dimen name="card_radius_sm">16dp</dimen>
+
+    <!-- Header, Bottom Navigation ve Drawer -->
+    <dimen name="header_height">64dp</dimen>
+    <dimen name="header_min_height">68dp</dimen>
+    <dimen name="header_padding_h">18dp</dimen>
+    <dimen name="header_btn_size">48dp</dimen>
+    <dimen name="header_btn_padding">12dp</dimen>
+    <dimen name="header_action_btn_size">40dp</dimen>
+    <dimen name="header_action_btn_pad">8dp</dimen>
+
+    <dimen name="bottom_nav_margin_h">16dp</dimen>
+    <dimen name="bottom_nav_margin_b">8dp</dimen>
+    <dimen name="bottom_nav_radius">20dp</dimen>
+    <dimen name="bottom_nav_icon_size">22dp</dimen>
+    <dimen name="bottom_nav_min_height">58dp</dimen>
+
+    <dimen name="drawer_width">312dp</dimen>
+    <dimen name="drawer_logo_size">68dp</dimen>
+    <dimen name="drawer_item_h_pad">18dp</dimen>
+    <dimen name="drawer_item_icon_pad">14dp</dimen>
+
+    <!-- İkon Kutuları ve Butonlar -->
+    <dimen name="icon_box_lg">54dp</dimen>
+    <dimen name="icon_box_md">44dp</dimen>
+    <dimen name="icon_box_sm">38dp</dimen>
+    <dimen name="icon_box_xs">34dp</dimen>
+    <dimen name="action_btn_size">38dp</dimen>
+    <dimen name="action_btn_pad">8dp</dimen>
+
+    <dimen name="btn_height_lg">64dp</dimen>
+    <dimen name="btn_height_md">54dp</dimen>
+    <dimen name="btn_height_sm">42dp</dimen>
+    <dimen name="input_height">64dp</dimen>
+
+    <!-- Sayfaya Özel Boyutlar -->
+    <dimen name="splash_logo_size">164dp</dimen>
+    <dimen name="splash_logo_pad">28dp</dimen>
+    <dimen name="welcome_logo_size">144dp</dimen>
+    <dimen name="welcome_logo_pad">24dp</dimen>
+    <dimen name="welcome_logo_margin_top">96dp</dimen>
+    <dimen name="welcome_card_min_height">72dp</dimen>
+
+    <dimen name="home_watermark_size">116dp</dimen>
+    <dimen name="prayer_row_min_height">60dp</dimen>
+    <dimen name="tool_card_min_height">132dp</dimen>
+    <dimen name="tool_card_icon_size">54dp</dimen>
+    <dimen name="tool_card_icon_pad">13dp</dimen>
+
+    <dimen name="qibla_compass_max_size">280dp</dimen>
+    <dimen name="zikir_circle_max_size">224dp</dimen>
+    <dimen name="zikir_header_bg_min_height">260dp</dimen>
+
+    <dimen name="posture_card_width">124dp</dimen>
+    <dimen name="posture_img_size">100dp</dimen>
+    <dimen name="namaz_detail_img_size">140dp</dimen>
+
+    <dimen name="about_logo_size">78dp</dimen>
+    <dimen name="about_partner_height">110dp</dimen>
+    <dimen name="surah_badge_size">46dp</dimen>
+    <dimen name="esma_badge_size">42dp</dimen>
+
+    <!-- Tipografi -->
+    <dimen name="text_display_xl">44sp</dimen>
+    <dimen name="text_display_lg">34sp</dimen>
+    <dimen name="text_zikir_counter">74sp</dimen>
+    <dimen name="text_prayer_hero">28sp</dimen>
+    <dimen name="text_countdown">20sp</dimen>
+    <dimen name="text_toolbar_title">20sp</dimen>
+    <dimen name="text_header_title">19sp</dimen>
+    <dimen name="text_title_lg">19sp</dimen>
+    <dimen name="text_title_md">16sp</dimen>
+    <dimen name="text_body_md">15sp</dimen>
+    <dimen name="text_body_sm">13sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_micro">11sp</dimen>
+    <dimen name="text_arabic_lg">24sp</dimen>
+    <dimen name="text_arabic_md">21sp</dimen>
+
+</resources>

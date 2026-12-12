@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -26,31 +30,41 @@
             app:tint="@color/white" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/notif_settings_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Kaydırılabilir Ana İçerik -->
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/screen_padding_h"
+            android:paddingBottom="@dimen/screen_bottom_pad">
 
-            <!-- General Settings Section -->
+            <!-- Genel Bildirim Ayarları Başlığı -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -58,14 +72,14 @@
                 android:layout_marginBottom="8dp"
                 android:text="@string/notif_general_section"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/card_radius_md"
                 app:cardElevation="2dp"
                 app:strokeWidth="0dp">
 
@@ -73,9 +87,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/card_padding_compact">
 
-                    <!-- Master Toggle -->
+                    <!-- Ana Bildirim Anahtarı -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -93,7 +107,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -102,7 +116,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_master_toggle"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -110,13 +124,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_master_desc"
                                 android:textColor="?attr/colorOnSurfaceVariant"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_master"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -124,7 +140,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Ongoing Persistent Notification Bar Toggle -->
+                    <!-- Kalıcı Bildirim Çubuğu -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -142,7 +158,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -151,7 +167,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_ongoing_toggle"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -159,13 +175,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_ongoing_desc"
                                 android:textColor="?attr/colorOnSurfaceVariant"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_ongoing_notif"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -173,7 +191,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Ezan Toggle -->
+                    <!-- Ezan Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -191,7 +209,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -200,7 +218,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_ezan_toggle"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -208,13 +226,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_ezan_desc"
                                 android:textColor="?attr/colorOnSurfaceVariant"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_ezan"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -222,7 +242,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Ezan Sound / Maqam Picker -->
+                    <!-- Ezan Sesi ve Makam Seçimi -->
                     <LinearLayout
                         android:id="@+id/row_ezan_sound"
                         android:layout_width="match_parent"
@@ -244,7 +264,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -253,7 +273,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_ezan_sound_title"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -262,7 +282,8 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/ezan_sound_classic"
                                 android:textColor="?attr/colorSecondary"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <ImageView
@@ -271,6 +292,7 @@
                             android:contentDescription="@null"
                             android:src="@drawable/ic_forward_arrow"
                             app:tint="?attr/colorOnSurfaceVariant" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -278,7 +300,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Pre 45 Toggle -->
+                    <!-- Erken Bildirim Anahtarı -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -297,16 +319,17 @@
                             android:id="@+id/txt_pre_custom_label"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:text="@string/notif_pre_45_toggle"
                             android:textColor="?attr/colorOnSurface"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/text_title_md" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_pre_45"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -314,7 +337,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Erken Uyarı Süresi Seçici (15 / 30 / 45 / 60 dk) -->
+                    <!-- Erken Uyarı Süresi Seçimi -->
                     <LinearLayout
                         android:id="@+id/row_pre_minutes"
                         android:layout_width="match_parent"
@@ -336,7 +359,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -345,7 +368,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_pre_minutes_title"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -353,7 +376,8 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textColor="?attr/colorSecondary"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <ImageView
@@ -362,6 +386,7 @@
                             android:contentDescription="@null"
                             android:src="@drawable/ic_forward_arrow"
                             app:tint="?attr/colorOnSurfaceVariant" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -369,7 +394,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Namazda Sessize Al (DND) -->
+                    <!-- Rahatsız Etmeyin Modu -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -387,7 +412,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
@@ -396,7 +421,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_dnd_title"
                                 android:textColor="?attr/colorOnSurface"
-                                android:textSize="15sp"
+                                android:textSize="@dimen/text_title_md"
                                 android:textStyle="bold" />
 
                             <TextView
@@ -404,13 +429,15 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/notif_dnd_desc"
                                 android:textColor="?attr/colorOnSurfaceVariant"
-                                android:textSize="12sp" />
+                                android:textSize="@dimen/text_caption" />
+
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_dnd"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
                     <com.google.android.material.divider.MaterialDivider
@@ -418,7 +445,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginVertical="6dp" />
 
-                    <!-- Pre 15 Toggle -->
+                    <!-- 15 Dakika Önce Bildirim -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -436,28 +463,31 @@
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="14dp"
+                            android:layout_marginHorizontal="12dp"
                             android:layout_weight="1"
                             android:text="@string/notif_pre_15_toggle"
                             android:textColor="?attr/colorOnSurface"
-                            android:textSize="15sp" />
+                            android:textSize="@dimen/text_title_md" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switch_pre_15"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
+                    <!-- Ezan Sesi Test Butonu -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_test_ezan"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
+                        android:minHeight="@dimen/btn_height_md"
                         android:text="@string/ezan_test_play"
                         android:textAllCaps="false"
                         android:textColor="?attr/colorSecondary"
-                        app:cornerRadius="14dp"
+                        app:cornerRadius="@dimen/card_radius_sm"
                         app:icon="@drawable/ic_volume_up"
                         app:iconGravity="textStart"
                         app:iconTint="?attr/colorSecondary"
@@ -469,27 +499,29 @@
                         android:layout_marginTop="8dp"
                         android:text="@string/ezan_custom_file_note"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="11sp" />
+                        android:textSize="@dimen/text_micro" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Per-Prayer Section -->
+            <!-- Vakit Bazlı Bildirim Ayarları -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/notif_prayers_section"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/card_radius_md"
                 app:cardElevation="2dp"
                 app:strokeWidth="0dp">
 
@@ -497,92 +529,237 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/card_padding_compact">
 
-                    <!-- Imsak -->
+                    <!-- İmsak Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_imsak" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/imsak" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_fajr" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_imsak"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/imsak"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_fajr"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp" />
 
-                    <!-- Gunes -->
+                    <!-- Güneş Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_gunes" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/gunes" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_sunrise" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_gunes"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/gunes"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_sunrise"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp" />
 
-                    <!-- Ogle -->
+                    <!-- Öğle Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_ogle" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/ogle" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_dhuhr" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_ogle"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/ogle"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_dhuhr"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp" />
 
-                    <!-- Ikindi -->
+                    <!-- İkindi Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_ikindi" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/ikindi" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_asr" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_ikindi"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/ikindi"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_asr"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp" />
 
-                    <!-- Aksam -->
+                    <!-- Akşam Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_aksam" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/aksam" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_maghrib" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_aksam"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/aksam"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_maghrib"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
 
-                    <com.google.android.material.divider.MaterialDivider android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" />
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp" />
 
-                    <!-- Yatsi -->
+                    <!-- Yatsı Bildirimi -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingVertical="4dp">
-                        <ImageView android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_tool_icon" android:padding="8dp" android:contentDescription="@null" android:src="@drawable/ic_yatsi" app:tint="@color/secondary" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="14dp" android:layout_weight="1" android:text="@string/yatsi" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
-                        <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switch_isha" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_sm"
+                            android:layout_height="@dimen/icon_box_sm"
+                            android:background="@drawable/bg_tool_icon"
+                            android:padding="7dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_yatsi"
+                            app:tint="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="12dp"
+                            android:layout_weight="1"
+                            android:text="@string/yatsi"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_isha"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
                     </LinearLayout>
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

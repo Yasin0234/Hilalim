@@ -1,64 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/neutral_bg">
 
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Geri Butonu -->
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
 
+        <!-- Sayfa Başlığı -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/esma_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Responsive Arama Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/search_esma_card"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginHorizontal="14dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding_h"
         android:layout_marginTop="10dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:gravity="center_vertical"
+            android:minHeight="@dimen/btn_height_md"
             android:orientation="horizontal"
             android:paddingHorizontal="12dp">
 
+            <!-- Arama İkonu -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -66,30 +82,39 @@
                 android:src="@drawable/ic_search_rounded"
                 app:tint="?attr/colorSecondary" />
 
+            <!-- Esma Arama Alanı -->
             <EditText
                 android:id="@+id/et_search_esma"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
+                android:layout_weight="1"
                 android:background="@android:color/transparent"
                 android:hint="@string/esma_search_hint"
                 android:importantForAutofill="no"
                 android:inputType="text"
+                android:minHeight="@dimen/btn_height_md"
                 android:singleLine="true"
                 android:textColor="?attr/colorOnSurface"
                 android:textColorHint="?attr/colorOnSurfaceVariant"
-                android:textSize="14sp" />
+                android:textSize="@dimen/text_body_md" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Esmaül Hüsna Listesi -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_esma"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="4dp"
         android:clipToPadding="false"
-        android:padding="8dp"
+        android:padding="@dimen/screen_padding_h"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/search_esma_card" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_esma_card"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

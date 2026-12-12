@@ -1,103 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Geri Butonu -->
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
 
+        <!-- Sayfa Başlığı -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/namaz_rehberi_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Kaydırılabilir Ana İçerik -->
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:paddingBottom="@dimen/screen_bottom_pad">
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chip_group_guide"
+            <!-- Yatay Kaydırılabilir Kategori Filtreleri -->
+            <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="14dp"
-                app:selectionRequired="true"
-                app:singleSelection="true">
+                android:layout_marginTop="@dimen/screen_padding_v"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/screen_padding_h"
+                android:scrollbars="none">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_guide_fard"
-                    style="@style/Widget.Material3.Chip.Filter"
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chip_group_guide"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checked="true"
-                    android:text="@string/guide_tab_prayers" />
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_guide_abdest"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/guide_tab_abdest" />
+                    <!-- Namazlar -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_guide_fard"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/guide_tab_prayers" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chip_guide_special"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/guide_tab_special" />
-            </com.google.android.material.chip.ChipGroup>
+                    <!-- Abdest -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_guide_abdest"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_tab_abdest" />
 
+                    <!-- Özel Namazlar -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chip_guide_special"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/guide_tab_special" />
+
+                </com.google.android.material.chip.ChipGroup>
+
+            </HorizontalScrollView>
+
+            <!-- Namaz Hareketleri Başlığı -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginHorizontal="@dimen/screen_padding_h"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="8dp"
                 android:text="@string/namaz_postures_title"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="15sp"
+                android:textSize="@dimen/text_title_md"
                 android:textStyle="bold" />
 
+            <!-- Yatay Namaz Hareketleri Kartları -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:paddingHorizontal="16dp"
+                android:paddingHorizontal="@dimen/screen_padding_h"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -105,16 +136,16 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Kiyam -->
+                    <!-- Kıyam Kartı -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/card_posture_kiyam"
-                        android:layout_width="118dp"
+                        android:layout_width="@dimen/posture_card_width"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="@dimen/card_radius_md"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
@@ -127,8 +158,8 @@
                             android:padding="8dp">
 
                             <ImageView
-                                android:layout_width="96dp"
-                                android:layout_height="96dp"
+                                android:layout_width="@dimen/posture_img_size"
+                                android:layout_height="@dimen/posture_img_size"
                                 android:contentDescription="@string/posture_kiyam"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/img_posture_kiyam" />
@@ -137,23 +168,26 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/posture_kiyam"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_caption"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Ruku -->
+                    <!-- Rükû Kartı -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/card_posture_ruku"
-                        android:layout_width="118dp"
+                        android:layout_width="@dimen/posture_card_width"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="@dimen/card_radius_md"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
@@ -166,8 +200,8 @@
                             android:padding="8dp">
 
                             <ImageView
-                                android:layout_width="96dp"
-                                android:layout_height="96dp"
+                                android:layout_width="@dimen/posture_img_size"
+                                android:layout_height="@dimen/posture_img_size"
                                 android:contentDescription="@string/posture_ruku"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/img_posture_ruku" />
@@ -176,23 +210,26 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/posture_ruku"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_caption"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Secde -->
+                    <!-- Secde Kartı -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/card_posture_secde"
-                        android:layout_width="118dp"
+                        android:layout_width="@dimen/posture_card_width"
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="10dp"
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="@dimen/card_radius_md"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
@@ -205,8 +242,8 @@
                             android:padding="8dp">
 
                             <ImageView
-                                android:layout_width="96dp"
-                                android:layout_height="96dp"
+                                android:layout_width="@dimen/posture_img_size"
+                                android:layout_height="@dimen/posture_img_size"
                                 android:contentDescription="@string/posture_secde"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/img_posture_secde" />
@@ -215,22 +252,25 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/posture_secde"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_caption"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
 
-                    <!-- Kade -->
+                    <!-- Kade Kartı -->
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/card_posture_kade"
-                        android:layout_width="118dp"
+                        android:layout_width="@dimen/posture_card_width"
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="16dp"
+                        app:cardCornerRadius="@dimen/card_radius_md"
                         app:cardElevation="2dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
@@ -243,8 +283,8 @@
                             android:padding="8dp">
 
                             <ImageView
-                                android:layout_width="96dp"
-                                android:layout_height="96dp"
+                                android:layout_width="@dimen/posture_img_size"
+                                android:layout_height="@dimen/posture_img_size"
                                 android:contentDescription="@string/posture_kade"
                                 android:scaleType="centerCrop"
                                 android:src="@drawable/img_posture_kade" />
@@ -253,33 +293,42 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="6dp"
+                                android:gravity="center"
                                 android:text="@string/posture_kade"
                                 android:textColor="?attr/colorPrimary"
-                                android:textSize="12sp"
+                                android:textSize="@dimen/text_caption"
                                 android:textStyle="bold" />
+
                         </LinearLayout>
+
                     </com.google.android.material.card.MaterialCardView>
+
                 </LinearLayout>
+
             </HorizontalScrollView>
 
+            <!-- Namaz Kategorileri Başlığı -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginHorizontal="@dimen/screen_padding_h"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
                 android:text="@string/namaz_categories_title"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="15sp"
+                android:textSize="@dimen/text_title_md"
                 android:textStyle="bold" />
 
+            <!-- Dinamik Namaz Kategorileri Listesi -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_guide"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
-                android:paddingHorizontal="16dp" />
+                android:paddingHorizontal="@dimen/screen_padding_h" />
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

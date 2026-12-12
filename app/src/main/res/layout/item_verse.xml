@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card_verse"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="8dp"
-    android:layout_marginVertical="6dp"
+    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="5dp"
     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="@dimen/card_radius_md"
     app:cardElevation="2dp"
     app:strokeColor="@color/card_stroke"
     app:strokeWidth="1dp">
@@ -16,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="18dp">
+        android:padding="@dimen/card_padding">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -25,12 +26,12 @@
             android:orientation="horizontal">
 
             <FrameLayout
-                android:layout_width="36dp"
-                android:layout_height="36dp">
+                android:layout_width="@dimen/icon_box_sm"
+                android:layout_height="@dimen/icon_box_sm">
 
                 <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:alpha="0.24"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_diamond"
@@ -43,8 +44,9 @@
                     android:gravity="center"
                     android:text="1"
                     android:textColor="?attr/colorPrimary"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_caption"
                     android:textStyle="bold" />
+
             </FrameLayout>
 
             <View
@@ -54,73 +56,74 @@
 
             <ImageView
                 android:id="@+id/btn_play_verse"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="4dp"
+                android:layout_width="@dimen/action_btn_size"
+                android:layout_height="@dimen/action_btn_size"
+                android:layout_marginEnd="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/quran_play_verse_desc"
                 android:focusable="true"
-                android:padding="7dp"
+                android:padding="@dimen/action_btn_pad"
                 android:src="@drawable/ic_play_arrow"
                 app:tint="?attr/colorSecondary" />
 
             <ImageView
                 android:id="@+id/btn_bookmark_verse"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="4dp"
+                android:layout_width="@dimen/action_btn_size"
+                android:layout_height="@dimen/action_btn_size"
+                android:layout_marginEnd="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/quran_bookmark_toggle"
                 android:focusable="true"
-                android:padding="8dp"
+                android:padding="@dimen/action_btn_pad"
                 android:src="@drawable/ic_heart"
                 app:tint="?attr/colorOnSurfaceVariant" />
 
             <ImageView
                 android:id="@+id/btn_share_verse"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="4dp"
+                android:layout_width="@dimen/action_btn_size"
+                android:layout_height="@dimen/action_btn_size"
+                android:layout_marginEnd="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/share_title"
                 android:focusable="true"
-                android:padding="8dp"
+                android:padding="@dimen/action_btn_pad"
                 android:src="@drawable/ic_share"
                 app:tint="?attr/colorSecondary" />
 
             <ImageView
                 android:id="@+id/btn_copy_verse"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/action_btn_size"
+                android:layout_height="@dimen/action_btn_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/quran_verse_copied"
                 android:focusable="true"
-                android:padding="8dp"
+                android:padding="@dimen/action_btn_pad"
                 android:src="@drawable/ic_copy"
                 app:tint="?attr/colorSecondary" />
+
         </LinearLayout>
 
         <TextView
             android:id="@+id/txt_verse_ar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:gravity="end"
             android:lineSpacingExtra="8dp"
             android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
             android:textColor="?attr/colorPrimary"
-            android:textSize="23sp"
+            android:textSize="@dimen/text_arabic_lg"
             android:textStyle="bold" />
 
         <View
             android:id="@+id/divider_verse"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginVertical="12dp"
+            android:layout_marginVertical="10dp"
             android:background="@color/card_stroke" />
 
         <TextView
@@ -130,7 +133,8 @@
             android:lineSpacingExtra="4dp"
             android:text="Rahmân ve Rahîm olan Allah'ın adıyla."
             android:textColor="?attr/colorOnSurface"
-            android:textSize="15sp" />
+            android:textSize="@dimen/text_title_md" />
 
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

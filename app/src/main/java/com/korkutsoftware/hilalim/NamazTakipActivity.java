@@ -31,6 +31,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import android.util.TypedValue;
 
 public class NamazTakipActivity extends BaseActivity {
 
@@ -287,7 +288,10 @@ public class NamazTakipActivity extends BaseActivity {
             }
             txtDay.setText(dayInitial);
             txtDay.setTextColor(mutedColor);
-            txtDay.setTextSize(11);
+            txtDay.setTextSize(
+                    TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.text_micro)
+            );
             txtDay.setGravity(android.view.Gravity.CENTER);
 
             TextView txtDot = new TextView(this);
@@ -301,7 +305,10 @@ public class NamazTakipActivity extends BaseActivity {
                 txtDot.setText("○");
                 txtDot.setTextColor(mutedColor);
             }
-            txtDot.setTextSize(18);
+            txtDot.setTextSize(
+                    TypedValue.COMPLEX_UNIT_PX,
+                    getResources().getDimension(R.dimen.text_title_lg)
+            );
             txtDot.setGravity(android.view.Gravity.CENTER);
 
             dotCol.addView(txtDay);

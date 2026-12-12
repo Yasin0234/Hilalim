@@ -126,7 +126,7 @@ public class WelcomeActivity extends BaseActivity {
             View logoCard = findViewById(R.id.logo_card);
             if (logoCard != null) {
                 ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) logoCard.getLayoutParams();
-                lp.topMargin = systemBars.top + (int)(120 * getResources().getDisplayMetrics().density);
+                lp.topMargin = systemBars.top + getResources().getDimensionPixelSize(R.dimen.welcome_logo_margin_top);
                 logoCard.setLayoutParams(lp);
             }
             return insets;

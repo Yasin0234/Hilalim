@@ -16,17 +16,20 @@
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/app_bar"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@android:color/transparent"
             android:visibility="visible"
             app:elevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="?attr/actionBarSize"
+                android:layout_height="wrap_content"
+                android:minHeight="?attr/actionBarSize"
                 app:navigationIcon="@drawable/ic_menu"
                 app:navigationIconTint="?attr/colorPrimary">
 
@@ -41,7 +44,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/app_name_part1"
                         android:textColor="?attr/colorPrimary"
-                        android:textSize="20sp"
+                        android:textSize="@dimen/text_toolbar_title"
                         android:textStyle="bold" />
 
                     <TextView
@@ -49,31 +52,38 @@
                         android:layout_height="wrap_content"
                         android:text="@string/app_name_part2"
                         android:textColor="@color/secondary"
-                        android:textSize="20sp"
+                        android:textSize="@dimen/text_toolbar_title"
                         android:textStyle="bold" />
+
                 </LinearLayout>
+
             </com.google.android.material.appbar.MaterialToolbar>
+
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- Main Content Area -->
         <FrameLayout
             android:id="@+id/fragment_container"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintBottom_toTopOf="@id/ad_banner_wrapper"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/app_bar" />
 
-        <!-- Clearly Separated & Labeled Banner Ad Container (Families Policy) -->
+        <!-- Banner Ad Container -->
         <LinearLayout
             android:id="@+id/ad_banner_wrapper"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="6dp"
+            android:layout_marginBottom="4dp"
             android:background="?attr/colorSurfaceContainer"
             android:orientation="vertical"
             android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@id/bottom_navigation_container">
+            app:layout_constraintBottom_toTopOf="@id/bottom_navigation_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
             <View
                 android:layout_width="match_parent"
@@ -90,33 +100,36 @@
                 android:text="@string/ad_label"
                 android:textAllCaps="true"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="10sp"
+                android:textSize="@dimen/text_micro"
                 android:textStyle="bold" />
 
             <FrameLayout
                 android:id="@+id/ad_banner_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="6dp" />
+                android:paddingBottom="4dp" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/card_stroke" />
+
         </LinearLayout>
 
-        <!-- Bottom Navigation with rounded card style -->
+        <!-- Bottom Navigation -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/bottom_navigation_container"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginHorizontal="@dimen/bottom_nav_margin_h"
+            android:layout_marginBottom="@dimen/bottom_nav_margin_b"
             app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="@dimen/bottom_nav_radius"
+            app:cardElevation="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_max="@dimen/content_max_width"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp">
 
@@ -124,23 +137,31 @@
                 android:id="@+id/bottom_navigation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/bottom_nav_min_height"
                 android:background="@android:color/transparent"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
                 app:elevation="0dp"
-                app:itemActiveIndicatorStyle="@style/HilalimNavActiveIndicator"
-                app:itemIconSize="24dp"
+                app:itemHorizontalTranslationEnabled="false"
+                app:itemIconSize="@dimen/bottom_nav_icon_size"
                 app:itemIconTint="@color/bottom_nav_selector"
-                app:itemRippleColor="@color/selected_lang_bg"
+                app:itemPaddingTop="4dp"
+                app:itemPaddingBottom="4dp"
+                app:itemRippleColor="@android:color/transparent"
+                app:itemTextAppearanceActive="@style/HilalimBottomNavTextActive"
+                app:itemTextAppearanceInactive="@style/HilalimBottomNavTextInactive"
                 app:itemTextColor="@color/bottom_nav_selector"
                 app:labelVisibilityMode="labeled"
                 app:menu="@menu/bottom_nav_menu" />
+
         </com.google.android.material.card.MaterialCardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Side Navigation Drawer with Pinned Footer -->
+    <!-- Side Navigation Drawer -->
     <LinearLayout
         android:id="@+id/drawer_container"
-        android:layout_width="304dp"
+        android:layout_width="@dimen/drawer_width"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="?attr/colorSurface"
@@ -155,8 +176,8 @@
             app:elevation="0dp"
             app:headerLayout="@layout/nav_header_dashboard"
             app:itemBackground="@drawable/bg_drawer_item"
-            app:itemHorizontalPadding="18dp"
-            app:itemIconPadding="14dp"
+            app:itemHorizontalPadding="@dimen/drawer_item_h_pad"
+            app:itemIconPadding="@dimen/drawer_item_icon_pad"
             app:itemIconTint="@color/bottom_nav_selector"
             app:itemTextColor="@color/bottom_nav_selector"
             app:menu="@menu/drawer_menu" />
@@ -172,8 +193,8 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp">
+            android:paddingHorizontal="@dimen/screen_padding_h"
+            android:paddingVertical="@dimen/card_padding_compact">
 
             <TextView
                 android:id="@+id/txt_drawer_copyright"
@@ -183,7 +204,7 @@
                 android:lineSpacingExtra="2dp"
                 android:text="@string/drawer_copyright"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="11sp" />
+                android:textSize="@dimen/text_micro" />
 
             <TextView
                 android:id="@+id/txt_drawer_version"
@@ -191,9 +212,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:textColor="@color/secondary"
-                android:textSize="11sp"
+                android:textSize="@dimen/text_micro"
                 android:textStyle="bold" />
+
         </LinearLayout>
+
     </LinearLayout>
 
 </androidx.drawerlayout.widget.DrawerLayout>

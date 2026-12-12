@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:padding="@dimen/card_padding_compact">
 
-    <!-- Top Row: Location + Next Prayer + Live Countdown -->
+    <!-- Konum, Sonraki Vakit ve Geri Sayım -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,8 +16,8 @@
         android:orientation="horizontal">
 
         <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:contentDescription="@string/logo_desc"
             android:src="@drawable/ic_mosque_gold" />
 
@@ -35,7 +36,7 @@
                 android:maxLines="1"
                 android:text="@string/app_name"
                 android:textColor="@color/text_muted"
-                android:textSize="11sp" />
+                android:textSize="@dimen/text_micro" />
 
             <TextView
                 android:id="@+id/widget_next_prayer"
@@ -45,8 +46,9 @@
                 android:maxLines="1"
                 android:text="@string/imsak"
                 android:textColor="@color/primary"
-                android:textSize="15sp"
+                android:textSize="@dimen/text_title_md"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
         <Chronometer
@@ -55,36 +57,40 @@
             android:layout_height="wrap_content"
             android:countDown="true"
             android:textColor="@color/secondary"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_countdown"
             android:textStyle="bold" />
+
     </LinearLayout>
 
-    <!-- Divider -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginVertical="10dp"
+        android:layout_marginVertical="8dp"
         android:background="@color/card_stroke" />
 
-    <!-- Bottom Row: 6 Prayer Times -->
+    <!-- Altı Namaz Vakti -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
+        <!-- İmsak -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_fajr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/imsak"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_fajr"
                 android:layout_width="wrap_content"
@@ -92,23 +98,28 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
+        <!-- Güneş -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_sunrise"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/gunes"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_sunrise"
                 android:layout_width="wrap_content"
@@ -116,23 +127,28 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
+        <!-- Öğle -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_dhuhr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/ogle"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_dhuhr"
                 android:layout_width="wrap_content"
@@ -140,23 +156,28 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
+        <!-- İkindi -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_asr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/ikindi"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_asr"
                 android:layout_width="wrap_content"
@@ -164,23 +185,28 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
+        <!-- Akşam -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_maghrib"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/aksam"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_maghrib"
                 android:layout_width="wrap_content"
@@ -188,23 +214,28 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
 
+        <!-- Yatsı -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
+
             <TextView
                 android:id="@+id/widget_lbl_isha"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/yatsi"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
+
             <TextView
                 android:id="@+id/widget_time_isha"
                 android:layout_width="wrap_content"
@@ -212,8 +243,11 @@
                 android:layout_marginTop="2dp"
                 android:text="--:--"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold" />
+
         </LinearLayout>
+
     </LinearLayout>
+
 </LinearLayout>

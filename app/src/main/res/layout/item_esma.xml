@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
-    app:cardCornerRadius="16dp"
+    android:layout_marginVertical="5dp"
+    app:cardCornerRadius="@dimen/card_radius_md"
     app:cardElevation="2dp"
     app:strokeWidth="0dp">
 
@@ -12,34 +13,39 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="@dimen/card_padding_compact">
 
+        <!-- Esma Sıra Numarası -->
         <TextView
             android:id="@+id/txt_id"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/esma_badge_size"
+            android:layout_height="@dimen/esma_badge_size"
             android:background="@drawable/bg_tool_icon"
             android:gravity="center"
             android:text="1"
             android:textColor="@color/primary"
+            android:textSize="@dimen/text_body_sm"
             android:textStyle="bold" />
 
+        <!-- Esma İçerik Alanı -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
+            <!-- Arapça İsim -->
             <TextView
                 android:id="@+id/txt_arabic"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="الله"
                 android:textColor="@color/primary"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_arabic_md"
                 android:textStyle="bold" />
 
+            <!-- Türkçe İsim -->
             <TextView
                 android:id="@+id/txt_turkish"
                 android:layout_width="wrap_content"
@@ -47,9 +53,10 @@
                 android:layout_marginTop="4dp"
                 android:text="Allah"
                 android:textColor="@color/secondary"
-                android:textSize="16sp"
+                android:textSize="@dimen/text_title_md"
                 android:textStyle="bold" />
 
+            <!-- İsmin Anlamı -->
             <TextView
                 android:id="@+id/txt_meaning"
                 android:layout_width="wrap_content"
@@ -57,7 +64,10 @@
                 android:layout_marginTop="4dp"
                 android:text="Eşi benzeri olmayan, tek ilah."
                 android:textColor="@color/text_muted"
-                android:textSize="13sp" />
+                android:textSize="@dimen/text_body_sm" />
+
         </LinearLayout>
+
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

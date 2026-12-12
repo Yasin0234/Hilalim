@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_compact_root"
     android:layout_width="match_parent"
@@ -7,10 +8,9 @@
     android:background="@drawable/widget_bg"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingHorizontal="14dp"
-    android:paddingVertical="8dp">
+    android:paddingHorizontal="@dimen/card_padding_compact"
+    android:paddingVertical="6dp">
 
-    <!-- Left section: Location & Countdown -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -24,7 +24,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="@color/text_muted"
-            android:textSize="11sp"
+            android:textSize="@dimen/text_micro"
             tools:text="İstanbul, Fatih" />
 
         <LinearLayout
@@ -38,8 +38,10 @@
                 android:id="@+id/widget_compact_next_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:textColor="@color/secondary"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold"
                 tools:text="Öğle" />
 
@@ -47,10 +49,11 @@
                 android:id="@+id/widget_compact_next_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp"
+                android:textSize="@dimen/text_body_sm"
                 tools:text="13:05" />
+
         </LinearLayout>
 
         <Chronometer
@@ -60,10 +63,10 @@
             android:layout_marginTop="1dp"
             android:format="-%s"
             android:textColor="@color/text_muted"
-            android:textSize="11sp" />
+            android:textSize="@dimen/text_micro" />
+
     </LinearLayout>
 
-    <!-- Right section: 3 Main Prayer Times (Imsak, Ogle, Aksam) -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -71,20 +74,21 @@
         android:gravity="end|center_vertical"
         android:orientation="horizontal">
 
-        <!-- Imsak -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="4dp">
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/imsak"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
 
             <TextView
                 android:id="@+id/widget_compact_time_imsak"
@@ -92,25 +96,27 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold"
                 tools:text="05:42" />
+
         </LinearLayout>
 
-        <!-- Ogle -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="4dp">
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/ogle"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
 
             <TextView
                 android:id="@+id/widget_compact_time_dhuhr"
@@ -118,25 +124,27 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold"
                 tools:text="13:05" />
+
         </LinearLayout>
 
-        <!-- Aksam -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical"
-            android:paddingHorizontal="4dp">
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:maxLines="1"
                 android:text="@string/aksam"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_micro" />
 
             <TextView
                 android:id="@+id/widget_compact_time_maghrib"
@@ -144,10 +152,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="1dp"
                 android:textColor="@color/text_primary"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 android:textStyle="bold"
                 tools:text="18:15" />
+
         </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

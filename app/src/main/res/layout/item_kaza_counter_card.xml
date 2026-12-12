@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="5dp"
+    android:layout_margin="4dp"
     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="@dimen/card_radius_md"
     app:cardElevation="2dp"
     app:strokeColor="@color/card_stroke"
     app:strokeWidth="1dp">
@@ -16,69 +17,82 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="@dimen/card_padding_compact">
 
+        <!-- Namaz Vakti Başlığı -->
         <TextView
             android:id="@+id/txt_kaza_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="center"
+            android:maxLines="1"
             android:textColor="?attr/colorOnSurface"
-            android:textSize="15sp"
+            android:textSize="@dimen/text_title_md"
             android:textStyle="bold"
             tools:text="Sabah" />
 
+        <!-- Kalan Kaza Namazı Sayısı -->
         <TextView
             android:id="@+id/txt_kaza_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginVertical="8dp"
             android:textColor="?attr/colorPrimary"
-            android:textSize="26sp"
+            android:textSize="@dimen/text_prayer_hero"
             android:textStyle="bold"
             tools:text="365" />
 
+        <!-- Sayaç Kontrol Butonları -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal">
 
+            <!-- Azaltma Butonu -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_kaza_decrement"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="4dp"
                 android:layout_weight="1"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="@dimen/btn_height_sm"
                 android:paddingHorizontal="4dp"
                 android:text="-1"
                 android:textColor="?attr/colorOnSurface"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/card_stroke" />
 
+            <!-- Artırma Butonu -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_kaza_increment"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
                 android:layout_weight="1"
                 android:backgroundTint="@color/selected_lang_bg"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="@dimen/btn_height_sm"
                 android:paddingHorizontal="4dp"
                 android:text="+1"
                 android:textColor="@color/secondary"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold"
                 app:cornerRadius="12dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp" />
+
         </LinearLayout>
+
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

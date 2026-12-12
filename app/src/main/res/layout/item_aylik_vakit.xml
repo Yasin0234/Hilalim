@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/card_monthly_day"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp"
+    android:layout_marginBottom="8dp"
     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:cardCornerRadius="16dp"
+    app:cardCornerRadius="@dimen/card_radius_sm"
     app:cardElevation="2dp"
     app:strokeColor="@color/card_stroke"
     app:strokeWidth="1dp">
@@ -16,8 +17,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:padding="@dimen/card_padding_compact">
 
+        <!-- Tarih ve Bugün Etiketi -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -28,9 +30,10 @@
                 android:id="@+id/txt_day_date"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold"
                 tools:text="26 Kasım 2026 (16 Cemaziyelevvel)" />
 
@@ -43,12 +46,13 @@
                 android:paddingVertical="2dp"
                 android:text="@string/today_badge"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="11sp"
+                android:textSize="@dimen/text_micro"
                 android:textStyle="bold"
                 android:visibility="gone" />
+
         </LinearLayout>
 
-        <!-- Normal Mode: 6 Columns -->
+        <!-- Normal Mod: Altı Namaz Vakti -->
         <LinearLayout
             android:id="@+id/layout_normal_timings"
             android:layout_width="match_parent"
@@ -56,70 +60,102 @@
             android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
+            <!-- İmsak -->
             <TextView
                 android:id="@+id/txt_imsak"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
+            <!-- Güneş -->
             <TextView
                 android:id="@+id/txt_gunes"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
+            <!-- Öğle -->
             <TextView
                 android:id="@+id/txt_ogle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
+            <!-- İkindi -->
             <TextView
                 android:id="@+id/txt_ikindi"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
+            <!-- Akşam -->
             <TextView
                 android:id="@+id/txt_aksam"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
 
+            <!-- Yatsı -->
             <TextView
                 android:id="@+id/txt_yatsi"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textSize="12sp" />
+                android:maxLines="2"
+                android:textSize="@dimen/text_caption"
+                app:autoSizeMaxTextSize="@dimen/text_caption"
+                app:autoSizeMinTextSize="9sp"
+                app:autoSizeTextType="uniform" />
+
         </LinearLayout>
 
-        <!-- Imsakiye Mode: 2 Prominent Columns (Sahur & Iftar) -->
+        <!-- İmsakiye Modu: Sahur ve İftar -->
         <LinearLayout
             android:id="@+id/layout_imsakiye_timings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:baselineAligned="false"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:visibility="gone">
 
-            <!-- Sahur / Imsak Column -->
+            <!-- Sahur Vakti Kartı -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_dark_gradient_card"
                 android:gravity="center"
@@ -132,7 +168,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/sahur"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     android:textStyle="bold" />
 
                 <TextView
@@ -141,16 +177,17 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/gold"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_countdown"
                     android:textStyle="bold"
                     tools:text="05:42" />
+
             </LinearLayout>
 
-            <!-- Iftar / Aksam Column -->
+            <!-- İftar Vakti Kartı -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_dark_gradient_card"
                 android:gravity="center"
@@ -163,7 +200,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/iftar"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     android:textStyle="bold" />
 
                 <TextView
@@ -172,11 +209,14 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/gold"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_countdown"
                     android:textStyle="bold"
                     tools:text="18:15" />
+
             </LinearLayout>
+
         </LinearLayout>
 
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>

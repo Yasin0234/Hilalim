@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
+    <!-- Sure Başlık Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/surah_header"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
-        app:cardCornerRadius="22dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="@dimen/screen_padding_v"
+        app:cardCornerRadius="@dimen/card_radius_lg"
         app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -23,75 +28,83 @@
             android:background="@drawable/bg_dark_gradient_card"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="12dp">
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="10dp">
 
+            <!-- Geri Butonu -->
             <ImageView
                 android:id="@+id/btn_back"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
                 android:background="@drawable/bg_hero_icon"
                 android:clickable="true"
                 android:contentDescription="@string/desc_back"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
-                android:padding="10dp"
+                android:padding="@dimen/header_action_btn_pad"
                 android:src="@drawable/ic_back_arrow"
                 app:tint="@color/gold" />
 
+            <!-- Sure Adı ve Alt Başlık -->
             <LinearLayout
                 android:id="@+id/surah_title_container"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
+                android:layout_marginHorizontal="8dp"
                 android:layout_weight="1"
                 android:gravity="center"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/txt_surah_name_main"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
                     android:text="@string/surah_detail_title"
                     android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textSize="@dimen/text_header_title"
+                    android:textStyle="bold"
+                    app:autoSizeMaxTextSize="@dimen/text_header_title"
+                    app:autoSizeMinTextSize="13sp"
+                    app:autoSizeTextType="uniform" />
 
                 <TextView
                     android:id="@+id/txt_surah_subtitle"
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
                     android:textColor="@color/gold"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_caption"
                     android:visibility="gone" />
+
             </LinearLayout>
 
+            <!-- Okuyucu Seçimi -->
             <ImageView
                 android:id="@+id/btn_reciter"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="4dp"
                 android:background="@drawable/bg_hero_icon"
                 android:clickable="true"
                 android:contentDescription="@string/quran_reciter_select"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
-                android:padding="8dp"
+                android:padding="@dimen/header_action_btn_pad"
                 android:src="@drawable/ic_volume_up"
                 app:tint="@color/gold" />
 
+            <!-- Yazı Ayarları -->
             <TextView
                 android:id="@+id/btn_text_settings"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="4dp"
                 android:background="@drawable/bg_hero_icon"
                 android:clickable="true"
                 android:contentDescription="@string/quran_text_settings"
@@ -100,50 +113,59 @@
                 android:gravity="center"
                 android:text="@string/placeholder_aa"
                 android:textColor="@color/gold"
-                android:textSize="13sp"
+                android:textSize="@dimen/text_body_sm"
                 android:textStyle="bold" />
 
+            <!-- Önceki Sure -->
             <ImageView
                 android:id="@+id/btn_prev_surah"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginEnd="6dp"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="4dp"
                 android:background="@drawable/bg_hero_icon"
                 android:clickable="true"
                 android:contentDescription="@string/desc_prev_surah"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
-                android:padding="8dp"
+                android:padding="@dimen/header_action_btn_pad"
                 android:src="@drawable/ic_back_arrow"
                 app:tint="@color/gold" />
 
+            <!-- Sonraki Sure -->
             <ImageView
                 android:id="@+id/btn_next_surah"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
                 android:background="@drawable/bg_hero_icon"
                 android:clickable="true"
                 android:contentDescription="@string/desc_next_surah"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
-                android:padding="8dp"
+                android:padding="@dimen/header_action_btn_pad"
                 android:src="@drawable/ic_forward_arrow"
                 app:tint="@color/gold" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Ayetler Listesi -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_verses"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingHorizontal="12dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="24dp"
+        android:paddingHorizontal="@dimen/screen_padding_h"
+        android:paddingTop="8dp"
+        android:paddingBottom="@dimen/screen_bottom_pad"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/mini_player_card"
-        app:layout_constraintTop_toBottomOf="@id/surah_header" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/surah_header"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
+    <!-- Yükleme Göstergesi -->
     <ProgressBar
         android:id="@+id/progress_loading"
         android:layout_width="wrap_content"
@@ -154,32 +176,36 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/surah_header" />
 
+    <!-- İçerik Bulunamadı Mesajı -->
     <TextView
         android:id="@+id/txt_no_content"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
+        android:layout_marginHorizontal="28dp"
         android:gravity="center"
         android:text="@string/surah_no_content"
         android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="14sp"
+        android:textSize="@dimen/text_body_md"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/surah_header" />
 
-    <!-- Sabit Mini Audio Player Bar -->
+    <!-- Responsive Mini Ses Oynatıcısı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/mini_player_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="14dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginBottom="@dimen/bottom_nav_margin_b"
         android:visibility="gone"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/gold"
         app:strokeWidth="1dp">
 
@@ -188,32 +214,35 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_dark_gradient_card"
             android:orientation="vertical"
-            android:paddingHorizontal="14dp"
+            android:paddingHorizontal="@dimen/card_padding_compact"
             android:paddingTop="10dp"
             android:paddingBottom="8dp">
 
+            <!-- Ses Kontrolleri -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <!-- Oynat ve Duraklat -->
                 <ImageView
                     android:id="@+id/btn_mini_play_pause"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="@dimen/header_action_btn_size"
+                    android:layout_height="@dimen/header_action_btn_size"
                     android:background="@drawable/bg_hero_icon"
                     android:clickable="true"
                     android:contentDescription="@string/quran_play_verse_desc"
                     android:focusable="true"
-                    android:padding="8dp"
+                    android:padding="@dimen/header_action_btn_pad"
                     android:src="@drawable/ic_pause"
                     app:tint="@color/gold" />
 
+                <!-- Sure ve Okuyucu Bilgisi -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginHorizontal="8dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -224,7 +253,7 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textColor="@color/white"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/text_body_sm"
                         android:textStyle="bold" />
 
                     <TextView
@@ -234,29 +263,32 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:textColor="@color/gold"
-                        android:textSize="11sp" />
+                        android:textSize="@dimen/text_micro" />
+
                 </LinearLayout>
 
+                <!-- Tekrar Butonu -->
                 <TextView
                     android:id="@+id/btn_mini_repeat"
                     android:layout_width="wrap_content"
-                    android:layout_height="32dp"
+                    android:layout_height="@dimen/icon_box_sm"
                     android:layout_marginEnd="4dp"
                     android:background="@drawable/bg_hero_icon"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:minWidth="36dp"
-                    android:paddingHorizontal="8dp"
+                    android:minWidth="@dimen/icon_box_sm"
+                    android:paddingHorizontal="7dp"
                     android:text="@string/quran_repeat_format"
                     android:textColor="@color/gold"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_caption"
                     android:textStyle="bold" />
 
+                <!-- Önceki Ayet -->
                 <ImageView
                     android:id="@+id/btn_mini_prev"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="@dimen/icon_box_sm"
+                    android:layout_height="@dimen/icon_box_sm"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:contentDescription="@string/desc_prev_surah"
@@ -265,10 +297,11 @@
                     android:src="@drawable/ic_skip_previous"
                     app:tint="@color/white" />
 
+                <!-- Sonraki Ayet -->
                 <ImageView
                     android:id="@+id/btn_mini_next"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="@dimen/icon_box_sm"
+                    android:layout_height="@dimen/icon_box_sm"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:contentDescription="@string/desc_next_surah"
@@ -277,10 +310,11 @@
                     android:src="@drawable/ic_skip_next"
                     app:tint="@color/white" />
 
+                <!-- Oynatıcıyı Kapat -->
                 <ImageView
                     android:id="@+id/btn_mini_close"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="@dimen/icon_box_sm"
+                    android:layout_height="@dimen/icon_box_sm"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:contentDescription="@string/ezan_stop_action"
@@ -288,8 +322,10 @@
                     android:padding="6dp"
                     android:src="@drawable/ic_close"
                     app:tint="@color/gold" />
+
             </LinearLayout>
 
+            <!-- Ses İlerleme Çubuğu -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -312,9 +348,12 @@
                     android:layout_marginStart="6dp"
                     android:text="00:00 / 00:00"
                     android:textColor="@color/white"
-                    android:textSize="11sp" />
+                    android:textSize="@dimen/text_micro" />
+
             </LinearLayout>
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

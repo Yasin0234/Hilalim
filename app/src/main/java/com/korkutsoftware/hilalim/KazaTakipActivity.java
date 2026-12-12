@@ -237,7 +237,7 @@ public class KazaTakipActivity extends BaseActivity {
         final EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
         input.setHint(R.string.dialog_kaza_years_hint);
-        int pad = (int) (18 * getResources().getDisplayMetrics().density);
+        int pad = getResources().getDimensionPixelSize(R.dimen.card_padding);
         input.setPadding(pad, pad, pad, pad);
 
         new MaterialAlertDialogBuilder(this)

@@ -41,6 +41,8 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
         currentLang = LocaleHelper.getLanguage(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
+        BottomNavigationView compactNav = findViewById(R.id.bottom_navigation);
+        compactNav.setItemActiveIndicatorEnabled(false);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);

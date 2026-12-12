@@ -1,68 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/neutral_bg">
 
-    <!-- Header -->
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Geri Butonu -->
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
 
+        <!-- Sayfa Başlığı -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/aylik_vakitler_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btn_share_imsakiye"
             app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- İmsakiye Paylaşma Butonu -->
         <ImageView
             android:id="@+id/btn_share_imsakiye"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/share_imsakiye"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_share"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Month Selector Bar -->
+    <!-- Ay Seçim Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/month_bar"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
+        android:layout_marginHorizontal="@dimen/screen_padding_h"
         android:layout_marginTop="10dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -71,21 +85,23 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="6dp">
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="4dp">
 
+            <!-- Önceki Ay -->
             <ImageView
                 android:id="@+id/btn_prev_month"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/header_btn_size"
+                android:layout_height="@dimen/header_btn_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/prev_month"
                 android:focusable="true"
-                android:padding="10dp"
+                android:padding="@dimen/header_btn_padding"
                 android:src="@drawable/ic_back_arrow"
                 app:tint="?attr/colorSecondary" />
 
+            <!-- Seçili Ay ve Yıl -->
             <TextView
                 android:id="@+id/txt_month_year"
                 android:layout_width="0dp"
@@ -93,73 +109,87 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:textColor="?attr/colorPrimary"
-                android:textSize="16sp"
+                android:textSize="@dimen/text_title_md"
                 android:textStyle="bold" />
 
+            <!-- Sonraki Ay -->
             <ImageView
                 android:id="@+id/btn_next_month"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/header_btn_size"
+                android:layout_height="@dimen/header_btn_size"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="@string/next_month"
                 android:focusable="true"
-                android:padding="10dp"
+                android:padding="@dimen/header_btn_padding"
                 android:src="@drawable/ic_forward_arrow"
                 app:tint="?attr/colorSecondary" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- View Mode Selector Toggle (Normal / Imsakiye) -->
+    <!-- Normal ve İmsakiye Modu Seçimi -->
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/toggle_view_mode"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
+        android:layout_marginHorizontal="@dimen/screen_padding_h"
         android:layout_marginTop="8dp"
         app:checkedButton="@id/btn_mode_normal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/month_bar"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:selectionRequired="true"
         app:singleSelection="true">
 
+        <!-- Normal Mod -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_mode_normal"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:minHeight="@dimen/btn_height_sm"
             android:text="@string/mode_normal"
-            android:textSize="13sp"
+            android:textSize="@dimen/text_body_sm"
             android:textStyle="bold"
             app:strokeColor="@color/card_stroke" />
 
+        <!-- İmsakiye Modu -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_mode_imsakiye"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:insetTop="0dp"
             android:insetBottom="0dp"
+            android:minHeight="@dimen/btn_height_sm"
             android:text="@string/mode_imsakiye"
-            android:textSize="13sp"
+            android:textSize="@dimen/text_body_sm"
             android:textStyle="bold"
             app:strokeColor="@color/card_stroke" />
+
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <!-- Imsakiye Live Countdown Card -->
+    <!-- Canlı İmsakiye Geri Sayım Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_imsakiye_live_info"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
+        android:layout_marginHorizontal="@dimen/screen_padding_h"
         android:layout_marginTop="8dp"
         android:visibility="gone"
-        app:cardCornerRadius="18dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toggle_view_mode"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -169,28 +199,33 @@
             android:background="@drawable/bg_dark_gradient_card"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="14dp">
+            android:padding="@dimen/card_padding_compact">
 
+            <!-- Geri Sayım Başlığı -->
             <TextView
                 android:id="@+id/txt_imsakiye_target_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/iftar_countdown_label"
                 android:textColor="@color/gold"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_body_md"
                 android:textStyle="bold" />
 
+            <!-- Canlı Geri Sayım -->
             <Chronometer
                 android:id="@+id/chrono_imsakiye_countdown"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:textColor="@color/white"
-                android:textSize="26sp"
+                android:textSize="@dimen/text_prayer_hero"
                 android:textStyle="bold" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Yükleme Göstergesi -->
     <ProgressBar
         android:id="@+id/progress_loading"
         android:layout_width="wrap_content"
@@ -201,29 +236,34 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/card_imsakiye_live_info" />
 
+    <!-- Hata Mesajı -->
     <TextView
         android:id="@+id/txt_error"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
+        android:layout_marginHorizontal="28dp"
         android:gravity="center"
         android:text="@string/aylik_vakitler_error"
         android:textColor="@color/text_muted"
-        android:textSize="14sp"
+        android:textSize="@dimen/text_body_md"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/card_imsakiye_live_info" />
 
+    <!-- Aylık Namaz Vakitleri Listesi -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_monthly"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:padding="12dp"
+        android:padding="@dimen/screen_padding_h"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/card_imsakiye_live_info" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_imsakiye_live_info"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

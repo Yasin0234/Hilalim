@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_square_root"
     android:layout_width="match_parent"
@@ -7,9 +8,8 @@
     android:background="@drawable/bg_dark_gradient_card"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="@dimen/card_padding_compact">
 
-    <!-- Location & Hijri Date -->
     <TextView
         android:id="@+id/widget_square_location"
         android:layout_width="wrap_content"
@@ -17,7 +17,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textColor="#B0BEC5"
-        android:textSize="11sp"
+        android:textSize="@dimen/text_micro"
         tools:text="İstanbul, Fatih" />
 
     <TextView
@@ -25,22 +25,24 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="1dp"
+        android:ellipsize="end"
+        android:maxLines="1"
         android:textColor="#90A4AE"
-        android:textSize="10sp"
+        android:textSize="@dimen/text_micro"
         tools:text="16 Cemaziyelevvel 1448" />
 
-    <!-- Center: Next Prayer Name -->
     <TextView
         android:id="@+id/widget_square_prayer_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:maxLines="1"
         android:textColor="@color/gold"
-        android:textSize="18sp"
+        android:textSize="@dimen/text_title_lg"
         android:textStyle="bold"
         tools:text="İkindi" />
 
-    <!-- Center: Countdown Chronometer -->
     <Chronometer
         android:id="@+id/widget_square_countdown"
         android:layout_width="wrap_content"
@@ -48,10 +50,9 @@
         android:layout_marginTop="2dp"
         android:format="%s"
         android:textColor="@color/white"
-        android:textSize="26sp"
+        android:textSize="@dimen/text_prayer_hero"
         android:textStyle="bold" />
 
-    <!-- Bottom: Target Time -->
     <TextView
         android:id="@+id/widget_square_target_time"
         android:layout_width="wrap_content"
@@ -61,7 +62,7 @@
         android:paddingHorizontal="10dp"
         android:paddingVertical="3dp"
         android:textColor="@color/gold"
-        android:textSize="12sp"
+        android:textSize="@dimen/text_caption"
         android:textStyle="bold"
         tools:text="15:42" />
 

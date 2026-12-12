@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -10,19 +11,22 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="24dp">
+        android:paddingHorizontal="@dimen/card_margin_h"
+        android:paddingBottom="@dimen/screen_bottom_pad">
 
-        <!-- Header Card -->
+        <!-- Başlık Kartı -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_tools_header"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/screen_padding_v"
             app:cardBackgroundColor="?attr/colorSurfaceContainer"
-            app:cardCornerRadius="20dp"
+            app:cardCornerRadius="@dimen/card_radius_md"
             app:cardElevation="2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/content_max_width"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp">
 
@@ -32,26 +36,26 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="@dimen/card_padding_compact"
+                android:paddingVertical="10dp">
 
                 <ImageView
                     android:id="@+id/btn_location"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="@dimen/icon_box_md"
+                    android:layout_height="@dimen/icon_box_md"
                     android:background="@drawable/bg_tool_icon"
                     android:clickable="true"
                     android:contentDescription="@string/select_location"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:src="@drawable/ic_location_rounded"
                     app:tint="?attr/colorSecondary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginHorizontal="10dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
@@ -63,7 +67,7 @@
                         android:gravity="center"
                         android:text="@string/tools_main_title"
                         android:textColor="?attr/colorPrimary"
-                        android:textSize="18sp"
+                        android:textSize="@dimen/text_title_lg"
                         android:textStyle="bold" />
 
                     <TextView
@@ -74,36 +78,41 @@
                         android:gravity="center"
                         android:text="@string/tools_subtitle"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textSize="@dimen/text_caption" />
+
                 </LinearLayout>
 
                 <ImageView
                     android:id="@+id/btn_settings"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
+                    android:layout_width="@dimen/icon_box_md"
+                    android:layout_height="@dimen/icon_box_md"
                     android:background="@drawable/bg_tool_icon"
                     android:clickable="true"
                     android:contentDescription="@string/nav_change_language"
                     android:focusable="true"
                     android:foreground="?attr/selectableItemBackgroundBorderless"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:src="@drawable/ic_settings_rounded"
                     app:tint="?attr/colorSecondary" />
+
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Hero Feature Card: En Yakın Cami -->
+        <!-- En Yakın Cami -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_nearest_mosque"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/card_margin_v"
             android:clickable="true"
             android:focusable="true"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/card_radius_lg"
             app:cardElevation="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/card_tools_header"
+            app:layout_constraintWidth_max="@dimen/content_max_width"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp">
 
@@ -111,15 +120,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_dark_gradient_card"
-                android:padding="20dp">
+                android:padding="@dimen/card_padding">
 
                 <ImageView
                     android:id="@+id/img_mosque_hero"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
+                    android:layout_width="@dimen/icon_box_lg"
+                    android:layout_height="@dimen/icon_box_lg"
                     android:background="@drawable/bg_hero_icon"
                     android:contentDescription="@null"
-                    android:padding="12dp"
+                    android:padding="11dp"
                     android:src="@drawable/ic_mosque"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -129,10 +138,10 @@
                     android:id="@+id/txt_mosque_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="14dp"
                     android:text="@string/tool_nearest_mosque"
                     android:textColor="@color/white"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_title_lg"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/img_mosque_hero"
@@ -142,12 +151,12 @@
                     android:id="@+id/txt_mosque_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="14dp"
                     android:layout_marginTop="4dp"
                     android:alpha="0.82"
                     android:text="@string/tool_nearest_mosque_desc"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/img_mosque_hero"
                     app:layout_constraintTop_toBottomOf="@id/txt_mosque_title" />
@@ -156,537 +165,625 @@
                     android:id="@+id/btn_open_maps"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="12dp"
                     android:backgroundTint="@color/gold"
+                    android:minHeight="@dimen/btn_height_sm"
                     android:text="@string/fab_nearest_mosque"
                     android:textColor="@color/deep_charcoal"
-                    app:cornerRadius="14dp"
+                    android:textSize="@dimen/text_body_sm"
+                    app:cornerRadius="@dimen/card_radius_sm"
                     app:icon="@drawable/ic_explore_24"
                     app:iconTint="@color/deep_charcoal"
                     app:layout_constraintStart_toStartOf="@id/txt_mosque_desc"
                     app:layout_constraintTop_toBottomOf="@id/txt_mosque_desc" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tools Grid (2 Columns) -->
+        <!-- Responsive Araç Kartları -->
         <LinearLayout
             android:id="@+id/tools_grid_container"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="14dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@id/card_nearest_mosque">
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/card_nearest_mosque"
+            app:layout_constraintWidth_max="@dimen/content_max_width">
 
-            <!-- Row 1 -->
+            <!-- SATIR 1 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
-                <!-- Esma-ül Hüsna -->
+                <!-- Esmaül Hüsna -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_esma"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_diamond"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_esma"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Namaz Rehberi -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_namaz_rehberi"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_pray"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_namaz_rehberi"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
-            <!-- Row 2 -->
+            <!-- SATIR 2 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <!-- Zikirmatik -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_zikirmatik"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_touch"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_zikirmatik"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Dini Günler -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_dini_gunler"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_dini_gunler"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_dini_gunler"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
-            <!-- Row 3 -->
+            <!-- SATIR 3 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
-                <!-- Aylık Namaz Vakitleri -->
+                <!-- Aylık Vakitler -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_aylik_vakitler"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_aylik_vakitler"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_aylik_vakitler"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Zekat Hesapla -->
+                <!-- Zekat Hesaplama -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_zekat"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_calculator"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_zekat"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
-            <!-- Row 4 -->
+            <!-- SATIR 4 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <!-- Dualar -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_dualar"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_dua_hands"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_dualar"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Bildirimler & Ezan -->
+                <!-- Bildirimler -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_notifications"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_notifications"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/nav_notifications"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
 
-            <!-- Row 5: Namaz Takibi & Kaza Takibi -->
+            <!-- SATIR 5 -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
-                <!-- Namaz Takibim -->
+                <!-- Namaz Takibi -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_namaz_takip"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_pray"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_namaz_takip"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Kaza Takip -->
+                <!-- Kaza Takibi -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_kaza_takip"
                     android:layout_width="0dp"
-                    android:layout_height="128dp"
-                    android:layout_margin="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginVertical="5dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true"
                     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                    app:cardCornerRadius="20dp"
+                    app:cardCornerRadius="@dimen/card_radius_md"
                     app:cardElevation="2dp"
                     app:strokeColor="@color/card_stroke"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
+                        android:minHeight="@dimen/tool_card_min_height"
                         android:orientation="vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="14dp">
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="12dp">
 
                         <ImageView
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="@dimen/tool_card_icon_size"
+                            android:layout_height="@dimen/tool_card_icon_size"
                             android:background="@drawable/bg_tool_icon"
                             android:contentDescription="@null"
-                            android:padding="13dp"
+                            android:padding="@dimen/tool_card_icon_pad"
                             android:src="@drawable/ic_calendar_event"
                             app:tint="?attr/colorSecondary" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="8dp"
                             android:ellipsize="end"
                             android:gravity="center"
                             android:maxLines="2"
                             android:text="@string/tool_kaza_takip"
                             android:textColor="?attr/colorPrimary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="@dimen/text_body_md"
+                            android:textStyle="bold"
+                            app:autoSizeMaxTextSize="@dimen/text_body_md"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeTextType="uniform" />
+
                     </LinearLayout>
+
                 </com.google.android.material.card.MaterialCardView>
+
             </LinearLayout>
+
         </LinearLayout>
 
-        <!-- Günün Duası Card -->
+        <!-- Günün Duası -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_araclar_daily_dua"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="@dimen/card_margin_v"
             android:clickable="true"
             android:focusable="true"
-            app:cardCornerRadius="24dp"
+            app:cardCornerRadius="@dimen/card_radius_lg"
             app:cardElevation="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tools_grid_container"
+            app:layout_constraintWidth_max="@dimen/content_max_width"
             app:strokeColor="@color/card_stroke"
             app:strokeWidth="1dp">
 
@@ -695,7 +792,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_dark_gradient_card"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="@dimen/card_padding">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -704,8 +801,8 @@
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
                         android:background="@drawable/bg_hero_icon"
                         android:contentDescription="@null"
                         android:padding="7dp"
@@ -716,63 +813,66 @@
                         android:id="@+id/dua_title"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
+                        android:layout_marginStart="10dp"
                         android:layout_weight="1"
                         android:text="@string/gunun_duasi_title"
                         android:textColor="@color/white"
-                        android:textSize="18sp"
+                        android:textSize="@dimen/text_title_lg"
                         android:textStyle="bold" />
 
                     <ImageView
                         android:id="@+id/btn_araclar_refresh_dua"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="@dimen/action_btn_size"
+                        android:layout_height="@dimen/action_btn_size"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:contentDescription="@string/gunun_duasi_title"
                         android:focusable="true"
-                        android:padding="7dp"
+                        android:padding="@dimen/action_btn_pad"
                         android:src="@drawable/ic_refresh"
                         app:tint="@color/gold" />
+
                 </LinearLayout>
 
                 <TextView
                     android:id="@+id/dua_arabic"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="14dp"
                     android:gravity="center"
                     android:lineSpacingExtra="6dp"
                     android:text="@string/gunun_duasi_arabic"
                     android:textColor="@color/gold"
-                    android:textSize="22sp" />
+                    android:textSize="@dimen/text_arabic_lg" />
 
                 <TextView
                     android:id="@+id/dua_turkish"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="10dp"
                     android:alpha="0.88"
                     android:gravity="center"
                     android:lineSpacingExtra="3dp"
                     android:text="@string/gunun_duasi_turkish"
                     android:textColor="@color/white"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/text_body_md"
                     android:textStyle="italic" />
 
                 <TextView
                     android:id="@+id/txt_araclar_dua_source"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:alpha="0.85"
                     android:gravity="center"
                     android:textColor="@color/gold"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_caption"
                     android:visibility="gone" />
 
             </LinearLayout>
+
         </com.google.android.material.card.MaterialCardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.core.widget.NestedScrollView>

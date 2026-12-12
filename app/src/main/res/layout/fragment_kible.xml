@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -7,17 +8,20 @@
     android:background="?attr/colorSurface"
     tools:context=".KibleFragment">
 
-    <!-- Top Location & Direction Card -->
+    <!-- Konum ve Yön Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_qibla_location"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="@dimen/screen_padding_v"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="2dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -26,22 +30,22 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp">
+            android:paddingHorizontal="@dimen/card_padding_compact"
+            android:paddingVertical="10dp">
 
             <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/icon_box_sm"
+                android:layout_height="@dimen/icon_box_sm"
                 android:background="@drawable/bg_tool_icon"
                 android:contentDescription="@null"
-                android:padding="8dp"
+                android:padding="7dp"
                 android:src="@drawable/ic_location_rounded"
                 app:tint="?attr/colorSecondary" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
+                android:layout_marginHorizontal="10dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -49,9 +53,11 @@
                     android:id="@+id/qibla_main_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="@string/qibla_title"
                     android:textColor="?attr/colorPrimary"
-                    android:textSize="17sp"
+                    android:textSize="@dimen/text_title_md"
                     android:textStyle="bold" />
 
                 <TextView
@@ -59,31 +65,37 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
                     android:text="@string/qibla_location_mock"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
+                    android:textSize="@dimen/text_caption" />
+
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_location"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="wrap_content"
                 android:minWidth="0dp"
+                android:minHeight="@dimen/btn_height_sm"
                 android:paddingHorizontal="12dp"
                 android:text="@string/btn_set_location"
                 android:textAllCaps="false"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 app:cornerRadius="12dp" />
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Mode Switcher: Pusula | Harita -->
+    <!-- Pusula ve Harita Modu -->
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/toggle_qibla_mode"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="8dp"
         app:checkedButton="@id/btn_mode_compass"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -95,33 +107,41 @@
             android:id="@+id/btn_mode_compass"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/btn_height_sm"
             android:text="@string/qibla_mode_compass"
             android:textAllCaps="false"
+            android:textSize="@dimen/text_body_sm"
             app:icon="@drawable/ic_explore_24" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_mode_map"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/btn_height_sm"
             android:text="@string/qibla_mode_map"
             android:textAllCaps="false"
+            android:textSize="@dimen/text_body_sm"
             app:icon="@drawable/ic_location_rounded" />
+
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <!-- Compass Visualization Card -->
+    <!-- Responsive Pusula Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/compass_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginVertical="10dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginVertical="8dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="28dp"
+        app:cardCornerRadius="@dimen/card_radius_lg"
         app:cardElevation="3dp"
         app:layout_constraintBottom_toTopOf="@id/calibration_card"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toggle_qibla_mode"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -129,108 +149,129 @@
             android:id="@+id/compass_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="12dp">
+            android:padding="@dimen/card_padding_compact">
 
+            <!-- Üst Yön İşaretçisi -->
             <View
                 android:id="@+id/view_top_marker"
                 android:layout_width="14dp"
                 android:layout_height="14dp"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="2dp"
                 android:background="@drawable/ic_compass_point"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <!-- 1:1 Oranlı Responsive Pusula -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/compass_area"
-                android:layout_width="260dp"
-                android:layout_height="260dp"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="4dp"
                 app:layout_constraintBottom_toTopOf="@id/status_container"
+                app:layout_constraintDimensionRatio="1:1"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_max="@dimen/qibla_compass_max_size"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/view_top_marker">
+                app:layout_constraintTop_toBottomOf="@id/view_top_marker"
+                app:layout_constraintWidth_max="@dimen/qibla_compass_max_size">
 
+                <!-- Dış Daire -->
                 <View
                     android:id="@+id/outer_circle"
-                    android:layout_width="240dp"
-                    android:layout_height="240dp"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
                     android:background="@drawable/bg_compass_circle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.92"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.92" />
 
+                <!-- İç Daire -->
                 <View
                     android:id="@+id/inner_circle"
-                    android:layout_width="168dp"
-                    android:layout_height="168dp"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
                     android:alpha="0.55"
                     android:background="@drawable/bg_compass_circle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.65"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.65" />
 
+                <!-- Kuzey -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="10dp"
                     android:text="N"
                     android:textColor="@color/secondary"
-                    android:textSize="16sp"
+                    android:textSize="@dimen/text_title_md"
                     android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="@id/outer_circle"
+                    app:layout_constraintStart_toStartOf="@id/outer_circle"
                     app:layout_constraintTop_toTopOf="@id/outer_circle" />
 
+                <!-- Güney -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
+                    android:layout_marginBottom="10dp"
                     android:text="S"
                     android:textColor="@color/text_muted"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     android:textStyle="bold"
                     app:layout_constraintBottom_toBottomOf="@id/outer_circle"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintEnd_toEndOf="@id/outer_circle"
+                    app:layout_constraintStart_toStartOf="@id/outer_circle" />
 
+                <!-- Doğu -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="12dp"
                     android:text="E"
                     android:textColor="@color/text_muted"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/outer_circle"
                     app:layout_constraintEnd_toEndOf="@id/outer_circle"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@id/outer_circle" />
 
+                <!-- Batı -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
+                    android:layout_marginStart="12dp"
                     android:text="W"
                     android:textColor="@color/text_muted"
-                    android:textSize="13sp"
+                    android:textSize="@dimen/text_body_sm"
                     android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/outer_circle"
                     app:layout_constraintStart_toStartOf="@id/outer_circle"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="@id/outer_circle" />
 
+                <!-- Kıble İğnesi -->
                 <ImageView
                     android:id="@+id/qibla_indicator"
-                    android:layout_width="112dp"
-                    android:layout_height="112dp"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
                     android:contentDescription="@string/qibla_title"
                     android:src="@drawable/ic_qibla_needle"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.44"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.44" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <!-- Derece ve Durum Bilgisi -->
             <LinearLayout
                 android:id="@+id/status_container"
                 android:layout_width="wrap_content"
@@ -246,40 +287,47 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_degree_label"
-                    android:paddingHorizontal="20dp"
-                    android:paddingVertical="6dp"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="5dp"
                     android:text="@string/qibla_degree_mock"
                     android:textColor="@color/white"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_countdown"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/txt_qibla_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
                     android:text="@string/qibla_turn_hint"
                     android:textColor="@color/text_muted"
-                    android:textSize="12sp"
+                    android:textSize="@dimen/text_caption"
                     android:textStyle="bold" />
+
             </LinearLayout>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Map Qibla Card (Shown in Map Mode) -->
+    <!-- Harita Modu Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/map_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="10dp"
         android:visibility="gone"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="28dp"
+        app:cardCornerRadius="@dimen/card_radius_lg"
         app:cardElevation="3dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toggle_qibla_mode"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -298,7 +346,7 @@
                 android:id="@+id/fab_recenter_map"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="14dp"
+                android:layout_margin="12dp"
                 android:contentDescription="@string/qibla_recenter_map"
                 android:src="@drawable/ic_location_rounded"
                 app:backgroundTint="@color/gold"
@@ -313,25 +361,30 @@
                 android:layout_height="wrap_content"
                 android:background="?attr/colorSurfaceContainer"
                 android:gravity="center"
-                android:padding="12dp"
+                android:padding="10dp"
                 android:text="@string/qibla_map_hint"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_caption"
                 app:layout_constraintBottom_toBottomOf="parent" />
+
         </androidx.constraintlayout.widget.ConstraintLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Calibration Info Card -->
+    <!-- Kalibrasyon Bilgilendirme Kartı -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/calibration_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginBottom="12dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginBottom="10dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-        app:cardCornerRadius="20dp"
+        app:cardCornerRadius="@dimen/card_radius_md"
         app:cardElevation="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
         app:strokeColor="@color/card_stroke"
         app:strokeWidth="1dp">
 
@@ -340,21 +393,21 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="14dp">
+            android:padding="@dimen/card_padding_compact">
 
             <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
+                android:layout_width="@dimen/icon_box_sm"
+                android:layout_height="@dimen/icon_box_sm"
                 android:background="@drawable/bg_calibration_icon"
                 android:contentDescription="@null"
-                android:padding="8dp"
+                android:padding="7dp"
                 android:src="@drawable/ic_explore_24"
                 app:tint="@color/secondary" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -364,7 +417,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/calibration_title"
                     android:textColor="?attr/colorPrimary"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/text_body_md"
                     android:textStyle="bold" />
 
                 <TextView
@@ -374,9 +427,12 @@
                     android:layout_marginTop="2dp"
                     android:text="@string/calibration_desc"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="12sp" />
+                    android:textSize="@dimen/text_caption" />
+
             </LinearLayout>
+
         </LinearLayout>
+
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

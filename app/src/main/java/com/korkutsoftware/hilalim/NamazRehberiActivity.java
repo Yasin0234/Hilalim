@@ -120,7 +120,7 @@ public class NamazRehberiActivity extends BaseActivity {
         ImageView imageView = new ImageView(this);
         imageView.setImageResource(imageRes);
         imageView.setAdjustViewBounds(true);
-        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        int pad = getResources().getDimensionPixelSize(R.dimen.card_padding);
         imageView.setPadding(pad, pad, pad, 0);
 
         new AlertDialog.Builder(this)

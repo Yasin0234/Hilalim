@@ -1,67 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Geri Butonu -->
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/white" />
 
+        <!-- Sayfa Başlığı -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/mosques_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btn_open_external_maps"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Haritalarda Aç Butonu -->
         <ImageView
             android:id="@+id/btn_open_external_maps"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mosques_open_all_maps"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_explore_24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/gold" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Arama Mesafesi Bilgilendirmesi -->
     <TextView
         android:id="@+id/txt_mosques_subtitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorSurfaceContainer"
-        android:paddingHorizontal="16dp"
+        android:paddingHorizontal="@dimen/screen_padding_h"
         android:paddingVertical="10dp"
         android:text="@string/mosques_radius_info"
         android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="12sp"
+        android:textSize="@dimen/text_caption"
         app:layout_constraintTop_toBottomOf="@id/header" />
 
+    <!-- Yükleme Göstergesi -->
     <ProgressBar
         android:id="@+id/progress_loading"
         android:layout_width="wrap_content"
@@ -72,42 +87,53 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle" />
 
+    <!-- Hata ve Boş Liste Mesajı -->
     <TextView
         android:id="@+id/txt_empty_error"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="28dp"
+        android:layout_marginHorizontal="24dp"
         android:gravity="center"
         android:text="@string/mosques_load_error"
         android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="14sp"
+        android:textSize="@dimen/text_body_md"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/btn_maps_fallback"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle" />
 
+    <!-- Yakın Camiler Listesi -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_mosques"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:padding="14dp"
+        android:padding="@dimen/screen_padding_h"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/btn_maps_fallback"
-        app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle" />
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
+    <!-- Alternatif Harita Yönlendirme Butonu -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_maps_fallback"
         style="@style/Widget.Material3.Button.TonalButton"
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginBottom="14dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding_h"
+        android:layout_marginBottom="@dimen/bottom_nav_margin_b"
+        android:minHeight="@dimen/btn_height_md"
         android:text="@string/mosques_open_all_maps"
         android:textAllCaps="false"
-        app:cornerRadius="16dp"
+        android:textSize="@dimen/text_body_md"
+        app:cornerRadius="@dimen/card_radius_md"
         app:icon="@drawable/ic_explore_24"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

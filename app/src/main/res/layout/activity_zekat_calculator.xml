@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
+    <!-- Üst Başlık Çubuğu -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/zekat_header"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="wrap_content"
         android:background="@color/header_bg"
-        android:paddingHorizontal="16dp"
+        android:minHeight="@dimen/header_height"
+        android:paddingHorizontal="@dimen/header_padding_h"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/btn_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/header_btn_size"
+            android:layout_height="@dimen/header_btn_size"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/desc_back"
-            android:padding="8dp"
+            android:padding="@dimen/header_btn_padding"
             android:src="@drawable/ic_back_arrow"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -26,30 +30,41 @@
             app:tint="@color/white" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
             android:text="@string/zekat_title"
             android:textColor="@color/white"
-            android:textSize="18sp"
+            android:textSize="@dimen/text_header_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_back"
             app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Kaydırılabilir Ana İçerik -->
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/zekat_header">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/zekat_header"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/screen_padding_h"
+            android:paddingBottom="@dimen/screen_bottom_pad">
 
+            <!-- Zekat ve Fitre Modu -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chip_group_zekat_mode"
                 android:layout_width="wrap_content"
@@ -72,16 +87,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/zekat_tab_fitre" />
+
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- Zekat Paneli -->
+            <!-- Zekat Hesaplama Formu -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_zekat_form"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="22dp"
+                app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="2dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
@@ -90,150 +106,181 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/card_padding">
 
+                    <!-- Nakit Para -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/zekat_cash_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_cash"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Döviz -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
                         android:hint="@string/zekat_forex_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_forex"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Altın Miktarı ve Gram Fiyatı -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="6dp"
+                            android:layout_marginEnd="5dp"
                             android:layout_weight="1"
                             android:hint="@string/zekat_gold_hint">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_gold"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="5dp"
                             android:layout_weight="1"
                             android:hint="@string/gold_price_per_gram">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_gold_price"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal"
                                 android:text="3000" />
+
                         </com.google.android.material.textfield.TextInputLayout>
+
                     </LinearLayout>
 
+                    <!-- Gümüş Miktarı ve Gram Fiyatı -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
                         android:orientation="horizontal">
 
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="6dp"
+                            android:layout_marginEnd="5dp"
                             android:layout_weight="1"
                             android:hint="@string/zekat_silver_hint">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_silver"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal" />
+
                         </com.google.android.material.textfield.TextInputLayout>
 
                         <com.google.android.material.textfield.TextInputLayout
                             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="5dp"
                             android:layout_weight="1"
                             android:hint="@string/silver_price_per_gram">
+
                             <com.google.android.material.textfield.TextInputEditText
                                 android:id="@+id/et_silver_price"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:inputType="numberDecimal"
                                 android:text="38" />
+
                         </com.google.android.material.textfield.TextInputLayout>
+
                     </LinearLayout>
 
+                    <!-- Ticari Mallar -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
                         android:hint="@string/zekat_trade_goods_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_trade_goods"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Borçlar -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
                         android:hint="@string/zekat_debts_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_debts"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Zekat Hesaplama Butonu -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_calculate"
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:layout_marginTop="18dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:minHeight="@dimen/btn_height_md"
                         android:text="@string/zekat_calculate"
-                        app:cornerRadius="16dp" />
+                        android:textSize="@dimen/text_title_md"
+                        app:cornerRadius="@dimen/card_radius_md" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Fitre & Fidye Paneli -->
+            <!-- Fitre ve Fidye Hesaplama Formu -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_fitre_form"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:visibility="gone"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="22dp"
+                app:cardCornerRadius="@dimen/card_radius_lg"
                 app:cardElevation="2dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
@@ -242,65 +289,79 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/card_padding">
 
+                    <!-- Kişi Sayısı -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/fitre_person_count_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_fitre_persons"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:text="1" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Gün Sayısı -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
                         android:hint="@string/fitre_days_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_fitre_days"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="number"
                             android:text="1" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Fitre Tutarı -->
                     <com.google.android.material.textfield.TextInputLayout
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="10dp"
                         android:hint="@string/fitre_amount_hint">
+
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_fitre_amount"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:inputType="numberDecimal"
                             android:text="180" />
+
                     </com.google.android.material.textfield.TextInputLayout>
 
+                    <!-- Fitre Hesaplama Butonu -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_calculate_fitre"
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:layout_marginTop="18dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:minHeight="@dimen/btn_height_md"
                         android:text="@string/zekat_calculate"
-                        app:cornerRadius="16dp" />
+                        android:textSize="@dimen/text_title_md"
+                        app:cornerRadius="@dimen/card_radius_md" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Sonuç Kartı -->
+            <!-- Hesaplama Sonucu Kartı -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                app:cardCornerRadius="20dp"
+                android:layout_marginTop="@dimen/card_margin_v"
+                app:cardCornerRadius="@dimen/card_radius_md"
                 app:cardElevation="3dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
@@ -310,7 +371,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_dark_gradient_card"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="@dimen/card_padding">
 
                     <TextView
                         android:id="@+id/txt_result"
@@ -320,11 +381,15 @@
                         android:lineSpacingExtra="4dp"
                         android:text="@string/zekat_result_initial"
                         android:textColor="@color/gold"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_title_md"
                         android:textStyle="bold" />
+
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

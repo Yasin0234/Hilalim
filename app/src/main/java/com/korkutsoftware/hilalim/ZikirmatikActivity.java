@@ -276,7 +276,7 @@ public class ZikirmatikActivity extends BaseActivity {
     private void showAddCustomZikirDialog() {
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        int pad = getResources().getDimensionPixelSize(R.dimen.card_padding);
         layout.setPadding(pad, pad / 2, pad, 0);
 
         EditText etName = new EditText(this);
