@@ -6,48 +6,66 @@
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
 
-    <!-- Üst Başlık Çubuğu -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- Yüzen Cam Başlık Kartı -->
+    <com.google.android.material.card.MaterialCardView
         android:id="@+id/header"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/header_bg"
-        android:minHeight="@dimen/header_height"
-        android:paddingHorizontal="@dimen/header_padding_h"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="@dimen/screen_padding_v"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:strokeWidth="0dp">
 
-        <!-- Geri Butonu -->
-        <ImageView
-            android:id="@+id/btn_back"
-            android:layout_width="@dimen/header_btn_size"
-            android:layout_height="@dimen/header_btn_size"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/desc_back"
-            android:padding="@dimen/header_btn_padding"
-            android:src="@drawable/ic_back_arrow"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/white" />
-
-        <!-- Sayfa Başlığı -->
-        <TextView
-            android:layout_width="0dp"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="8dp"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="@string/namaz_rehberi_title"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_header_title"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/btn_back"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:background="@drawable/bg_hero_glass_card"
+            android:minHeight="@dimen/header_height"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- Geri Butonu -->
+            <ImageView
+                android:id="@+id/btn_back"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/desc_back"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/header_action_btn_pad"
+                android:src="@drawable/ic_back_arrow"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/gold" />
+
+            <!-- Sayfa Başlığı -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="10dp"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/namaz_rehberi_title"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_header_title"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/btn_back"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Kaydırılabilir Ana İçerik -->
     <androidx.core.widget.NestedScrollView
@@ -88,6 +106,7 @@
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:chipCornerRadius="20dp"
                         android:checked="true"
                         android:text="@string/guide_tab_prayers" />
 
@@ -97,6 +116,7 @@
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:chipCornerRadius="20dp"
                         android:text="@string/guide_tab_abdest" />
 
                     <!-- Özel Namazlar -->
@@ -105,6 +125,7 @@
                         style="@style/Widget.Material3.Chip.Filter"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        app:chipCornerRadius="20dp"
                         android:text="@string/guide_tab_special" />
 
                 </com.google.android.material.chip.ChipGroup>
@@ -145,8 +166,8 @@
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="@dimen/card_radius_md"
-                        app:cardElevation="2dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
@@ -187,8 +208,8 @@
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="@dimen/card_radius_md"
-                        app:cardElevation="2dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
@@ -229,8 +250,8 @@
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="@dimen/card_radius_md"
-                        app:cardElevation="2dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
@@ -270,8 +291,8 @@
                         android:clickable="true"
                         android:focusable="true"
                         app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                        app:cardCornerRadius="@dimen/card_radius_md"
-                        app:cardElevation="2dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp"
                         app:strokeColor="@color/card_stroke"
                         app:strokeWidth="1dp">
 
