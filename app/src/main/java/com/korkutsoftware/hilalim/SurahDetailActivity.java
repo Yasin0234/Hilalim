@@ -66,6 +66,8 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
     private SeekBar seekMiniAudio;
     private boolean userSeeking = false;
     private int playingVerseId = -1;
+    private int lastObservedAudioSurahId = -1;
+    private boolean lastObservedPlaying = false;
 
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -244,17 +246,19 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
 
     private void syncMiniPlayerInitialState() {
         if (QuranAudioService.isActive()) {
+            lastObservedAudioSurahId = QuranAudioService.getCurrentSurahId();
             onAudioStateChanged(
                     true,
                     QuranAudioService.isPlayingNow(),
                     QuranAudioService.getCurrentSurahId(),
                     QuranAudioService.getCurrentVerseId(),
                     QuranAudioService.getCurrentSurahName(),
-                    0L,
-                    0L,
+                    QuranAudioService.getCurrentPositionMs(),
+                    QuranAudioService.getCurrentDurationMs(),
                     QuranPrefsHelper.getRepeatCount(this)
             );
         } else if (miniPlayerCard != null) {
+            lastObservedAudioSurahId = -1;
             miniPlayerCard.setVisibility(View.GONE);
             playingVerseId = -1;
         }
@@ -291,6 +295,7 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
         intent.putExtra(QuranAudioService.EXTRA_SURAH_NAME, currentSurahName);
         intent.putExtra(QuranAudioService.EXTRA_VERSE_ID, verseId);
         intent.putExtra(QuranAudioService.EXTRA_MAX_VERSES, maxVerses);
+        intent.putExtra(QuranAudioService.EXTRA_OPEN_MUSHAF, false);
         ContextCompat.startForegroundService(this, intent);
     }
 
@@ -306,6 +311,7 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
         mainHandler.post(() -> {
             if (isFinishing() || isDestroyed() || miniPlayerCard == null) return;
             if (!active) {
+                lastObservedAudioSurahId = -1;
                 miniPlayerCard.setVisibility(View.GONE);
                 if (playingVerseId != -1) {
                     playingVerseId = -1;
@@ -313,15 +319,40 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
                 }
                 return;
             }
+            if (playing && lastObservedAudioSurahId != -1
+                    && lastObservedAudioSurahId != surahId
+                    && currentSurahId == lastObservedAudioSurahId) {
+                lastObservedAudioSurahId = surahId;
+                currentSurahId = surahId;
+                targetVerseId = verseId;
+                updateNavigationButtons();
+                updateSurahTitle(currentSurahId);
+                loadDataAsync(currentSurahId);
+            } else {
+                lastObservedAudioSurahId = surahId;
+            }
+
             miniPlayerCard.setVisibility(View.VISIBLE);
+            miniPlayerCard.setOnClickListener(v -> {
+                if (surahId > 0 && surahId != currentSurahId) {
+                    currentSurahId = surahId;
+                    targetVerseId = verseId;
+                    updateNavigationButtons();
+                    updateSurahTitle(currentSurahId);
+                    loadDataAsync(currentSurahId);
+                }
+            });
             if (btnMiniPlayPause != null) {
                 btnMiniPlayPause.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play_arrow);
             }
             if (txtMiniTitle != null) {
-                txtMiniTitle.setText(surahName + " • " + getString(R.string.quran_verse_format, verseId));
+                String title = surahName + " • " + getString(R.string.quran_verse_format, verseId);
+                txtMiniTitle.setText(title);
             }
             if (txtMiniReciter != null) {
-                txtMiniReciter.setText(QuranReciterHelper.getReciterName(this, QuranPrefsHelper.getReciterIndex(this)));
+                String reciterInfo = QuranReciterHelper.getReciterName(this, QuranPrefsHelper.getReciterIndex(this))
+                        + " · " + getString(R.string.quran_live_reading_badge);
+                txtMiniReciter.setText(reciterInfo);
             }
             if (txtMiniRepeat != null) {
                 txtMiniRepeat.setText(getString(R.string.quran_repeat_format, repeatTarget));
@@ -338,6 +369,8 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
             }
 
             int newHighlight = (surahId == currentSurahId) ? verseId : -1;
+            boolean playStateChanged = (lastObservedPlaying != playing);
+            lastObservedPlaying = playing;
             if (newHighlight != playingVerseId) {
                 playingVerseId = newHighlight;
                 if (currentAdapter != null) {
@@ -351,7 +384,7 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
                         }
                     }
                 }
-            } else if (currentAdapter != null) {
+            } else if (playStateChanged && currentAdapter != null) {
                 currentAdapter.notifyDataSetChanged();
             }
         });

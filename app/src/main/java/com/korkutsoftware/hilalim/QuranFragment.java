@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.Filter;
 import android.widget.Filterable;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -29,8 +30,10 @@ import com.korkutsoftware.hilalim.data.db.AppDatabase;
 import com.korkutsoftware.hilalim.data.db.QuranDao;
 import com.korkutsoftware.hilalim.data.db.QuranVerseEntity;
 import com.korkutsoftware.hilalim.util.JuzHelper;
+import com.korkutsoftware.hilalim.util.MushafPageHelper;
 import com.korkutsoftware.hilalim.util.QuranImportHelper;
 import com.korkutsoftware.hilalim.util.QuranPrefsHelper;
+import com.korkutsoftware.hilalim.util.QuranReciterHelper;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -41,7 +44,7 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class QuranFragment extends Fragment {
+public class QuranFragment extends Fragment implements QuranAudioService.AudioStateListener {
 
     public static final String PREFS_QURAN = QuranPrefsHelper.PREFS_QURAN;
     public static final String KEY_LAST_SURAH_ID = QuranPrefsHelper.KEY_LAST_SURAH_ID;
@@ -58,6 +61,9 @@ public class QuranFragment extends Fragment {
     private JuzAdapter juzAdapter;
     private BookmarkAdapter bookmarkAdapter;
     private View cardContinueReading;
+    private View cardQuranPlayingBanner;
+    private TextView txtQuranTabBanner;
+    private ImageView btnQuranTabPlayPause;
     private View btnClearSearch;
     private EditText etSearch;
     private TextView txtLastSurahName, txtBookmarksEmpty;
@@ -110,6 +116,47 @@ public class QuranFragment extends Fragment {
             });
         }
 
+        cardQuranPlayingBanner = view.findViewById(R.id.card_quran_playing_banner);
+        txtQuranTabBanner = view.findViewById(R.id.txt_quran_tab_banner);
+        btnQuranTabPlayPause = view.findViewById(R.id.btn_quran_tab_play_pause);
+        View btnQuranTabStop = view.findViewById(R.id.btn_quran_tab_stop);
+
+        if (cardQuranPlayingBanner != null) {
+            cardQuranPlayingBanner.setOnClickListener(v -> {
+                if (getActivity() == null) return;
+                if (QuranAudioService.isStartedFromMushaf()) {
+                    Intent intent = new Intent(getActivity(), MushafReaderActivity.class);
+                    intent.putExtra(MushafReaderActivity.EXTRA_PAGE,
+                            MushafPageHelper.getPageForVerse(
+                                    getActivity(),
+                                    QuranAudioService.getCurrentSurahId(),
+                                    QuranAudioService.getCurrentVerseId()));
+                    startActivity(intent);
+                } else {
+                    openSurah(
+                            QuranAudioService.getCurrentSurahId(),
+                            QuranAudioService.getCurrentSurahName(),
+                            QuranAudioService.getCurrentVerseId());
+                }
+            });
+        }
+        if (btnQuranTabPlayPause != null) {
+            btnQuranTabPlayPause.setOnClickListener(v -> {
+                if (getContext() == null) return;
+                Intent intent = new Intent(getContext(), QuranAudioService.class);
+                intent.setAction(QuranAudioService.ACTION_TOGGLE_PLAY_PAUSE);
+                getContext().startService(intent);
+            });
+        }
+        if (btnQuranTabStop != null) {
+            btnQuranTabStop.setOnClickListener(v -> {
+                if (getContext() == null) return;
+                Intent intent = new Intent(getContext(), QuranAudioService.class);
+                intent.setAction(QuranAudioService.ACTION_STOP);
+                getContext().startService(intent);
+            });
+        }
+
         rv = view.findViewById(R.id.rv_surah);
         rv.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -154,12 +201,58 @@ public class QuranFragment extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        QuranAudioService.addListener(this);
+        if (QuranAudioService.isActive() && getContext() != null) {
+            onAudioStateChanged(
+                    true,
+                    QuranAudioService.isPlayingNow(),
+                    QuranAudioService.getCurrentSurahId(),
+                    QuranAudioService.getCurrentVerseId(),
+                    QuranAudioService.getCurrentSurahName(),
+                    QuranAudioService.getCurrentPositionMs(),
+                    QuranAudioService.getCurrentDurationMs(),
+                    QuranPrefsHelper.getRepeatCount(getContext())
+            );
+        } else {
+            onAudioStateChanged(false, false, -1, -1, "", 0L, 0L, 1);
+        }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        QuranAudioService.removeListener(this);
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         refreshContinueReadingCard();
         if (currentMode == MODE_BOOKMARKS) {
             loadBookmarksIntoAdapter();
         }
+    }
+
+    @Override
+    public void onAudioStateChanged(boolean active, boolean playing, int surahId, int verseId,
+                                    String surahName, long positionMs, long durationMs, int repeatTarget) {
+        mainHandler.post(() -> {
+            if (!isAdded() || getContext() == null || cardQuranPlayingBanner == null) return;
+            if (!active) {
+                cardQuranPlayingBanner.setVisibility(View.GONE);
+                return;
+            }
+            cardQuranPlayingBanner.setVisibility(View.VISIBLE);
+            if (txtQuranTabBanner != null) {
+                String reciter = QuranReciterHelper.getReciterName(getContext(), QuranPrefsHelper.getReciterIndex(getContext()));
+                txtQuranTabBanner.setText(getString(R.string.quran_live_banner_format, reciter, surahName, verseId));
+            }
+            if (btnQuranTabPlayPause != null) {
+                btnQuranTabPlayPause.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play_arrow);
+            }
+        });
     }
 
     @Override

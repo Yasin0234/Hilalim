@@ -24,11 +24,18 @@ import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.session.MediaSession;
 
+import com.korkutsoftware.hilalim.data.db.AppDatabase;
+import com.korkutsoftware.hilalim.data.db.QuranVerseEntity;
+import com.korkutsoftware.hilalim.util.LibraryRepository;
+import com.korkutsoftware.hilalim.util.MushafPageHelper;
 import com.korkutsoftware.hilalim.util.QuranPrefsHelper;
 import com.korkutsoftware.hilalim.util.QuranReciterHelper;
 
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class QuranAudioService extends Service {
 
@@ -48,6 +55,7 @@ public class QuranAudioService extends Service {
     public static final String EXTRA_VERSE_ID = "extra_verse_id";
     public static final String EXTRA_MAX_VERSES = "extra_max_verses";
     public static final String EXTRA_SEEK_POS_MS = "extra_seek_pos_ms";
+    public static final String EXTRA_OPEN_MUSHAF = "extra_open_mushaf";
 
     public interface AudioStateListener {
         void onAudioStateChanged(boolean active, boolean playing, int surahId, int verseId,
@@ -58,6 +66,7 @@ public class QuranAudioService extends Service {
 
     private static volatile boolean active = false;
     private static volatile boolean playing = false;
+    private static volatile boolean startedFromMushaf = false;
     private static volatile int currentSurahId = 1;
     private static volatile int currentVerseId = 1;
     private static volatile int currentMaxVerses = 7;
@@ -68,6 +77,8 @@ public class QuranAudioService extends Service {
     private ExoPlayer player;
     private MediaSession mediaSession;
     private int repeatRemaining = 1;
+    private boolean triedFallbackForVerse = false;
+    private final ExecutorService dbExecutor = Executors.newSingleThreadExecutor();
     private final Handler progressHandler = new Handler(Looper.getMainLooper());
     private final Runnable progressRunnable = new Runnable() {
         @Override
@@ -104,6 +115,10 @@ public class QuranAudioService extends Service {
         return active && playing;
     }
 
+    public static boolean isStartedFromMushaf() {
+        return startedFromMushaf;
+    }
+
     public static int getCurrentSurahId() {
         return currentSurahId;
     }
@@ -114,6 +129,14 @@ public class QuranAudioService extends Service {
 
     public static String getCurrentSurahName() {
         return currentSurahName;
+    }
+
+    public static long getCurrentPositionMs() {
+        return currentPosMs;
+    }
+
+    public static long getCurrentDurationMs() {
+        return currentDurMs;
     }
 
     @Nullable
@@ -161,6 +184,17 @@ public class QuranAudioService extends Service {
 
             @Override
             public void onPlayerError(@NonNull PlaybackException error) {
+                int reciterIdx = QuranPrefsHelper.getReciterIndex(QuranAudioService.this);
+                String fallbackUrl = !triedFallbackForVerse
+                        ? QuranReciterHelper.buildFallbackVerseAudioUrl(reciterIdx, currentSurahId, currentVerseId)
+                        : null;
+                if (fallbackUrl != null && player != null) {
+                    triedFallbackForVerse = true;
+                    player.setMediaItem(MediaItem.fromUri(fallbackUrl));
+                    player.prepare();
+                    player.play();
+                    return;
+                }
                 Toast.makeText(getApplicationContext(), R.string.quran_audio_network_error, Toast.LENGTH_LONG).show();
                 stopAudioService();
             }
@@ -178,8 +212,11 @@ public class QuranAudioService extends Service {
                 currentSurahId = intent.getIntExtra(EXTRA_SURAH_ID, 1);
                 currentVerseId = intent.getIntExtra(EXTRA_VERSE_ID, 1);
                 currentMaxVerses = Math.max(1, intent.getIntExtra(EXTRA_MAX_VERSES, 7));
+                if (intent.hasExtra(EXTRA_OPEN_MUSHAF)) {
+                    startedFromMushaf = intent.getBooleanExtra(EXTRA_OPEN_MUSHAF, false);
+                }
                 String sName = intent.getStringExtra(EXTRA_SURAH_NAME);
-                currentSurahName = sName != null ? sName : getString(R.string.quran_surah_format, currentSurahId);
+                currentSurahName = sName != null ? sName : resolveSurahName(currentSurahId);
                 repeatRemaining = QuranPrefsHelper.getRepeatCount(this);
                 startForeground(NOTIFICATION_ID, buildNotification());
                 playCurrentVerse();
@@ -196,18 +233,14 @@ public class QuranAudioService extends Service {
                 break;
 
             case ACTION_NEXT_VERSE:
-                if (active && currentVerseId < currentMaxVerses) {
-                    currentVerseId++;
-                    repeatRemaining = QuranPrefsHelper.getRepeatCount(this);
-                    playCurrentVerse();
+                if (active) {
+                    advanceToNextVerse();
                 }
                 break;
 
             case ACTION_PREV_VERSE:
-                if (active && currentVerseId > 1) {
-                    currentVerseId--;
-                    repeatRemaining = QuranPrefsHelper.getRepeatCount(this);
-                    playCurrentVerse();
+                if (active) {
+                    retreatToPreviousVerse();
                 }
                 break;
 
@@ -239,6 +272,8 @@ public class QuranAudioService extends Service {
         active = true;
         currentPosMs = 0L;
         currentDurMs = 0L;
+        triedFallbackForVerse = false;
+        QuranPrefsHelper.saveLastRead(getApplicationContext(), currentSurahId, currentSurahName, currentVerseId);
         int reciterIdx = QuranPrefsHelper.getReciterIndex(this);
         String url = QuranReciterHelper.buildVerseAudioUrl(reciterIdx, currentSurahId, currentVerseId);
         player.setMediaItem(MediaItem.fromUri(url));
@@ -257,13 +292,56 @@ public class QuranAudioService extends Service {
             }
             return;
         }
+        advanceToNextVerse();
+    }
+
+    private void advanceToNextVerse() {
         if (currentVerseId < currentMaxVerses) {
             currentVerseId++;
             repeatRemaining = QuranPrefsHelper.getRepeatCount(this);
             playCurrentVerse();
+        } else if (currentSurahId < 114) {
+            switchSurahAsync(currentSurahId + 1, true);
         } else {
             stopAudioService();
         }
+    }
+
+    private void retreatToPreviousVerse() {
+        if (currentVerseId > 1) {
+            currentVerseId--;
+            repeatRemaining = QuranPrefsHelper.getRepeatCount(this);
+            playCurrentVerse();
+        } else if (currentSurahId > 1) {
+            switchSurahAsync(currentSurahId - 1, false);
+        }
+    }
+
+    private void switchSurahAsync(int targetSurahId, boolean startFromFirstVerse) {
+        final Context appCtx = getApplicationContext();
+        dbExecutor.execute(() -> {
+            List<QuranVerseEntity> verses = AppDatabase.getInstance(appCtx).quranDao().getVersesBySurah(targetSurahId);
+            int maxCount = (verses != null && !verses.isEmpty()) ? verses.size() : 1;
+            String surahName = resolveSurahName(targetSurahId);
+            progressHandler.post(() -> {
+                if (!active) return;
+                currentSurahId = targetSurahId;
+                currentSurahName = surahName;
+                currentMaxVerses = maxCount;
+                currentVerseId = startFromFirstVerse ? 1 : maxCount;
+                repeatRemaining = QuranPrefsHelper.getRepeatCount(QuranAudioService.this);
+                playCurrentVerse();
+            });
+        });
+    }
+
+    private String resolveSurahName(int surahId) {
+        for (LibraryRepository.SurahMeta meta : LibraryRepository.getSurahMetaList(this)) {
+            if (meta.id == surahId && meta.name != null) {
+                return meta.name;
+            }
+        }
+        return getString(R.string.quran_surah_format, surahId);
     }
 
     private void stopAudioService() {
@@ -317,10 +395,17 @@ public class QuranAudioService extends Service {
             if (nm != null) nm.createNotificationChannel(ch);
         }
 
-        Intent openIntent = new Intent(this, SurahDetailActivity.class);
-        openIntent.putExtra("surah_id", currentSurahId);
-        openIntent.putExtra("surah_name", currentSurahName);
-        openIntent.putExtra("verse_id", currentVerseId);
+        Intent openIntent;
+        if (startedFromMushaf) {
+            openIntent = new Intent(this, MushafReaderActivity.class);
+            openIntent.putExtra(MushafReaderActivity.EXTRA_PAGE,
+                    MushafPageHelper.getPageForVerse(this, currentSurahId, currentVerseId));
+        } else {
+            openIntent = new Intent(this, SurahDetailActivity.class);
+            openIntent.putExtra("surah_id", currentSurahId);
+            openIntent.putExtra("surah_name", currentSurahName);
+            openIntent.putExtra("verse_id", currentVerseId);
+        }
         openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent contentPending = PendingIntent.getActivity(
                 this, 201, openIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -361,6 +446,7 @@ public class QuranAudioService extends Service {
     @Override
     public void onDestroy() {
         progressHandler.removeCallbacks(progressRunnable);
+        dbExecutor.shutdown();
         active = false;
         playing = false;
         if (mediaSession != null) {

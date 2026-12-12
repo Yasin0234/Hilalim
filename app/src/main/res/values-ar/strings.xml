@@ -322,9 +322,13 @@
     <string name="quran_juz_format">الجزء %d</string>
     <string name="quran_juz_start_format">البداية: %1$s • الآية %2$d</string>
     <string name="quran_reciter_select">اختر القارئ</string>
+    <string name="quran_reciter_maher">ماهر المعيقلي</string>
     <string name="quran_reciter_alafasy">مشاري راشد العفاسي</string>
     <string name="quran_reciter_husary">محمود خليل الحصري</string>
     <string name="quran_reciter_abdulbasit">عبد الباسط عبد الصمد (مرتل)</string>
+    <string name="quran_live_reading_badge">يتلو الآن</string>
+    <string name="quran_live_banner_format">%1$s · %2$s (الآية %3$d)</string>
+    <string name="mushaf_listen_page">استمع للصفحة</string>
     <string name="quran_repeat_format">%dx</string>
     <string name="quran_audio_loading">جاري تحميل الصوت…</string>
     <string name="quran_audio_network_error">تعذر تحميل الصوت. يرجى التحقق من الاتصال بالإنترنت.</string>

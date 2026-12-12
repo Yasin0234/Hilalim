@@ -209,13 +209,15 @@ public class QuranPrefsHelper {
     }
     public static int getReciterIndex(Context context) {
         if (context == null) return 0;
-        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_RECITER_INDEX, 0);
+        int val = context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_RECITER_INDEX, 0);
+        return Math.max(0, Math.min(QuranReciterHelper.RECITER_FOLDERS.length - 1, val));
     }
 
     public static void setReciterIndex(Context context, int index) {
         if (context == null) return;
+        int maxIdx = QuranReciterHelper.RECITER_FOLDERS.length - 1;
         context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit()
-                .putInt(KEY_RECITER_INDEX, Math.max(0, Math.min(2, index)))
+                .putInt(KEY_RECITER_INDEX, Math.max(0, Math.min(maxIdx, index)))
                 .apply();
     }
 

@@ -171,6 +171,99 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Canlı Kur'an Tilaveti Bildirim Kapsülü -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_quran_playing_banner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/prayer_active_bg"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_ezan_playing_banner"
+                app:layout_constraintWidth_max="@dimen/content_max_width"
+                app:strokeColor="@color/gold"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
+                        android:background="@drawable/bg_tool_icon"
+                        android:contentDescription="@null"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_glass_nav_quran"
+                        app:tint="@color/gold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.05"
+                            android:text="@string/quran_live_reading_badge"
+                            android:textColor="@color/gold"
+                            android:textSize="@dimen/text_micro"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txt_home_quran_banner"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_body_sm"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/btn_home_quran_play_pause"
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_tool_icon"
+                        android:clickable="true"
+                        android:contentDescription="@string/quran_play_verse_desc"
+                        android:focusable="true"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_pause"
+                        app:tint="@color/gold" />
+
+                    <ImageView
+                        android:id="@+id/btn_home_quran_stop"
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
+                        android:background="@drawable/bg_tool_icon"
+                        android:clickable="true"
+                        android:contentDescription="@string/ezan_stop_action"
+                        android:focusable="true"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_close"
+                        app:tint="?attr/colorOnSurfaceVariant" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Yeni Ezan Gösterimi: Sıradaki Vakit Hero Kartı -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/countdown_card"
@@ -181,7 +274,7 @@
                 app:cardElevation="6dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/card_ezan_playing_banner"
+                app:layout_constraintTop_toBottomOf="@id/card_quran_playing_banner"
                 app:layout_constraintWidth_max="@dimen/content_max_width"
                 app:strokeWidth="0dp">
 

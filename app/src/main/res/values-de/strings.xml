@@ -322,9 +322,13 @@
     <string name="quran_juz_format">Dschuz %d</string>
     <string name="quran_juz_start_format">Beginn: %1$s • Vers %2$d</string>
     <string name="quran_reciter_select">Rezitator wählen</string>
+    <string name="quran_reciter_maher">Maher Al-Muaiqly</string>
     <string name="quran_reciter_alafasy">Mishary Rashid Alafasy</string>
     <string name="quran_reciter_husary">Mahmoud Khalil Al-Husary</string>
     <string name="quran_reciter_abdulbasit">Abdul Basit (Murattal)</string>
+    <string name="quran_live_reading_badge">LIVE-REZITATION</string>
+    <string name="quran_live_banner_format">%1$s · %2$s (Vers %3$d)</string>
+    <string name="mushaf_listen_page">Seite anhören</string>
     <string name="quran_repeat_format">%dx</string>
     <string name="quran_audio_loading">Audio wird geladen…</string>
     <string name="quran_audio_network_error">Audio konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung.</string>

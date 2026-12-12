@@ -36,9 +36,11 @@ import com.korkutsoftware.hilalim.util.AlarmHelper;
 import com.korkutsoftware.hilalim.util.AppCalculators;
 import com.korkutsoftware.hilalim.util.LibraryRepository;
 import com.korkutsoftware.hilalim.util.LocaleHelper;
+import com.korkutsoftware.hilalim.util.MushafPageHelper;
 import com.korkutsoftware.hilalim.util.OngoingPrayerNotificationHelper;
 import com.korkutsoftware.hilalim.util.PrayerCacheHelper;
 import com.korkutsoftware.hilalim.util.QuranPrefsHelper;
+import com.korkutsoftware.hilalim.util.QuranReciterHelper;
 import com.korkutsoftware.hilalim.util.ShareCardHelper;
 
 import java.text.ParseException;
@@ -55,13 +57,16 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements QuranAudioService.AudioStateListener {
 
     private TextView txtLocation, txtHijri, txtNextPrayerName, txtNextPrayerTime;
     private TextView txtImsak, txtGunes, txtOgle, txtIkindi, txtAksam, txtYatsi;
     private View cardImsak, cardGunes, cardOgle, cardIkindi, cardAksam, cardYatsi;
     private View cardEzanPlayingBanner;
     private TextView txtHomeEzanBanner;
+    private View cardQuranPlayingBanner;
+    private TextView txtHomeQuranBanner;
+    private ImageView btnHomeQuranPlayPause;
     private ProgressBar prayerProgressBar;
 
     private TextView txtHomeContinueSurah, txtHomeContinuePageVerse, txtHomeContinueBook;
@@ -112,11 +117,14 @@ public class HomeFragment extends Fragment {
             );
         }
         updateEzanBanner();
+        QuranAudioService.addListener(this);
+        syncQuranBannerInitial();
     }
 
     @Override
     public void onStop() {
         super.onStop();
+        QuranAudioService.removeListener(this);
         if (getContext() != null) {
             try {
                 requireContext().unregisterReceiver(ezanStateReceiver);
@@ -739,6 +747,56 @@ public class HomeFragment extends Fragment {
         }
     }
 
+    private void syncQuranBannerInitial() {
+        if (!isAdded()) return;
+        if (QuranAudioService.isActive()) {
+            onAudioStateChanged(
+                    true,
+                    QuranAudioService.isPlayingNow(),
+                    QuranAudioService.getCurrentSurahId(),
+                    QuranAudioService.getCurrentVerseId(),
+                    QuranAudioService.getCurrentSurahName(),
+                    QuranAudioService.getCurrentPositionMs(),
+                    QuranAudioService.getCurrentDurationMs(),
+                    QuranPrefsHelper.getRepeatCount(requireContext())
+            );
+        } else {
+            onAudioStateChanged(false, false, -1, -1, "", 0L, 0L, 1);
+        }
+    }
+
+    @Override
+    public void onAudioStateChanged(boolean active, boolean playing, int surahId, int verseId,
+                                    String surahName, long positionMs, long durationMs, int repeatTarget) {
+        if (getActivity() == null) return;
+        getActivity().runOnUiThread(() -> {
+            if (!isAdded() || getContext() == null || cardQuranPlayingBanner == null) return;
+            if (!active) {
+                cardQuranPlayingBanner.setVisibility(View.GONE);
+                return;
+            }
+            cardQuranPlayingBanner.setVisibility(View.VISIBLE);
+            if (txtHomeQuranBanner != null) {
+                String reciter = QuranReciterHelper.getReciterName(getContext(), QuranPrefsHelper.getReciterIndex(getContext()));
+                txtHomeQuranBanner.setText(getString(R.string.quran_live_banner_format, reciter, surahName, verseId));
+            }
+            if (btnHomeQuranPlayPause != null) {
+                btnHomeQuranPlayPause.setImageResource(playing ? R.drawable.ic_pause : R.drawable.ic_play_arrow);
+            }
+            if (txtHomeContinueSurah != null && surahId > 0) {
+                String surahTitle = getString(R.string.quran_surah_format, surahId) + " · " + surahName;
+                txtHomeContinueSurah.setText(surahTitle);
+            }
+            if (txtHomeContinuePageVerse != null && surahId > 0) {
+                int page = MushafPageHelper.getPageForVerse(getContext(), surahId, verseId);
+                txtHomeContinuePageVerse.setText(getString(R.string.home_continue_page_verse_format, page, verseId));
+                if (progressHomeMushaf != null) {
+                    progressHomeMushaf.setProgress(page);
+                }
+            }
+        });
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
@@ -746,6 +804,48 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupHomeContinueCard(View root) {
+        cardQuranPlayingBanner = root.findViewById(R.id.card_quran_playing_banner);
+        txtHomeQuranBanner = root.findViewById(R.id.txt_home_quran_banner);
+        btnHomeQuranPlayPause = root.findViewById(R.id.btn_home_quran_play_pause);
+        View btnHomeQuranStop = root.findViewById(R.id.btn_home_quran_stop);
+
+        if (cardQuranPlayingBanner != null) {
+            cardQuranPlayingBanner.setOnClickListener(v -> {
+                if (getActivity() == null) return;
+                if (QuranAudioService.isStartedFromMushaf()) {
+                    Intent intent = new Intent(getActivity(), MushafReaderActivity.class);
+                    int p = MushafPageHelper.getPageForVerse(
+                            getActivity(),
+                            QuranAudioService.getCurrentSurahId(),
+                            QuranAudioService.getCurrentVerseId());
+                    intent.putExtra(MushafReaderActivity.EXTRA_PAGE, p);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(getActivity(), SurahDetailActivity.class);
+                    intent.putExtra("surah_id", QuranAudioService.getCurrentSurahId());
+                    intent.putExtra("surah_name", QuranAudioService.getCurrentSurahName());
+                    intent.putExtra("verse_id", QuranAudioService.getCurrentVerseId());
+                    startActivity(intent);
+                }
+            });
+        }
+        if (btnHomeQuranPlayPause != null) {
+            btnHomeQuranPlayPause.setOnClickListener(v -> {
+                if (getContext() == null) return;
+                Intent intent = new Intent(getContext(), QuranAudioService.class);
+                intent.setAction(QuranAudioService.ACTION_TOGGLE_PLAY_PAUSE);
+                getContext().startService(intent);
+            });
+        }
+        if (btnHomeQuranStop != null) {
+            btnHomeQuranStop.setOnClickListener(v -> {
+                if (getContext() == null) return;
+                Intent intent = new Intent(getContext(), QuranAudioService.class);
+                intent.setAction(QuranAudioService.ACTION_STOP);
+                getContext().startService(intent);
+            });
+        }
+
         txtHomeContinueSurah = root.findViewById(R.id.txt_home_continue_surah);
         txtHomeContinuePageVerse = root.findViewById(R.id.txt_home_continue_page_verse);
         txtHomeContinueBook = root.findViewById(R.id.txt_home_continue_book);

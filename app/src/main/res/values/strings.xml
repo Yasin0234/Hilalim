@@ -342,9 +342,13 @@
     <string name="quran_juz_format">%d. Cüz</string>
     <string name="quran_juz_start_format">Başlangıç: %1$s • %2$d. Ayet</string>
     <string name="quran_reciter_select">Hafız Seçin</string>
+    <string name="quran_reciter_maher">Mahir el-Muaykili (Mahir Hoca)</string>
     <string name="quran_reciter_alafasy">Mishary Rashid Alafasy</string>
     <string name="quran_reciter_husary">Mahmoud Khalil Al-Husary</string>
     <string name="quran_reciter_abdulbasit">Abdul Basit (Murattal)</string>
+    <string name="quran_live_reading_badge">CANLI OKUNUYOR</string>
+    <string name="quran_live_banner_format">%1$s · %2$s (%3$d. Ayet)</string>
+    <string name="mushaf_listen_page">Sayfayı Dinle</string>
     <string name="quran_repeat_format">%dx</string>
     <string name="quran_audio_loading">Ses yükleniyor…</string>
     <string name="quran_audio_network_error">Ses dosyası yüklenemedi. İnternet bağlantınızı kontrol edin.</string>
