@@ -67,7 +67,7 @@
                 android:text="@string/auto_location"
                 android:textAllCaps="false"
                 android:textColor="?attr/colorSecondary"
-                app:cornerRadius="@dimen/card_radius_md"
+                app:cornerRadius="26dp"
                 app:icon="@drawable/ic_explore_24"
                 app:iconGravity="textStart"
                 app:iconTint="?attr/colorSecondary"

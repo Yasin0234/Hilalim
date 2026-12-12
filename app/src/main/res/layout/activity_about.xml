@@ -28,15 +28,14 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="@dimen/card_radius_lg"
+                app:cardCornerRadius="24dp"
                 app:cardElevation="4dp"
-                app:strokeColor="@color/card_stroke"
-                app:strokeWidth="1dp">
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_dark_gradient_card"
+                    android:background="@drawable/bg_hero_glass_card"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:padding="@dimen/card_padding">
@@ -111,7 +110,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_hero_icon"
+                        android:background="@drawable/bg_glass_pill_badge"
                         android:paddingHorizontal="14dp"
                         android:paddingVertical="5dp"
                         android:textColor="@color/gold"
@@ -128,8 +127,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/card_margin_v"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="@dimen/card_radius_md"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
@@ -184,8 +183,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/card_margin_v"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="@dimen/card_radius_md"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
@@ -298,8 +297,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/card_margin_v"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="@dimen/card_radius_md"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
@@ -449,8 +448,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/card_margin_v"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
-                app:cardCornerRadius="@dimen/card_radius_md"
-                app:cardElevation="2dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp"
                 app:strokeColor="@color/card_stroke"
                 app:strokeWidth="1dp">
 
