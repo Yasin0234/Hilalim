@@ -385,4 +385,20 @@
     <string name="fitre_amount_hint">Tagesbetrag pro Person (TL)</string>
     <string name="fitre_result_format">Gesamt Fitr / Fidyah: %.2f TL</string>
     <string name="ad_label">Anzeige</string>
+
+    <!-- Ezan Zeit Bildschirm & Stoppen -->
+    <string name="ezan_vakti_badge">GEBETSZEIT</string>
+    <string name="ezan_vakti_title_format">%s-Zeit ist eingetroffen</string>
+    <string name="ezan_vakti_status_playing">Der Adhan wird gerade abgespielt</string>
+    <string name="ezan_vakti_status_stopped">Adhan-Ton gestoppt</string>
+    <string name="ezan_stop_btn">Adhan stoppen</string>
+    <string name="ezan_replay_btn">Adhan anhören</string>
+    <string name="ezan_close_btn">Zur Startseite</string>
+    <string name="ezan_vakti_surah_title">Sure der Zeit</string>
+    <string name="ezan_vakti_surah_suffix">Sure %s</string>
+    <string name="ezan_vakti_open_surah">Ganze Sure lesen</string>
+    <string name="ezan_vakti_hadith_title">Hadith der Zeit</string>
+    <string name="ezan_vakti_hadith_copied">Hadith in die Zwischenablage kopiert.</string>
+    <string name="ezan_playing_banner_format">%s-Adhan wird abgespielt</string>
+    <string name="ezan_preview_screen">Gebetszeit-Bildschirm testen</string>
 </resources>

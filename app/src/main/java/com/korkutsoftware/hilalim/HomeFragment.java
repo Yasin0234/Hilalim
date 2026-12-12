@@ -1,7 +1,9 @@
 package com.korkutsoftware.hilalim;
 
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.location.Address;
@@ -51,7 +53,18 @@ public class HomeFragment extends Fragment {
     private TextView txtLocation, txtHijri, txtNextPrayerName, txtNextPrayerTime;
     private TextView txtImsak, txtGunes, txtOgle, txtIkindi, txtAksam, txtYatsi;
     private View cardImsak, cardGunes, cardOgle, cardIkindi, cardAksam, cardYatsi;
+    private View cardEzanPlayingBanner;
+    private TextView txtHomeEzanBanner;
     private ProgressBar prayerProgressBar;
+
+    private final BroadcastReceiver ezanStateReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent != null && EzanPlayerService.ACTION_EZAN_STATE_CHANGED.equals(intent.getAction())) {
+                updateEzanBanner();
+            }
+        }
+    };
     
     private Handler timerHandler = new Handler(Looper.getMainLooper());
     private Runnable timerRunnable;
@@ -75,9 +88,36 @@ public class HomeFragment extends Fragment {
     }
 
     @Override
+    public void onStart() {
+        super.onStart();
+        if (getContext() != null) {
+            IntentFilter filter = new IntentFilter(EzanPlayerService.ACTION_EZAN_STATE_CHANGED);
+            androidx.core.content.ContextCompat.registerReceiver(
+                    requireContext(),
+                    ezanStateReceiver,
+                    filter,
+                    androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
+            );
+        }
+        updateEzanBanner();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (getContext() != null) {
+            try {
+                requireContext().unregisterReceiver(ezanStateReceiver);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
         loadFreshData();
+        updateEzanBanner();
     }
 
     private void checkAlarmPermission() {
@@ -114,6 +154,29 @@ public class HomeFragment extends Fragment {
         cardYatsi = v.findViewById(R.id.card_yatsi);
         
         prayerProgressBar = v.findViewById(R.id.prayer_progress);
+        cardEzanPlayingBanner = v.findViewById(R.id.card_ezan_playing_banner);
+        txtHomeEzanBanner = v.findViewById(R.id.txt_home_ezan_banner);
+        View btnHomeStopEzan = v.findViewById(R.id.btn_home_stop_ezan);
+
+        if (cardEzanPlayingBanner != null) {
+            cardEzanPlayingBanner.setOnClickListener(view -> {
+                if (getActivity() == null) return;
+                Intent intent = new Intent(getActivity(), EzanVaktiActivity.class);
+                intent.putExtra(EzanPlayerService.EXTRA_PRAYER_KEY, EzanPlayerService.getCurrentPrayerKey());
+                intent.putExtra(EzanPlayerService.EXTRA_PRAYER_NAME, EzanPlayerService.getCurrentPrayerName());
+                intent.putExtra(EzanPlayerService.EXTRA_PRAYER_TIME, EzanPlayerService.getCurrentPrayerTime());
+                startActivity(intent);
+            });
+        }
+        if (btnHomeStopEzan != null) {
+            btnHomeStopEzan.setOnClickListener(view -> {
+                if (getContext() == null) return;
+                Intent stopIntent = new Intent(getContext(), EzanPlayerService.class);
+                stopIntent.setAction(EzanPlayerService.ACTION_STOP_EZAN);
+                getContext().startService(stopIntent);
+                view.postDelayed(this::updateEzanBanner, 150);
+            });
+        }
 
         View dateCard = v.findViewById(R.id.date_card);
         if (dateCard != null) {
@@ -644,6 +707,20 @@ public class HomeFragment extends Fragment {
         int minutes = (int) ((millis / (1000 * 60)) % 60);
         int hours = (int) ((millis / (1000 * 60 * 60)) % 24);
         return String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds);
+    }
+
+    private void updateEzanBanner() {
+        if (!isAdded() || cardEzanPlayingBanner == null) return;
+        boolean playing = EzanPlayerService.isPlaying();
+        cardEzanPlayingBanner.setVisibility(playing ? View.VISIBLE : View.GONE);
+        if (playing && txtHomeEzanBanner != null) {
+            String pName = EzanPlayerService.getCurrentPrayerName();
+            if (pName != null && !pName.isEmpty()) {
+                txtHomeEzanBanner.setText(getString(R.string.ezan_playing_banner_format, pName));
+            } else {
+                txtHomeEzanBanner.setText(R.string.ezan_playing_title);
+            }
+        }
     }
 
     @Override

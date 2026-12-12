@@ -7,8 +7,10 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
@@ -16,28 +18,48 @@ import android.util.Log;
 
 import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
-import android.content.SharedPreferences;
-import android.media.RingtoneManager;
+
 public class EzanPlayerService extends Service {
 
     private static final String TAG = "EzanPlayerService";
     private static final String CHANNEL_ID = "Hilalim_Ezan_Player_Channel";
     private static final int NOTIFICATION_ID = 9001;
+    public static final int EXACT_NOTIFICATION_ID = 9002;
 
     public static final String ACTION_PLAY_EZAN = "com.korkutsoftware.hilalim.ACTION_PLAY_EZAN";
     public static final String ACTION_STOP_EZAN = "com.korkutsoftware.hilalim.ACTION_STOP_EZAN";
+    public static final String ACTION_EZAN_STATE_CHANGED = "com.korkutsoftware.hilalim.ACTION_EZAN_STATE_CHANGED";
+    public static final String EXTRA_IS_PLAYING = "extra_is_playing";
+    public static final String EXTRA_PRAYER_KEY = "extra_prayer_key";
     public static final String EXTRA_PRAYER_NAME = "extra_prayer_name";
+    public static final String EXTRA_PRAYER_TIME = "extra_prayer_time";
     public static final String PREF_EZAN_SOUND_INDEX = "notif_ezan_sound_index";
     public static final int SOUND_CLASSIC = 0;
     public static final int SOUND_ISTANBUL = 1;
     public static final int SOUND_MAKKAH = 2;
     public static final int SOUND_SHORT_TONE = 3;
     public static final int SOUND_SILENT = 4;
+
     private static volatile boolean playing = false;
+    private static volatile String currentPrayerKey = "dhuhr";
+    private static volatile String currentPrayerName = "";
+    private static volatile String currentPrayerTime = "";
     private MediaPlayer mediaPlayer;
 
     public static boolean isPlaying() {
         return playing;
+    }
+
+    public static String getCurrentPrayerKey() {
+        return currentPrayerKey;
+    }
+
+    public static String getCurrentPrayerName() {
+        return currentPrayerName;
+    }
+
+    public static String getCurrentPrayerTime() {
+        return currentPrayerTime;
     }
 
     @Nullable
@@ -53,17 +75,23 @@ public class EzanPlayerService extends Service {
             return START_NOT_STICKY;
         }
 
+        String prayerKey = intent != null ? intent.getStringExtra(EXTRA_PRAYER_KEY) : null;
         String prayerName = intent != null ? intent.getStringExtra(EXTRA_PRAYER_NAME) : null;
+        String prayerTime = intent != null ? intent.getStringExtra(EXTRA_PRAYER_TIME) : null;
         if (prayerName == null || prayerName.isEmpty()) {
             prayerName = getString(R.string.app_name);
         }
 
-        startForeground(NOTIFICATION_ID, buildNotification(prayerName));
+        currentPrayerKey = (prayerKey != null && !prayerKey.isEmpty()) ? prayerKey : "dhuhr";
+        currentPrayerName = prayerName;
+        currentPrayerTime = prayerTime != null ? prayerTime : "";
+
+        startForeground(NOTIFICATION_ID, buildNotification(currentPrayerKey, currentPrayerName, currentPrayerTime));
         startAudio();
         return START_NOT_STICKY;
     }
 
-    private Notification buildNotification(String prayerName) {
+    private Notification buildNotification(String prayerKey, String prayerName, String prayerTime) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
@@ -85,8 +113,11 @@ public class EzanPlayerService extends Service {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
 
-        Intent openIntent = new Intent(this, Dashboard.class);
-        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent openIntent = new Intent(this, EzanVaktiActivity.class);
+        openIntent.putExtra(EXTRA_PRAYER_KEY, prayerKey);
+        openIntent.putExtra(EXTRA_PRAYER_NAME, prayerName);
+        openIntent.putExtra(EXTRA_PRAYER_TIME, prayerTime);
+        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent openPendingIntent = PendingIntent.getActivity(
                 this,
                 2,
@@ -131,6 +162,7 @@ public class EzanPlayerService extends Service {
             mediaPlayer.setOnPreparedListener(mp -> {
                 playing = true;
                 mp.start();
+                broadcastEzanState(true);
             });
             mediaPlayer.prepareAsync();
         } catch (Exception e) {
@@ -158,8 +190,23 @@ public class EzanPlayerService extends Service {
     private void stopEzan() {
         playing = false;
         releasePlayer();
+        NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) {
+            manager.cancel(EXACT_NOTIFICATION_ID);
+        }
+        broadcastEzanState(false);
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();
+    }
+
+    private void broadcastEzanState(boolean isPlaying) {
+        Intent stateIntent = new Intent(ACTION_EZAN_STATE_CHANGED);
+        stateIntent.setPackage(getPackageName());
+        stateIntent.putExtra(EXTRA_IS_PLAYING, isPlaying);
+        stateIntent.putExtra(EXTRA_PRAYER_KEY, currentPrayerKey);
+        stateIntent.putExtra(EXTRA_PRAYER_NAME, currentPrayerName);
+        stateIntent.putExtra(EXTRA_PRAYER_TIME, currentPrayerTime);
+        sendBroadcast(stateIntent);
     }
 
     private void releasePlayer() {
@@ -182,6 +229,7 @@ public class EzanPlayerService extends Service {
     public void onDestroy() {
         playing = false;
         releasePlayer();
+        broadcastEzanState(false);
         super.onDestroy();
     }
 }

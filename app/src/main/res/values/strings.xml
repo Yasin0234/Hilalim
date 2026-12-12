@@ -406,4 +406,20 @@
     <string name="fitre_amount_hint">Kişi Başı Günlük Tutar (TL)</string>
     <string name="fitre_result_format">Toplam Fitre / Fidye: %.2f TL</string>
     <string name="ad_label">Reklam</string>
+
+    <!-- Ezan Vakti Geldi Ekranı & Durdurma -->
+    <string name="ezan_vakti_badge">EZAN VAKTİ GELDİ</string>
+    <string name="ezan_vakti_title_format">%s Vakti Geldi</string>
+    <string name="ezan_vakti_status_playing">Ezan şu an okunuyor</string>
+    <string name="ezan_vakti_status_stopped">Ezan sesi durduruldu</string>
+    <string name="ezan_stop_btn">Ezanı Durdur</string>
+    <string name="ezan_replay_btn">Ezanı Dinle</string>
+    <string name="ezan_close_btn">Ana Sayfaya Dön</string>
+    <string name="ezan_vakti_surah_title">Vaktin Suresi</string>
+    <string name="ezan_vakti_surah_suffix">%s Suresi</string>
+    <string name="ezan_vakti_open_surah">Sureyi Tam Oku</string>
+    <string name="ezan_vakti_hadith_title">Vaktin Hadisi</string>
+    <string name="ezan_vakti_hadith_copied">Hadis panoya kopyalandı.</string>
+    <string name="ezan_playing_banner_format">%s ezanı okunuyor</string>
+    <string name="ezan_preview_screen">Vakit Ekranını Önizle</string>
 </resources>

@@ -99,6 +99,78 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Canlı Ezan Okunuyor Durdurma Kapsülü -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_ezan_playing_banner"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/prayer_active_bg"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/date_card"
+                app:layout_constraintWidth_max="@dimen/content_max_width"
+                app:strokeColor="@color/gold"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
+                        android:background="@drawable/bg_tool_icon"
+                        android:contentDescription="@null"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_volume_up"
+                        app:tint="@color/gold" />
+
+                    <TextView
+                        android:id="@+id/txt_home_ezan_banner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/ezan_playing_title"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="@dimen/text_title_md"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_home_stop_ezan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/md_theme_light_error"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="36dp"
+                        android:paddingHorizontal="14dp"
+                        android:text="@string/ezan_stop_action"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body_sm"
+                        android:textStyle="bold"
+                        app:cornerRadius="18dp"
+                        app:icon="@drawable/ic_stop"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/white" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Yeni Ezan Gösterimi: Sıradaki Vakit Hero Kartı -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/countdown_card"
@@ -109,7 +181,7 @@
                 app:cardElevation="6dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/date_card"
+                app:layout_constraintTop_toBottomOf="@id/card_ezan_playing_banner"
                 app:layout_constraintWidth_max="@dimen/content_max_width"
                 app:strokeWidth="0dp">
 

@@ -386,4 +386,20 @@
     <string name="fitre_amount_hint">المبلغ اليومي للشخص (TL)</string>
     <string name="fitre_result_format">إجمالي الفطر / الفدية: %.2f TL</string>
     <string name="ad_label">إعلان</string>
+
+    <!-- شاشة وقت الأذان وإيقافه -->
+    <string name="ezan_vakti_badge">حان وقت الأذان</string>
+    <string name="ezan_vakti_title_format">حان وقت %s</string>
+    <string name="ezan_vakti_status_playing">الأذان يُرفع الآن</string>
+    <string name="ezan_vakti_status_stopped">تم إيقاف صوت الأذان</string>
+    <string name="ezan_stop_btn">إيقاف الأذان</string>
+    <string name="ezan_replay_btn">الاستماع للأذان</string>
+    <string name="ezan_close_btn">العودة إلى الرئيسية</string>
+    <string name="ezan_vakti_surah_title">سورة الوقت</string>
+    <string name="ezan_vakti_surah_suffix">سورة %s</string>
+    <string name="ezan_vakti_open_surah">قراءة السورة كاملة</string>
+    <string name="ezan_vakti_hadith_title">حديث الوقت</string>
+    <string name="ezan_vakti_hadith_copied">تم نسخ الحديث إلى الحافظة.</string>
+    <string name="ezan_playing_banner_format">يُرفع أذان %s الآن</string>
+    <string name="ezan_preview_screen">معاينة شاشة الأذان</string>
 </resources>

@@ -106,11 +106,32 @@ public class NotificationReceiver extends BroadcastReceiver {
             contentText = context.getString(R.string.notification_exact_content, prayerName);
         }
 
-        Intent openIntent = new Intent(context, MainActivity.class);
-        openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        boolean ezanEnabled = prefs.getBoolean("notif_ezan_enabled", true);
+        int soundIndex = prefs.getInt(EzanPlayerService.PREF_EZAN_SOUND_INDEX, EzanPlayerService.SOUND_CLASSIC);
+        boolean willPlayEzan = (typeIndex == AlarmHelper.TYPE_EXACT)
+                && ezanEnabled
+                && soundIndex != EzanPlayerService.SOUND_SILENT
+                && !"sunrise".equals(prayerKey);
+
+        String currentTimeStr = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+                .format(new java.util.Date());
+
+        Intent openIntent;
+        if (typeIndex == AlarmHelper.TYPE_EXACT) {
+            openIntent = new Intent(context, EzanVaktiActivity.class);
+            openIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_KEY, prayerKey);
+            openIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_NAME, prayerName);
+            openIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_TIME, currentTimeStr);
+            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        } else {
+            openIntent = new Intent(context, MainActivity.class);
+            openIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        }
+
+        int contentReqCode = (typeIndex == AlarmHelper.TYPE_EXACT) ? 101 : 100;
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,
-                0,
+                contentReqCode,
                 openIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
@@ -120,21 +141,36 @@ public class NotificationReceiver extends BroadcastReceiver {
                 .setContentTitle(titleText)
                 .setContentText(contentText)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setCategory(typeIndex == AlarmHelper.TYPE_EXACT ? NotificationCompat.CATEGORY_ALARM : NotificationCompat.CATEGORY_REMINDER)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setAutoCancel(true)
                 .setContentIntent(pendingIntent);
 
-        int notificationId = (int) (System.currentTimeMillis() % 100000);
+        if (willPlayEzan) {
+            Intent stopIntent = new Intent(context, EzanPlayerService.class);
+            stopIntent.setAction(EzanPlayerService.ACTION_STOP_EZAN);
+            PendingIntent stopPendingIntent = PendingIntent.getService(
+                    context,
+                    102,
+                    stopIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+            builder.addAction(R.drawable.ic_stop, context.getString(R.string.ezan_stop_action), stopPendingIntent);
+            builder.setOngoing(true);
+            builder.setFullScreenIntent(pendingIntent, true);
+        }
+
+        int notificationId = (typeIndex == AlarmHelper.TYPE_EXACT)
+                ? EzanPlayerService.EXACT_NOTIFICATION_ID
+                : (int) (System.currentTimeMillis() % 100000);
         notificationManager.notify(notificationId, builder.build());
 
-        boolean ezanEnabled = prefs.getBoolean("notif_ezan_enabled", true);
-        int soundIndex = prefs.getInt(EzanPlayerService.PREF_EZAN_SOUND_INDEX, EzanPlayerService.SOUND_CLASSIC);
-        if (typeIndex == AlarmHelper.TYPE_EXACT && ezanEnabled
-                && soundIndex != EzanPlayerService.SOUND_SILENT
-                && !"sunrise".equals(prayerKey)) {
+        if (willPlayEzan) {
             Intent ezanIntent = new Intent(context, EzanPlayerService.class);
             ezanIntent.setAction(EzanPlayerService.ACTION_PLAY_EZAN);
+            ezanIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_KEY, prayerKey);
             ezanIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_NAME, prayerName);
+            ezanIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_TIME, currentTimeStr);
             ContextCompat.startForegroundService(context, ezanIntent);
         }
     }

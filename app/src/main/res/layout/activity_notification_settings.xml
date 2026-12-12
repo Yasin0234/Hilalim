@@ -512,6 +512,20 @@
                         app:iconTint="?attr/colorSecondary"
                         app:strokeColor="?attr/colorSecondary" />
 
+                    <!-- Vakit Ekranı Önizleme Butonu -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_preview_ezan_screen"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="@dimen/btn_height_md"
+                        android:text="@string/ezan_preview_screen"
+                        android:textAllCaps="false"
+                        app:cornerRadius="24dp"
+                        app:icon="@drawable/ic_mosque"
+                        app:iconGravity="textStart" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

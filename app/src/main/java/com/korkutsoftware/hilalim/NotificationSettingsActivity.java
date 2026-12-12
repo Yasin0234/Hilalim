@@ -82,6 +82,17 @@ public class NotificationSettingsActivity extends BaseActivity {
                 btnTestEzan.postDelayed(this::updateTestButtonUI, 250);
             }
         });
+
+        View btnPreviewEzanScreen = findViewById(R.id.btn_preview_ezan_screen);
+        if (btnPreviewEzanScreen != null) {
+            btnPreviewEzanScreen.setOnClickListener(v -> {
+                Intent previewIntent = new Intent(this, EzanVaktiActivity.class);
+                previewIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_KEY, "dhuhr");
+                previewIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_NAME, getString(R.string.ogle));
+                previewIntent.putExtra(EzanPlayerService.EXTRA_PRAYER_TIME, "13:15");
+                startActivity(previewIntent);
+            });
+        }
     }
 
     @Override

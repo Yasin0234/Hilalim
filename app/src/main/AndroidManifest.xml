@@ -17,6 +17,7 @@
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <queries>
         <intent>
@@ -116,9 +117,14 @@
             android:name=".KazaTakipActivity"
             android:exported="false"
             android:theme="@style/Theme.Hilalim" />
-                    <activity
+        <activity
             android:name=".YakinCamilerActivity"
             android:exported="false"
+            android:theme="@style/Theme.Hilalim" />
+        <activity
+            android:name=".EzanVaktiActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.Hilalim" />
 
         <service

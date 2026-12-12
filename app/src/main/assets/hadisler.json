@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "konu": "Namazın Fazileti",
+    "text": "Beş vakit namaz ve iki cuma, büyük günahlardan kaçınıldığı sürece aralarındaki günahlara kefarettir.",
+    "source": "Müslim, Tahâret 16"
+  },
+  {
+    "id": 2,
+    "konu": "Müezzin ve Ezan",
+    "text": "Ezanı işittiğiniz zaman müezzinin söylediklerini tekrarlayın; sonra bana salât ü selâm getirin.",
+    "source": "Müslim, Salât 11"
+  },
+  {
+    "id": 3,
+    "konu": "Vaktinde Kılınan Namaz",
+    "text": "Amellerin Allah'a en sevimli olanı vaktinde kılınan namazdır.",
+    "source": "Buhârî, Mevâkîtü's-Salât 5; Müslim, Îmân 137"
+  },
+  {
+    "id": 4,
+    "konu": "Namaz ve Huzur",
+    "text": "Gözümün nuru namazda kılınmıştır.",
+    "source": "Nesâî, İşretü'n-Nisâ 1"
+  },
+  {
+    "id": 5,
+    "konu": "Secde Yakınlığı",
+    "text": "Kulun Rabbine en yakın olduğu an secde hâlidir; öyleyse secdede çok dua edin.",
+    "source": "Müslim, Salât 215"
+  },
+  {
+    "id": 6,
+    "konu": "Sabah ve İkindi",
+    "text": "Kim serinlik vaktindeki iki namazı (sabah ve ikindiyi) devamlı kılarsa cennete girer.",
+    "source": "Buhârî, Mevâkît 26; Müslim, Mesâcid 215"
+  },
+  {
+    "id": 7,
+    "konu": "Abdest ve Arınma",
+    "text": "Sizden birinizin kapısının önünden bir nehir aksa ve günde beş defa onda yıkansa üzerinde kir kalır mı? İşte beş vakit namaz da böyledir; Allah onunla hataları siler.",
+    "source": "Buhârî, Mevâkît 6; Müslim, Mesâcid 283"
+  },
+  {
+    "id": 8,
+    "konu": "Ezan Sonrası Dua",
+    "text": "Kim ezanı duyduğunda 'Allahümme Rabbe hâzihid-da'vetit-tâmme...' duasını okursa kıyamet günü şefaatime nail olur.",
+    "source": "Buhârî, Ezân 8"
+  }
+]
