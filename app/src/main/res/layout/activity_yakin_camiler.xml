@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
@@ -29,7 +30,6 @@
             android:paddingHorizontal="10dp"
             android:paddingVertical="8dp">
 
-            <!-- Geri Butonu -->
             <ImageView
                 android:id="@+id/btn_back"
                 android:layout_width="@dimen/header_action_btn_size"
@@ -46,11 +46,10 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/gold" />
 
-            <!-- Sayfa Başlığı -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
+                android:layout_marginHorizontal="8dp"
                 android:ellipsize="end"
                 android:gravity="center"
                 android:maxLines="1"
@@ -59,11 +58,27 @@
                 android:textSize="@dimen/text_header_title"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/btn_open_external_maps"
+                app:layout_constraintEnd_toStartOf="@id/btn_refresh_gps"
                 app:layout_constraintStart_toEndOf="@id/btn_back"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Haritalarda Aç Butonu -->
+            <ImageView
+                android:id="@+id/btn_refresh_gps"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/mosques_gps_refresh"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/header_action_btn_pad"
+                android:src="@drawable/ic_location_rounded"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_open_external_maps"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/gold" />
+
             <ImageView
                 android:id="@+id/btn_open_external_maps"
                 android:layout_width="@dimen/header_action_btn_size"
@@ -84,23 +99,232 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Arama Mesafesi Bilgilendirmesi -->
-    <TextView
-        android:id="@+id/txt_mosques_subtitle"
+    <!-- Konum Özeti ve Cami Sayısı Şeridi -->
+    <LinearLayout
+        android:id="@+id/layout_status_strip"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/card_margin_h"
         android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="4dp"
-        android:text="@string/mosques_radius_info"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="@dimen/text_caption"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/header"
-        app:layout_constraintWidth_max="@dimen/content_max_width" />
+        app:layout_constraintWidth_max="@dimen/content_max_width">
+
+        <TextView
+            android:id="@+id/txt_mosques_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="@string/mosques_radius_info"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txt_mosques_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_countdown_pill"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="3dp"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="14 Cami"
+            tools:visibility="visible" />
+
+    </LinearLayout>
+
+    <!-- Görünüm Modu Seçici (Harita+Liste / Tam Harita / Liste) -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggle_mosques_mode"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="8dp"
+        app:checkedButton="@id/btn_mode_split"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layout_status_strip"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mode_split"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="4dp"
+            android:text="@string/mosques_mode_split"
+            android:textAllCaps="false"
+            android:textSize="@dimen/text_caption" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mode_map"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="4dp"
+            android:text="@string/mosques_mode_map"
+            android:textAllCaps="false"
+            android:textSize="@dimen/text_caption" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mode_list"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="4dp"
+            android:text="@string/mosques_mode_list"
+            android:textAllCaps="false"
+            android:textSize="@dimen/text_caption" />
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <!-- OSM Harita Kartı -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_osm_map"
+        android:layout_width="0dp"
+        android:layout_height="220dp"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="8dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toggle_mosques_mode"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:strokeColor="@color/card_stroke"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <org.osmdroid.views.MapView
+                android:id="@+id/osm_mosques_map"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_recenter_mosques"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:contentDescription="@string/qibla_recenter_map"
+                android:src="@drawable/ic_location_rounded"
+                app:backgroundTint="@color/gold"
+                app:fabSize="mini"
+                app:layout_constraintBottom_toTopOf="@id/card_selected_mosque"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_goneMarginBottom="10dp"
+                app:tint="@color/deep_charcoal" />
+
+            <!-- Tam Harita Modunda Seçili Cami Kartı -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_selected_mosque"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="?attr/colorSurfaceContainer"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="4dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:strokeColor="@color/gold"
+                app:strokeWidth="1.5dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_box_sm"
+                        android:layout_height="@dimen/icon_box_sm"
+                        android:background="@drawable/bg_tool_icon"
+                        android:contentDescription="@null"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_ui_mosque"
+                        app:tint="@color/secondary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txt_selected_mosque_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="@dimen/text_title_md"
+                            android:textStyle="bold"
+                            tools:text="Fatih Camii" />
+
+                        <TextView
+                            android:id="@+id/txt_selected_mosque_meta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            android:textSize="@dimen/text_caption"
+                            tools:text="320 m • Tahmini ~4 dk yürüme" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_selected_mosque_go"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:backgroundTint="@color/gold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:minHeight="36dp"
+                        android:paddingHorizontal="12dp"
+                        android:text="@string/mosques_directions"
+                        android:textAllCaps="false"
+                        android:textColor="@color/deep_charcoal"
+                        android:textSize="@dimen/text_caption"
+                        android:textStyle="bold"
+                        app:cornerRadius="18dp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Yükleme Göstergesi -->
     <ProgressBar
@@ -111,37 +335,88 @@
         app:layout_constraintBottom_toTopOf="@id/btn_maps_fallback"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle" />
+        app:layout_constraintTop_toBottomOf="@id/card_osm_map" />
 
-    <!-- Hata ve Boş Liste Mesajı -->
-    <TextView
-        android:id="@+id/txt_empty_error"
+    <!-- Hata ve Boş Liste Kartı -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/layout_empty_error"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="24dp"
-        android:gravity="center"
-        android:text="@string/mosques_load_error"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:textSize="@dimen/text_body_md"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
         android:visibility="gone"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="1dp"
         app:layout_constraintBottom_toTopOf="@id/btn_maps_fallback"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle" />
+        app:layout_constraintTop_toBottomOf="@id/card_osm_map"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:strokeColor="@color/card_stroke"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_tool_icon"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:src="@drawable/ic_ui_mosque"
+                app:tint="?attr/colorSecondary" />
+
+            <TextView
+                android:id="@+id/txt_empty_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/mosques_load_error"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_body_md" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_retry_mosques"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/gold"
+                android:minHeight="40dp"
+                android:text="@string/mosques_retry"
+                android:textAllCaps="false"
+                android:textColor="@color/deep_charcoal"
+                android:textStyle="bold"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_refresh"
+                app:iconTint="@color/deep_charcoal" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Yakın Camiler Listesi -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_mosques"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="6dp"
         android:clipToPadding="false"
-        android:padding="@dimen/screen_padding_h"
+        android:paddingHorizontal="@dimen/card_margin_h"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/btn_maps_fallback"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txt_mosques_subtitle"
-        app:layout_constraintWidth_max="@dimen/content_max_width" />
+        app:layout_constraintTop_toBottomOf="@id/card_osm_map"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:layout_goneMarginTop="8dp" />
 
     <!-- Alternatif Harita Yönlendirme Butonu -->
     <com.google.android.material.button.MaterialButton
@@ -149,7 +424,7 @@
         style="@style/Widget.Material3.Button.TonalButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/screen_padding_h"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
         android:layout_marginBottom="@dimen/bottom_nav_margin_b"
         android:minHeight="@dimen/btn_height_md"
         android:text="@string/mosques_open_all_maps"

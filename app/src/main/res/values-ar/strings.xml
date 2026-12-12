@@ -402,4 +402,12 @@
     <string name="ezan_vakti_hadith_copied">تم نسخ الحديث إلى الحافظة.</string>
     <string name="ezan_playing_banner_format">يُرفع أذان %s الآن</string>
     <string name="ezan_preview_screen">معاينة شاشة الأذان</string>
+    <string name="mosques_count_format">%d مسجد</string>
+    <string name="mosques_nearest_badge">الأقرب</string>
+    <string name="mosques_directions">الاتجاهات</string>
+    <string name="mosques_retry">إعادة المحاولة</string>
+    <string name="mosques_mode_split">خريطة + قائمة</string>
+    <string name="mosques_mode_map">خريطة كاملة</string>
+    <string name="mosques_mode_list">قائمة</string>
+    <string name="mosques_gps_refresh">تحديث الموقع</string>
 </resources>

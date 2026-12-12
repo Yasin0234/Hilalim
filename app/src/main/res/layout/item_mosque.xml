@@ -2,6 +2,8 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_mosque_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
@@ -26,7 +28,7 @@
             android:layout_height="@dimen/icon_box_md"
             android:background="@drawable/bg_tool_icon"
             android:contentDescription="@null"
-            android:padding="9dp"
+            android:padding="8dp"
             android:src="@drawable/ic_ui_mosque"
             app:tint="@color/secondary" />
 
@@ -38,48 +40,100 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- Cami Adı -->
-            <TextView
-                android:id="@+id/txt_mosque_name"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="@dimen/text_title_md"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <!-- Yürüme Süresi -->
+                <TextView
+                    android:id="@+id/txt_mosque_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_title_md"
+                    android:textStyle="bold"
+                    tools:text="Sultanahmet Camii" />
+
+                <TextView
+                    android:id="@+id/badge_nearest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_countdown_pill"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="2dp"
+                    android:text="@string/mosques_nearest_badge"
+                    android:textColor="@color/gold"
+                    android:textSize="@dimen/text_micro"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txt_mosque_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_caption"
+                android:visibility="gone"
+                tools:text="Atmeydanı Cd., Fatih"
+                tools:visibility="visible" />
+
             <TextView
                 android:id="@+id/txt_mosque_walk"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="@dimen/text_caption" />
+                android:textSize="@dimen/text_caption"
+                tools:text="Tahmini ~4 dk yürüme" />
 
         </LinearLayout>
 
-        <!-- Mesafe Etiketi -->
-        <TextView
-            android:id="@+id/txt_mosque_distance"
+        <!-- Mesafe ve Yol Tarifi -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_countdown_pill"
-            android:paddingHorizontal="9dp"
-            android:paddingVertical="4dp"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="@dimen/text_caption"
-            android:textStyle="bold" />
+            android:gravity="end|center_vertical"
+            android:orientation="vertical">
 
-        <!-- Yönlendirme İkonu -->
-        <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_forward_arrow"
-            app:tint="@color/secondary" />
+            <TextView
+                android:id="@+id/txt_mosque_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_countdown_pill"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="4dp"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold"
+                tools:text="320 m" />
+
+            <TextView
+                android:id="@+id/btn_mosque_directions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="4dp"
+                android:paddingVertical="2dp"
+                android:text="@string/mosques_directions"
+                android:textColor="@color/gold"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

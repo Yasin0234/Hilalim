@@ -402,4 +402,12 @@
     <string name="ezan_vakti_hadith_copied">Hadith copied to clipboard.</string>
     <string name="ezan_playing_banner_format">%s adhan is playing</string>
     <string name="ezan_preview_screen">Preview Adhan Screen</string>
+    <string name="mosques_count_format">%d Mosques</string>
+    <string name="mosques_nearest_badge">Nearest</string>
+    <string name="mosques_directions">Directions</string>
+    <string name="mosques_retry">Retry</string>
+    <string name="mosques_mode_split">Map + List</string>
+    <string name="mosques_mode_map">Full Map</string>
+    <string name="mosques_mode_list">List</string>
+    <string name="mosques_gps_refresh">Update Location</string>
 </resources>

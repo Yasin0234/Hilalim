@@ -422,4 +422,12 @@
     <string name="ezan_vakti_hadith_copied">Hadis panoya kopyalandı.</string>
     <string name="ezan_playing_banner_format">%s ezanı okunuyor</string>
     <string name="ezan_preview_screen">Vakit Ekranını Önizle</string>
+    <string name="mosques_count_format">%d Cami</string>
+    <string name="mosques_nearest_badge">En Yakın</string>
+    <string name="mosques_directions">Yol Tarifi</string>
+    <string name="mosques_retry">Tekrar Dene</string>
+    <string name="mosques_mode_split">Harita + Liste</string>
+    <string name="mosques_mode_map">Tam Harita</string>
+    <string name="mosques_mode_list">Liste</string>
+    <string name="mosques_gps_refresh">Konumumu Güncelle</string>
 </resources>
