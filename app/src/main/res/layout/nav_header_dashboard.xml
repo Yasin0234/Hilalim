@@ -5,9 +5,9 @@
     android:background="@drawable/bg_drawer_header"
     android:gravity="bottom"
     android:orientation="vertical"
-    android:paddingHorizontal="@dimen/card_padding"
-    android:paddingTop="@dimen/card_padding"
-    android:paddingBottom="@dimen/card_padding"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="18dp"
     android:theme="@style/ThemeOverlay.AppCompat.Dark">
 
     <ImageView
@@ -22,7 +22,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
         android:text="@string/app_name"
         android:textColor="@color/white"
         android:textSize="@dimen/text_title_lg"
@@ -32,8 +32,11 @@
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_glass_pill_badge"
         android:letterSpacing="0.06"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
         android:text="@string/slogan"
         android:textColor="@color/gold"
         android:textSize="@dimen/text_micro"

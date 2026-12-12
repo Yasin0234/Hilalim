@@ -165,7 +165,7 @@
             android:gravity="center"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/screen_padding_h"
-            android:paddingVertical="@dimen/card_padding_compact">
+            android:paddingVertical="12dp">
 
             <TextView
                 android:id="@+id/txt_drawer_copyright"
@@ -181,7 +181,10 @@
                 android:id="@+id/txt_drawer_version"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_countdown_pill"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
                 android:textColor="@color/secondary"
                 android:textSize="@dimen/text_micro"
                 android:textStyle="bold" />

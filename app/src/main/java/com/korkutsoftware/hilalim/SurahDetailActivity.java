@@ -597,10 +597,14 @@ public class SurahDetailActivity extends BaseActivity implements QuranAudioServi
                         SurahDetailActivity.this,
                         isThisPlayingVerse ? R.color.gold : R.color.card_stroke
                 ));
-                int baseCardBg = ContextCompat.getColor(SurahDetailActivity.this, R.color.card_bg);
+                int fallbackBg = ContextCompat.getColor(SurahDetailActivity.this, R.color.card_bg);
+                int baseCardBg = com.google.android.material.color.MaterialColors.getColor(
+                        holder.cardVerse,
+                        com.google.android.material.R.attr.colorSurfaceContainer,
+                        fallbackBg);
                 int bg = isThisPlayingVerse
                         ? ColorUtils.compositeColors(
-                                ContextCompat.getColor(SurahDetailActivity.this, R.color.selected_lang_bg),
+                                ContextCompat.getColor(SurahDetailActivity.this, R.color.prayer_active_bg),
                                 baseCardBg)
                         : baseCardBg;
                 holder.cardVerse.setCardBackgroundColor(bg);

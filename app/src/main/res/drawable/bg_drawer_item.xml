@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:insetLeft="12dp"
-    android:insetTop="2dp"
-    android:insetRight="12dp"
-    android:insetBottom="2dp">
+    android:insetLeft="14dp"
+    android:insetTop="3dp"
+    android:insetRight="14dp"
+    android:insetBottom="3dp">
     <selector>
         <item android:state_checked="true">
             <shape android:shape="rectangle">
                 <solid android:color="@color/selected_lang_bg" />
-                <corners android:radius="14dp" />
+                <corners android:radius="999dp" />
+                <stroke
+                    android:width="1dp"
+                    android:color="@color/card_stroke" />
             </shape>
         </item>
         <item>
@@ -16,7 +19,7 @@
                 <item android:id="@android:id/mask">
                     <shape android:shape="rectangle">
                         <solid android:color="@color/white" />
-                        <corners android:radius="14dp" />
+                        <corners android:radius="999dp" />
                     </shape>
                 </item>
             </ripple>

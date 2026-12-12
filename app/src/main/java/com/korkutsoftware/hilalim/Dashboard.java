@@ -70,6 +70,26 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
         }
 
         drawerLayout = findViewById(R.id.drawer_layout);
+        View drawerContainer = findViewById(R.id.drawer_container);
+        if (drawerContainer != null) {
+            float drawerRadius = 26f * getResources().getDisplayMetrics().density;
+            drawerContainer.setClipToOutline(true);
+            drawerContainer.setOutlineProvider(new android.view.ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, android.graphics.Outline outline) {
+                    int w = view.getWidth();
+                    int h = view.getHeight();
+                    if (w <= 0 || h <= 0) return;
+                    boolean isRtl = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                    int r = Math.round(drawerRadius);
+                    if (isRtl) {
+                        outline.setRoundRect(0, 0, w + r, h, drawerRadius);
+                    } else {
+                        outline.setRoundRect(-r, 0, w, h, drawerRadius);
+                    }
+                }
+            });
+        }
         navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
 

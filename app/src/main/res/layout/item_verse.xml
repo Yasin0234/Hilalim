@@ -8,8 +8,8 @@
     android:layout_marginHorizontal="4dp"
     android:layout_marginVertical="5dp"
     app:cardBackgroundColor="?attr/colorSurfaceContainer"
-    app:cardCornerRadius="@dimen/card_radius_md"
-    app:cardElevation="2dp"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="1dp"
     app:strokeColor="@color/card_stroke"
     app:strokeWidth="1dp">
 
@@ -26,13 +26,13 @@
             android:orientation="horizontal">
 
             <FrameLayout
-                android:layout_width="@dimen/icon_box_sm"
-                android:layout_height="@dimen/icon_box_sm">
+                android:layout_width="@dimen/icon_box_md"
+                android:layout_height="@dimen/icon_box_md">
 
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:alpha="0.24"
+                    android:alpha="0.48"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_diamond"
                     app:tint="?attr/colorSecondary" />
@@ -41,6 +41,7 @@
                     android:id="@+id/txt_verse_id"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:fontFeatureSettings="tnum"
                     android:gravity="center"
                     android:text="1"
                     android:textColor="?attr/colorPrimary"
@@ -58,12 +59,13 @@
                 android:id="@+id/btn_play_verse"
                 android:layout_width="@dimen/action_btn_size"
                 android:layout_height="@dimen/action_btn_size"
-                android:layout_marginEnd="2dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tool_icon"
                 android:clickable="true"
                 android:contentDescription="@string/quran_play_verse_desc"
                 android:focusable="true"
-                android:padding="@dimen/action_btn_pad"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
                 android:src="@drawable/ic_play_arrow"
                 app:tint="?attr/colorSecondary" />
 
@@ -71,12 +73,13 @@
                 android:id="@+id/btn_bookmark_verse"
                 android:layout_width="@dimen/action_btn_size"
                 android:layout_height="@dimen/action_btn_size"
-                android:layout_marginEnd="2dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tool_icon"
                 android:clickable="true"
                 android:contentDescription="@string/quran_bookmark_toggle"
                 android:focusable="true"
-                android:padding="@dimen/action_btn_pad"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
                 android:src="@drawable/ic_heart"
                 app:tint="?attr/colorOnSurfaceVariant" />
 
@@ -84,12 +87,13 @@
                 android:id="@+id/btn_share_verse"
                 android:layout_width="@dimen/action_btn_size"
                 android:layout_height="@dimen/action_btn_size"
-                android:layout_marginEnd="2dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_tool_icon"
                 android:clickable="true"
                 android:contentDescription="@string/share_title"
                 android:focusable="true"
-                android:padding="@dimen/action_btn_pad"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
                 android:src="@drawable/ic_share"
                 app:tint="?attr/colorSecondary" />
 
@@ -97,11 +101,12 @@
                 android:id="@+id/btn_copy_verse"
                 android:layout_width="@dimen/action_btn_size"
                 android:layout_height="@dimen/action_btn_size"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_tool_icon"
                 android:clickable="true"
                 android:contentDescription="@string/quran_verse_copied"
                 android:focusable="true"
-                android:padding="@dimen/action_btn_pad"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
                 android:src="@drawable/ic_copy"
                 app:tint="?attr/colorSecondary" />
 
@@ -111,7 +116,7 @@
             android:id="@+id/txt_verse_ar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="12dp"
             android:gravity="end"
             android:lineSpacingExtra="8dp"
             android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"

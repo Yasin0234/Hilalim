@@ -3,7 +3,18 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Outlined speaker and audio waves -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M4.5,9.5H7.8L12.5,5.5V18.5L7.8,14.5H4.5C3.95,14.5 3.5,14.05 3.5,13.5V10.5C3.5,9.95 3.95,9.5 4.5,9.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15.6,9.2C16.5,10.0 17.0,11.0 17.0,12.0C17.0,13.0 16.5,14.0 15.6,14.8M18.1,6.9C19.6,8.2 20.5,10.0 20.5,12.0C20.5,14.0 19.6,15.8 18.1,17.1"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.85" />
 </vector>
