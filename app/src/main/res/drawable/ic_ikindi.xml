@@ -3,23 +3,24 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Ikindi: Afternoon sun with soft cloud -->
+    <!-- Outlined afternoon sun and soft cloud -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M16.0,4.8 A2.7,2.7 0 1,0 16.0,10.2 A2.7,2.7 0 1,0 16.0,4.8 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M13.3,10.2C13.8,8.5 15.4,7.4 17.2,7.7C19.0,8.0 20.2,9.7 19.9,11.5C19.7,12.5 19.1,13.3 18.2,13.8"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.85" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M15.2,2.2 H16.8 V3.8 H15.2 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M16.6,4.2V5.4M20.8,6.4L19.9,7.3M12.4,6.4L13.3,7.3"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.85" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M19.8,6.7 H21.4 V8.3 H19.8 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M18.6,4.0 L19.6,3.0 L20.7,4.1 L19.7,5.1 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M13.4,4.0 L12.4,3.0 L11.3,4.1 L12.3,5.1 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M5.5,19.2 H14.0 C15.4,19.2 16.5,18.1 16.5,16.7 C16.5,15.4 15.5,14.3 14.2,14.2 C13.5,12.3 11.7,11.0 9.6,11.0 C6.9,11.0 4.8,13.1 4.7,15.7 C3.7,16.1 3.0,17.0 3.0,18.1 C3.0,18.7 4.1,19.2 5.5,19.2 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6.8,19.2H14.8C16.46,19.2 17.8,17.86 17.8,16.2C17.8,14.66 16.64,13.39 15.14,13.22C14.53,11.35 12.78,10.0 10.7,10.0C8.1,10.0 6.0,12.1 6.0,14.7C6.0,14.84 6.01,14.98 6.02,15.11C4.86,15.43 4.0,16.49 4.0,17.75C4.0,18.55 5.25,19.2 6.8,19.2Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
 </vector>

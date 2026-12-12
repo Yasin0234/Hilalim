@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bottom_nav_margin_b">6dp</dimen>
+    <dimen name="bottom_nav_icon_size">22dp</dimen>
+    <dimen name="bottom_nav_min_height">52dp</dimen>
+    <dimen name="bottom_nav_indicator_inset_v">4dp</dimen>
+    <dimen name="bottom_nav_indicator_inset_h">4dp</dimen>
+</resources>

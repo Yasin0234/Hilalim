@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outlined rounded home with arched doorway matching the reference bar -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M3.5,10.5C3.5,9.75 3.85,9.05 4.44,8.6L10.65,3.86C11.45,3.25 12.55,3.25 13.35,3.86L19.56,8.6C20.15,9.05 20.5,9.75 20.5,10.5V18.2C20.5,19.47 19.47,20.5 18.2,20.5H14.8C14.36,20.5 14.0,20.14 14.0,19.7V15.5C14.0,14.4 13.1,13.5 12.0,13.5C10.9,13.5 10.0,14.4 10.0,15.5V19.7C10.0,20.14 9.64,20.5 9.2,20.5H5.8C4.53,20.5 3.5,19.47 3.5,18.2V10.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.95" />
+</vector>

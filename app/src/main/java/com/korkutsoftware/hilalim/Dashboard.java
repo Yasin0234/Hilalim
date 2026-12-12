@@ -6,34 +6,55 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import com.korkutsoftware.hilalim.ui.BlurSourceFrameLayout;
+import com.korkutsoftware.hilalim.ui.GlassBottomNavBar;
 import com.korkutsoftware.hilalim.util.QuranImportHelper;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.NestedScrollView;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.ads.AdView;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
 import com.korkutsoftware.hilalim.util.AdManager;
 import com.korkutsoftware.hilalim.util.LocaleHelper;
 
+import java.util.Arrays;
+
 public class Dashboard extends BaseActivity implements NavigationView.OnNavigationItemSelectedListener {
 
     private DrawerLayout drawerLayout;
-    private BottomNavigationView bottomNav;
+    private GlassBottomNavBar bottomNav;
+    private View mainContent;
+    private View adBannerWrapper;
     private NavigationView navigationView;
     private String currentLang;
     private AdView bannerAdView;
+
+    private final FragmentManager.FragmentLifecycleCallbacks clearanceCallbacks =
+            new FragmentManager.FragmentLifecycleCallbacks() {
+                @Override
+                public void onFragmentViewCreated(@NonNull FragmentManager fm, @NonNull Fragment f,
+                                                  @NonNull View v, @Nullable Bundle savedInstanceState) {
+                    if (f.getId() == R.id.fragment_container) {
+                        v.post(Dashboard.this::applyFragmentBottomClearance);
+                    }
+                }
+            };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,8 +62,6 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
         currentLang = LocaleHelper.getLanguage(this);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
-        BottomNavigationView compactNav = findViewById(R.id.bottom_navigation);
-        compactNav.setItemActiveIndicatorEnabled(false);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -74,11 +93,25 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
             txtDrawerVersion.setText(getString(R.string.app_version_format, getAppVersionName()));
         }
 
-        bottomNav = findViewById(R.id.bottom_navigation);
-        bottomNav.setOnItemSelectedListener(item -> {
-            Fragment selectedFragment = null;
-            int itemId = item.getItemId();
+        BlurSourceFrameLayout fragmentContainer = findViewById(R.id.fragment_container);
+        bottomNav = findViewById(R.id.bottom_navigation_container);
+        bottomNav.bindBlurSource(fragmentContainer);
+        bottomNav.setTabs(Arrays.asList(
+                new GlassBottomNavBar.TabItem(R.id.nav_home, R.drawable.ic_glass_nav_home, R.string.nav_home),
+                new GlassBottomNavBar.TabItem(R.id.nav_quran, R.drawable.ic_glass_nav_quran, R.string.nav_quran),
+                new GlassBottomNavBar.TabItem(R.id.nav_qibla, R.drawable.ic_glass_nav_qibla, R.string.nav_qibla),
+                new GlassBottomNavBar.TabItem(R.id.nav_tools, R.drawable.ic_glass_nav_tools, R.string.nav_tools)
+        ));
 
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(clearanceCallbacks, false);
+
+        bottomNav.setOnItemSelectedListener(itemId -> {
+            Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+            if (bottomNav.getSelectedItemId() == itemId && current != null) {
+                return true;
+            }
+
+            Fragment selectedFragment = null;
             if (itemId == R.id.nav_home) {
                 selectedFragment = new HomeFragment();
             } else if (itemId == R.id.nav_quran) {
@@ -103,31 +136,51 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
                     .replace(R.id.fragment_container, new HomeFragment())
                     .commit();
             QuranImportHelper.importIfNeededAsync(this);
-            bottomNav.setSelectedItemId(R.id.nav_home);
+            bottomNav.setSelectedItemId(R.id.nav_home, false);
             navigationView.setCheckedItem(R.id.nav_home);
         }
 
-        View adBannerWrapper = findViewById(R.id.ad_banner_wrapper);
+        adBannerWrapper = findViewById(R.id.ad_banner_wrapper);
         FrameLayout adContainer = findViewById(R.id.ad_banner_container);
         if (adContainer != null) {
             bannerAdView = AdManager.loadBanner(this, adBannerWrapper != null ? adBannerWrapper : adContainer, adContainer);
         }
 
-        View mainContent = findViewById(R.id.main_content);
+        mainContent = findViewById(R.id.main_content);
         View drawerFooter = findViewById(R.id.drawer_footer);
         View navHeader = navigationView.getHeaderCount() > 0 ? navigationView.getHeaderView(0) : null;
         int navHeaderTopBase = navHeader != null ? navHeader.getPaddingTop() : 0;
         int footerBottomBase = drawerFooter != null ? drawerFooter.getPaddingBottom() : 0;
+        int bottomNavBaseMarginB = ((ViewGroup.MarginLayoutParams) bottomNav.getLayoutParams()).bottomMargin;
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.drawer_layout), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+        View.OnLayoutChangeListener clearanceLayoutListener =
+                (v, l, t, r, b, ol, ot, or, ob) -> applyFragmentBottomClearance();
+        if (mainContent != null) {
+            mainContent.addOnLayoutChangeListener(clearanceLayoutListener);
+        }
+        bottomNav.addOnLayoutChangeListener(clearanceLayoutListener);
+        if (adBannerWrapper != null) {
+            adBannerWrapper.addOnLayoutChangeListener(clearanceLayoutListener);
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (v, insets) -> {
+            Insets bars = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             if (mainContent != null) {
-                mainContent.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                mainContent.setPadding(bars.left, bars.top, bars.right, 0);
+            }
+            if (bottomNav != null) {
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bottomNav.getLayoutParams();
+                int targetBottomMargin = bottomNavBaseMarginB + bars.bottom;
+                if (lp.bottomMargin != targetBottomMargin) {
+                    lp.bottomMargin = targetBottomMargin;
+                    bottomNav.setLayoutParams(lp);
+                }
             }
             if (navHeader != null) {
                 navHeader.setPadding(
                         navHeader.getPaddingLeft(),
-                        navHeaderTopBase + systemBars.top,
+                        navHeaderTopBase + bars.top,
                         navHeader.getPaddingRight(),
                         navHeader.getPaddingBottom());
             }
@@ -136,7 +189,7 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
                         drawerFooter.getPaddingLeft(),
                         drawerFooter.getPaddingTop(),
                         drawerFooter.getPaddingRight(),
-                        footerBottomBase + systemBars.bottom);
+                        footerBottomBase + bars.bottom);
             }
             return insets;
         });
@@ -152,6 +205,81 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
                 }
             }
         });
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        if (bottomNav != null && navigationView != null && bottomNav.getSelectedItemId() != View.NO_ID) {
+            navigationView.setCheckedItem(bottomNav.getSelectedItemId());
+        }
+    }
+
+    private void applyFragmentBottomClearance() {
+        if (mainContent == null || bottomNav == null) {
+            return;
+        }
+        Fragment active = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        if (active == null || active.getView() == null) {
+            return;
+        }
+        int obstructionTop = (adBannerWrapper != null && adBannerWrapper.getVisibility() == View.VISIBLE)
+                ? adBannerWrapper.getTop()
+                : bottomNav.getTop();
+        if (obstructionTop <= 0 || mainContent.getHeight() <= 0) {
+            return;
+        }
+
+        int clearance = Math.max(0, mainContent.getHeight() - obstructionTop);
+        View fragmentRoot = active.getView();
+        View scrollTarget = findScrollableTarget(fragmentRoot);
+        if (scrollTarget != null) {
+            applyBottomPaddingWithBase(scrollTarget, clearance, true);
+        } else {
+            applyBottomPaddingWithBase(fragmentRoot, clearance, false);
+        }
+    }
+
+    @Nullable
+    private View findScrollableTarget(@Nullable View view) {
+        if (view == null) {
+            return null;
+        }
+        if (view instanceof NestedScrollView || view instanceof RecyclerView) {
+            return view;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View match = findScrollableTarget(group.getChildAt(i));
+                if (match != null) {
+                    return match;
+                }
+            }
+        }
+        return null;
+    }
+
+    private void applyBottomPaddingWithBase(@NonNull View target, int clearance, boolean disableClipToPadding) {
+        Object tag = target.getTag(R.id.tag_base_bottom_padding);
+        int baseBottomPadding;
+        if (tag instanceof Integer) {
+            baseBottomPadding = (Integer) tag;
+        } else {
+            baseBottomPadding = target.getPaddingBottom();
+            target.setTag(R.id.tag_base_bottom_padding, baseBottomPadding);
+        }
+        if (disableClipToPadding && target instanceof ViewGroup) {
+            ((ViewGroup) target).setClipToPadding(false);
+        }
+        int desiredBottom = baseBottomPadding + clearance;
+        if (target.getPaddingBottom() != desiredBottom) {
+            target.setPadding(
+                    target.getPaddingLeft(),
+                    target.getPaddingTop(),
+                    target.getPaddingRight(),
+                    desiredBottom);
+        }
     }
 
     private String getAppVersionName() {
@@ -219,6 +347,10 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
 
     @Override
     protected void onDestroy() {
+        getSupportFragmentManager().unregisterFragmentLifecycleCallbacks(clearanceCallbacks);
+        if (bottomNav != null) {
+            bottomNav.bindBlurSource(null);
+        }
         if (bannerAdView != null) {
             bannerAdView.destroy();
         }

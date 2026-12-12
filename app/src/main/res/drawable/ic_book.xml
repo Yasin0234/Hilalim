@@ -1,9 +1,20 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="960"
-    android:viewportHeight="960">
-  <path
-      android:pathData="M440,682v-394q-41,-24 -87,-36t-93,-12q-36,0 -71.5,7T120,268v396q35,-12 69.5,-18t70.5,-6q47,0 91.5,10.5T440,682ZM40,726v-482q0,-11 5.5,-21T62,208q46,-24 96,-36t102,-12q74,0 126,17t112,52q11,6 16.5,14t5.5,21v418q44,-21 88.5,-31.5T700,640q36,0 70.5,6t69.5,18v-441q0,-17 11.5,-28.5T880,183q17,0 28.5,11.5T920,223v503q0,23 -19.5,35t-40.5,1q-37,-20 -77.5,-31T700,720q-49,0 -95.5,14.5T516,775q-8,5 -17.5,7.5T480,785q-9,0 -18.5,-2.5T444,775q-42,-26 -88.5,-40.5T260,720q-42,0 -82.5,11T100,762q-21,11 -40.5,-1T40,726ZM620,518v-369q0,-13 7.5,-23.5T647,111l54,-18q14,-5 26.5,4.5T740,122v369q0,13 -7.5,23.5T713,529l-54,18q-14,5 -26.5,-4.5T620,518ZM280,461Z"
-      android:fillColor="#e3e3e3"/>
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outlined open book matching uniform stroke -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,6.4C10.55,5.15 8.5,4.6 6.2,4.75C5.1,4.82 4.15,5.15 3.45,5.65C3.17,5.85 3,6.18 3,6.53V18.35C3,19.18 3.85,19.74 4.61,19.41C6.1,18.76 7.85,18.62 9.45,19.05C10.42,19.31 11.29,19.79 12,20.45C12.71,19.79 13.58,19.31 14.55,19.05C16.15,18.62 17.9,18.76 19.39,19.41C20.15,19.74 21,19.18 21,18.35V6.53C21,6.18 20.83,5.85 20.55,5.65C19.85,5.15 18.9,4.82 17.8,4.75C15.5,4.6 13.45,5.15 12,6.4Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,6.5V20.2"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.85" />
 </vector>

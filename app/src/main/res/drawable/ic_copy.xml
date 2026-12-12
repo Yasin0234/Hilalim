@@ -3,7 +3,19 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Outlined modern copy icon -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M16,1H4c-1.1,0 -2,0.9 -2,2v14h2V3h12V1zM19,5H8c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h11c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM19,21H8V7h11v14z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.2,8.5H18.3A1.7,1.7 0,0 1,20 10.2V18.3A1.7,1.7 0,0 1,18.3 20H10.2A1.7,1.7 0,0 1,8.5 18.3V10.2A1.7,1.7 0,0 1,10.2 8.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15.5,8.5V5.7C15.5,4.76 14.74,4.0 13.8,4.0H5.7C4.76,4.0 4.0,4.76 4.0,5.7V13.8C4.0,14.74 4.76,15.5 5.7,15.5H8.5"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
 </vector>

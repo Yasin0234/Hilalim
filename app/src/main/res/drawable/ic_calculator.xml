@@ -1,9 +1,27 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="960"
-    android:viewportHeight="960">
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outlined Zakat calculator -->
     <path
-        android:fillColor="#000000"
-        android:pathData="M200,880q-33,0 -56.5,-23.5T120,800V160q0,-33 23.5,-56.5T200,80h560q33,0 56.5,56.5T840,160v640q0,33 -23.5,56.5T760,880H200ZM200,800h560V160H200v640ZM280,360h400v-120H280v120ZM280,520h80v-80h-80v80ZM440,520h80v-80h-80v80ZM600,520h80v-80h-80v80ZM280,680h80v-80h-80v80ZM440,680h80v-80h-80v80ZM600,680h80v-80h-80v80Z"/>
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6.4,3.5H17.6A2.2,2.2 0,0 1,19.8 5.7V18.3A2.2,2.2 0,0 1,17.6 20.5H6.4A2.2,2.2 0,0 1,4.2 18.3V5.7A2.2,2.2 0,0 1,6.4 3.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M7.5,7.0H16.5V9.8H7.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.75" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M8.5,13.5H9.1M12.0,13.5H12.6M15.5,13.5H16.1M8.5,16.8H9.1M12.0,16.8H12.6M15.5,16.8H16.1"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.0" />
 </vector>

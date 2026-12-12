@@ -49,4 +49,25 @@
     <color name="card_stroke">#33D4AF37</color>
     <color name="selected_lang_bg">#25D4AF37</color>
     <color name="header_bg">@color/deep_green</color>
+
+    <!-- Glass Pill Bottom Navigation (Dark) -->
+    <color name="glass_nav_tint_top">#A824282E</color>
+    <color name="glass_nav_tint_mid">#94191C21</color>
+    <color name="glass_nav_tint_bottom">#A61E2228</color>
+    <color name="glass_nav_fallback_top">#E822262B</color>
+    <color name="glass_nav_fallback_bottom">#E2181B20</color>
+    <color name="glass_nav_border">#38FFFFFF</color>
+    <color name="glass_nav_outer_hairline">#28000000</color>
+    <color name="glass_nav_indicator">#2BFFFFFF</color>
+    <color name="glass_nav_icon_active">#FFFFFFFF</color>
+    <color name="glass_nav_icon_inactive">#A8E1E3E4</color>
+
+    <!-- Redesigned Page Surfaces & Editorial Cards (Dark) -->
+    <color name="verse_card_start">#1F1C14</color>
+    <color name="verse_card_end">#171612</color>
+    <color name="verse_card_stroke">#40D4AF37</color>
+    <color name="verse_card_text">#F2EFE6</color>
+    <color name="verse_card_subtext">#C9BD99</color>
+    <color name="prayer_active_bg">#24D4AF37</color>
+    <color name="pill_surface_subtle">#1E2125</color>
 </resources>

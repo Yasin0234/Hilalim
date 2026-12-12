@@ -83,9 +83,13 @@ public class HomeFragment extends Fragment {
     private void checkAlarmPermission() {
         Context context = getContext();
         if (context != null && !AlarmHelper.hasExactAlarmPermission(context)) {
-            Snackbar.make(requireView(), R.string.exact_alarm_permission_required, Snackbar.LENGTH_INDEFINITE)
-                    .setAction(R.string.allow, v -> AlarmHelper.openAlarmSettings(context))
-                    .show();
+            Snackbar snackbar = Snackbar.make(requireView(), R.string.exact_alarm_permission_required, Snackbar.LENGTH_INDEFINITE)
+                    .setAction(R.string.allow, v -> AlarmHelper.openAlarmSettings(context));
+            View anchor = getActivity() != null ? getActivity().findViewById(R.id.bottom_navigation_container) : null;
+            if (anchor != null) {
+                snackbar.setAnchorView(anchor);
+            }
+            snackbar.show();
         }
     }
 
@@ -590,34 +594,47 @@ public class HomeFragment extends Fragment {
     }
 
     private void highlightPrayer(int nextIndex) {
+        if (!isAdded() || getView() == null) return;
         int currentIndex = (nextIndex == 0) ? 5 : nextIndex - 1;
-        
+
         View[] cards = {cardImsak, cardGunes, cardOgle, cardIkindi, cardAksam, cardYatsi};
+        View root = getView();
+        View[] dots = {
+                root.findViewById(R.id.dot_imsak),
+                root.findViewById(R.id.dot_gunes),
+                root.findViewById(R.id.dot_ogle),
+                root.findViewById(R.id.dot_ikindi),
+                root.findViewById(R.id.dot_aksam),
+                root.findViewById(R.id.dot_yatsi)
+        };
+
         int activeStrokeColor = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.secondary);
         int defaultStrokeColor = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.card_stroke);
+        int surfaceContainerColor = com.google.android.material.color.MaterialColors.getColor(
+                root, com.google.android.material.R.attr.colorSurfaceContainer);
+        int activeOverlay = androidx.core.content.ContextCompat.getColor(requireContext(), R.color.prayer_active_bg);
+        int activeBgColor = androidx.core.graphics.ColorUtils.compositeColors(activeOverlay, surfaceContainerColor);
+
         float density = getResources().getDisplayMetrics().density;
-        int activeStrokePx = (int) (2 * density);
+        int activeStrokePx = Math.max(2, (int) (2f * density));
         int defaultStrokePx = Math.max(1, (int) density);
+
         for (int i = 0; i < cards.length; i++) {
             if (cards[i] == null) continue;
-            if (i == currentIndex) {
-                cards[i].setAlpha(1.0f);
-                cards[i].setScaleX(1.015f);
-                cards[i].setScaleY(1.015f);
-                if (cards[i] instanceof com.google.android.material.card.MaterialCardView) {
-                    com.google.android.material.card.MaterialCardView card = (com.google.android.material.card.MaterialCardView) cards[i];
-                    card.setStrokeColor(activeStrokeColor);
-                    card.setStrokeWidth(activeStrokePx);
-                }
-            } else {
-                cards[i].setAlpha(0.88f);
-                cards[i].setScaleX(1.0f);
-                cards[i].setScaleY(1.0f);
-                if (cards[i] instanceof com.google.android.material.card.MaterialCardView) {
-                    com.google.android.material.card.MaterialCardView card = (com.google.android.material.card.MaterialCardView) cards[i];
-                    card.setStrokeColor(defaultStrokeColor);
-                    card.setStrokeWidth(defaultStrokePx);
-                }
+            boolean isActive = (i == currentIndex);
+            cards[i].setAlpha(isActive ? 1.0f : 0.92f);
+            cards[i].setScaleX(1.0f);
+            cards[i].setScaleY(1.0f);
+            if (dots[i] != null) {
+                dots[i].setVisibility(isActive ? View.VISIBLE : View.INVISIBLE);
+            }
+            if (cards[i] instanceof com.google.android.material.card.MaterialCardView) {
+                com.google.android.material.card.MaterialCardView card =
+                        (com.google.android.material.card.MaterialCardView) cards[i];
+                card.setCardBackgroundColor(isActive ? activeBgColor : surfaceContainerColor);
+                card.setStrokeColor(isActive ? activeStrokeColor : defaultStrokeColor);
+                card.setStrokeWidth(isActive ? activeStrokePx : defaultStrokePx);
+                card.setCardElevation(isActive ? 3f * density : density);
             }
         }
     }

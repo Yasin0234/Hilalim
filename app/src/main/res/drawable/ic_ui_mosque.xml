@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outlined minimalist mosque dome and minarets -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,3.5V5.2M7.2,12.2C7.2,9.1 9.4,7.0 12,5.6C14.6,7.0 16.8,9.1 16.8,12.2V19.8H7.2V12.2Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.2,19.8V16.4C10.2,15.4 11.0,14.6 12,14.6C13.0,14.6 13.8,15.4 13.8,16.4V19.8"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M4.2,19.8V10.5L5.2,8.5L6.2,10.5V19.8M17.8,19.8V10.5L18.8,8.5L19.8,10.5V19.8M3.0,19.8H21.0"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

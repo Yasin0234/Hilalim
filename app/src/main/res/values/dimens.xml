@@ -23,11 +23,14 @@
     <dimen name="header_action_btn_size">34dp</dimen>
     <dimen name="header_action_btn_pad">7dp</dimen>
 
-    <dimen name="bottom_nav_margin_h">12dp</dimen>
-    <dimen name="bottom_nav_margin_b">6dp</dimen>
-    <dimen name="bottom_nav_radius">18dp</dimen>
-    <dimen name="bottom_nav_icon_size">20dp</dimen>
-    <dimen name="bottom_nav_min_height">54dp</dimen>
+    <dimen name="bottom_nav_margin_h">14dp</dimen>
+    <dimen name="bottom_nav_margin_b">8dp</dimen>
+    <dimen name="bottom_nav_radius">32dp</dimen>
+    <dimen name="bottom_nav_icon_size">22dp</dimen>
+    <dimen name="bottom_nav_min_height">56dp</dimen>
+    <dimen name="bottom_nav_max_width">440dp</dimen>
+    <dimen name="bottom_nav_indicator_inset_v">4dp</dimen>
+    <dimen name="bottom_nav_indicator_inset_h">4dp</dimen>
 
     <dimen name="drawer_width">264dp</dimen>
     <dimen name="drawer_logo_size">56dp</dimen>

@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Outlined Qibla compass matching uniform stroke weight -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,3.25A8.75,8.75 0,1 1,12 20.75A8.75,8.75 0,1 1,12 3.25Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.95" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M15.4,8.6L13.5,13.5L8.6,15.4L10.5,10.5Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
+</vector>

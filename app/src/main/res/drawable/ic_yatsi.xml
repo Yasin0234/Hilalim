@@ -3,14 +3,18 @@
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Yatsi: Night crescent moon and twinkling stars -->
+    <!-- Outlined night crescent moon and twinkling stars -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M13.5,4.8 A7.5,7.5 0 1,0 13.5,19.2 A9.0,9.0 0 0,1 13.5,4.8 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M14.8,4.6C10.9,4.2 7.3,6.7 6.3,10.5C5.2,14.7 7.7,19.0 11.9,20.1C14.7,20.8 17.5,19.8 19.3,17.7C17.0,18.2 14.5,17.4 13.0,15.5C11.1,13.2 11.2,9.8 13.1,7.5C13.7,6.8 14.3,6.3 15.1,6.0C15.5,5.8 15.4,4.7 14.8,4.6Z"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.85" />
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M17.5,5.5 L18.2,7.3 L20.0,8.0 L18.2,8.7 L17.5,10.5 L16.8,8.7 L15.0,8.0 L16.8,7.3 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M18.5,12.7 L19.0,14.0 L20.3,14.5 L19.0,15.0 L18.5,16.3 L18.0,15.0 L16.7,14.5 L18.0,14.0 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18.2,5.8V8.4M16.9,7.1H19.5M19.2,11.8V13.6M18.3,12.7H20.1"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.8" />
 </vector>
