@@ -410,4 +410,42 @@
     <string name="mosques_mode_map">Full Map</string>
     <string name="mosques_mode_list">List</string>
     <string name="mosques_gps_refresh">Update Location</string>
+
+    <!-- Mushaf, Tafsir and Library -->
+    <string name="quran_font_small">Small</string>
+    <string name="quran_font_medium">Medium</string>
+    <string name="quran_font_large">Large</string>
+    <string name="quran_font_xlarge">Extra Large</string>
+    <string name="mushaf_title">Holy Quran (Mushaf)</string>
+    <string name="mushaf_short_badge">604 Pages · Live</string>
+    <string name="mushaf_page_indicator_format">%1$d / %2$d</string>
+    <string name="mushaf_header_meta_format">Juz %1$d · Page %2$d</string>
+    <string name="mushaf_paper_theme">Page Theme</string>
+    <string name="mushaf_theme_cream">Cream Paper</string>
+    <string name="mushaf_theme_sepia">Sepia Paper</string>
+    <string name="mushaf_theme_night">Night Mode</string>
+    <string name="mushaf_select_surah">Jump to Surah</string>
+    <string name="mushaf_next_page">Next Page</string>
+    <string name="mushaf_prev_page">Previous Page</string>
+    <string name="mushaf_verse_ref_format">%1$s · Ayah %2$d</string>
+    <string name="mushaf_listen_verse">Listen</string>
+    <string name="mushaf_pause_verse">Pause</string>
+    <string name="mushaf_open_tefsir">Read Tafsir</string>
+    <string name="mushaf_open_book_btn">Open Mushaf</string>
+    <string name="tefsir_title">Quran Tafsir</string>
+    <string name="tefsir_subtitle_elmalili">Elmalılı Hamdi Yazır</string>
+    <string name="tefsir_badge">114 Surahs · Tafsir</string>
+    <string name="tefsir_open_diyanet">Open on Diyanet</string>
+    <string name="said_nursi_author">Bediuzzaman Said Nursi</string>
+    <string name="book_chapters_format">%d Chapters</string>
+    <string name="book_prev_chapter">Previous Chapter</string>
+    <string name="book_next_chapter">Next Chapter</string>
+    <string name="library_load_error">Unable to load content. Please check your internet connection and retry.</string>
+    <string name="home_continue_label">CONTINUE READING</string>
+    <string name="home_continue_mushaf_btn">Continue Mushaf</string>
+    <string name="home_continue_surah_btn">Surah View</string>
+    <string name="home_continue_page_verse_format">Page %1$d · Ayah %2$d</string>
+    <string name="home_continue_book_format">Book: %1$s · %2$s</string>
+    <string name="home_library_title">Tafsir &amp; Islamic Books</string>
+    <string name="home_library_swipe_hint">Swipe →</string>
 </resources>

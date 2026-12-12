@@ -886,6 +886,179 @@
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Kaldığın Yerden Devam Et -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_home_continue_reading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/verse_card"
+                app:layout_constraintWidth_max="@dimen/content_max_width"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_glass_card"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_box_lg"
+                            android:layout_height="@dimen/icon_box_lg"
+                            android:background="@drawable/bg_hero_icon"
+                            android:contentDescription="@null"
+                            android:padding="11dp"
+                            android:src="@drawable/ic_glass_nav_quran"
+                            app:tint="@color/gold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.06"
+                                android:text="@string/home_continue_label"
+                                android:textColor="@color/gold"
+                                android:textSize="@dimen/text_micro"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_home_continue_surah"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/text_title_lg"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txt_home_continue_page_verse"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:alpha="0.82"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:textColor="@android:color/white"
+                                android:textSize="@dimen/text_body_sm" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progress_home_mushaf"
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="5dp"
+                        android:layout_marginTop="12dp"
+                        android:max="604"
+                        android:progress="1"
+                        android:progressDrawable="@drawable/progress_rounded" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_home_continue_mushaf"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="@color/gold"
+                            android:minHeight="40dp"
+                            android:text="@string/home_continue_mushaf_btn"
+                            android:textAllCaps="false"
+                            android:textColor="@color/deep_charcoal"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="20dp"
+                            app:icon="@drawable/ic_book"
+                            app:iconSize="16dp"
+                            app:iconTint="@color/deep_charcoal" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_home_continue_surah"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:minHeight="40dp"
+                            android:text="@string/home_continue_surah_btn"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            android:textSize="13sp"
+                            app:cornerRadius="20dp"
+                            app:strokeColor="@color/card_stroke" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layout_home_continue_book"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_glass_pill_badge"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_book"
+                            app:tint="@color/gold" />
+
+                        <TextView
+                            android:id="@+id/txt_home_continue_book"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@android:color/white"
+                            android:textSize="12sp" />
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_forward_arrow"
+                            app:tint="@color/gold" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Günün Duası -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_daily_dua"
@@ -898,7 +1071,7 @@
                 app:cardElevation="4dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/verse_card"
+                app:layout_constraintTop_toBottomOf="@id/card_home_continue_reading"
                 app:layout_constraintWidth_max="@dimen/content_max_width"
                 app:strokeWidth="0dp">
 
@@ -1043,6 +1216,58 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/card_daily_dua"
                 app:layout_constraintWidth_max="@dimen/content_max_width" />
+
+            <!-- En Altta Tefsir ve Bediüzzaman Said Nursi Kitapları (Yana Kaydırmalı) -->
+            <LinearLayout
+                android:id="@+id/section_home_library"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/fab_mosque"
+                app:layout_constraintWidth_max="@dimen/content_max_width">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="4dp">
+
+                    <TextView
+                        android:id="@+id/txt_home_library_header"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/home_library_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_title_lg"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_library_swipe_hint"
+                        android:textColor="@color/gold"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_home_library"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="2dp"
+                    android:paddingBottom="4dp" />
+
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 

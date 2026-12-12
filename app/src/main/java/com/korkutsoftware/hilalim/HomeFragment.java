@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.location.Address;
 import android.location.Geocoder;
@@ -15,12 +16,15 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.gson.Gson;
 import com.google.android.material.snackbar.Snackbar;
@@ -30,13 +34,16 @@ import com.korkutsoftware.hilalim.api.PrayerResponse;
 import com.korkutsoftware.hilalim.api.RetrofitClient;
 import com.korkutsoftware.hilalim.util.AlarmHelper;
 import com.korkutsoftware.hilalim.util.AppCalculators;
+import com.korkutsoftware.hilalim.util.LibraryRepository;
 import com.korkutsoftware.hilalim.util.LocaleHelper;
 import com.korkutsoftware.hilalim.util.OngoingPrayerNotificationHelper;
 import com.korkutsoftware.hilalim.util.PrayerCacheHelper;
+import com.korkutsoftware.hilalim.util.QuranPrefsHelper;
 import com.korkutsoftware.hilalim.util.ShareCardHelper;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -56,6 +63,11 @@ public class HomeFragment extends Fragment {
     private View cardEzanPlayingBanner;
     private TextView txtHomeEzanBanner;
     private ProgressBar prayerProgressBar;
+
+    private TextView txtHomeContinueSurah, txtHomeContinuePageVerse, txtHomeContinueBook;
+    private ProgressBar progressHomeMushaf;
+    private View layoutHomeContinueBook;
+    private HomeLibraryAdapter homeLibraryAdapter;
 
     private final BroadcastReceiver ezanStateReceiver = new BroadcastReceiver() {
         @Override
@@ -118,6 +130,7 @@ public class HomeFragment extends Fragment {
         super.onResume();
         loadFreshData();
         updateEzanBanner();
+        refreshHomeContinueAndLibrary();
     }
 
     private void checkAlarmPermission() {
@@ -212,7 +225,10 @@ public class HomeFragment extends Fragment {
         }
 
         updateDailyVerse(v);
+        setupHomeContinueCard(v);
         setupRandomDuaCard(v);
+        setupHomeLibrary(v);
+        refreshHomeContinueAndLibrary();
     }
 
     private final List<DualarActivity.DuaItem> homeDuaPool = new java.util.ArrayList<>();
@@ -727,5 +743,266 @@ public class HomeFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         if (timerRunnable != null) timerHandler.removeCallbacks(timerRunnable);
+    }
+
+    private void setupHomeContinueCard(View root) {
+        txtHomeContinueSurah = root.findViewById(R.id.txt_home_continue_surah);
+        txtHomeContinuePageVerse = root.findViewById(R.id.txt_home_continue_page_verse);
+        txtHomeContinueBook = root.findViewById(R.id.txt_home_continue_book);
+        progressHomeMushaf = root.findViewById(R.id.progress_home_mushaf);
+        layoutHomeContinueBook = root.findViewById(R.id.layout_home_continue_book);
+
+        View cardContinue = root.findViewById(R.id.card_home_continue_reading);
+        View btnContinueMushaf = root.findViewById(R.id.btn_home_continue_mushaf);
+        View btnContinueSurah = root.findViewById(R.id.btn_home_continue_surah);
+
+        View.OnClickListener openMushafListener = v -> {
+            if (getActivity() == null) return;
+            Intent intent = new Intent(getActivity(), MushafReaderActivity.class);
+            intent.putExtra(MushafReaderActivity.EXTRA_PAGE, QuranPrefsHelper.getLastMushafPage(getActivity()));
+            startActivity(intent);
+        };
+
+        if (cardContinue != null) cardContinue.setOnClickListener(openMushafListener);
+        if (btnContinueMushaf != null) btnContinueMushaf.setOnClickListener(openMushafListener);
+
+        if (btnContinueSurah != null) {
+            btnContinueSurah.setOnClickListener(v -> {
+                if (getActivity() instanceof Dashboard) {
+                    ((Dashboard) getActivity()).openQuranTab();
+                } else if (getActivity() != null) {
+                    Intent intent = new Intent(getActivity(), SurahDetailActivity.class);
+                    intent.putExtra("surah_id", QuranPrefsHelper.getLastSurahId(getActivity()));
+                    intent.putExtra("surah_name", QuranPrefsHelper.getLastSurahName(getActivity()));
+                    intent.putExtra("verse_id", QuranPrefsHelper.getLastVerseId(getActivity()));
+                    startActivity(intent);
+                }
+            });
+        }
+
+        if (layoutHomeContinueBook != null) {
+            layoutHomeContinueBook.setOnClickListener(v -> {
+                if (getActivity() == null) return;
+                String lastBookId = QuranPrefsHelper.getLastBookId(getActivity());
+                if (lastBookId == null) return;
+                Intent intent = new Intent(getActivity(), BookReaderActivity.class);
+                intent.putExtra(BookReaderActivity.EXTRA_BOOK_ID, lastBookId);
+                intent.putExtra(BookReaderActivity.EXTRA_CHAPTER_IDX, QuranPrefsHelper.getLastBookChapterIdx(getActivity()));
+                startActivity(intent);
+            });
+        }
+    }
+
+    private void setupHomeLibrary(View root) {
+        RecyclerView rvLibrary = root.findViewById(R.id.rv_home_library);
+        if (rvLibrary == null || getContext() == null) return;
+        rvLibrary.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        homeLibraryAdapter = new HomeLibraryAdapter(item -> {
+            if (getActivity() == null) return;
+            if (item.type == HomeLibraryItem.TYPE_MUSHAF) {
+                Intent intent = new Intent(getActivity(), MushafReaderActivity.class);
+                intent.putExtra(MushafReaderActivity.EXTRA_PAGE, QuranPrefsHelper.getLastMushafPage(getActivity()));
+                startActivity(intent);
+            } else if (item.type == HomeLibraryItem.TYPE_TEFSIR) {
+                Intent intent = new Intent(getActivity(), TefsirActivity.class);
+                intent.putExtra(TefsirActivity.EXTRA_SURAH_ID, QuranPrefsHelper.getLastTefsirSurah(getActivity()));
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(getActivity(), BookReaderActivity.class);
+                intent.putExtra(BookReaderActivity.EXTRA_BOOK_ID, item.bookId);
+                intent.putExtra(BookReaderActivity.EXTRA_CHAPTER_IDX, QuranPrefsHelper.getBookLastChapter(getActivity(), item.bookId));
+                startActivity(intent);
+            }
+        });
+        rvLibrary.setAdapter(homeLibraryAdapter);
+    }
+
+    private void refreshHomeContinueAndLibrary() {
+        Context ctx = getContext();
+        if (ctx == null || !isAdded()) return;
+
+        int lastSurahId = QuranPrefsHelper.getLastSurahId(ctx);
+        String lastSurahName = QuranPrefsHelper.getLastSurahName(ctx);
+        int lastVerseId = QuranPrefsHelper.getLastVerseId(ctx);
+        int lastPage = QuranPrefsHelper.getLastMushafPage(ctx);
+
+        if (txtHomeContinueSurah != null) {
+            String surahTitle = getString(R.string.quran_surah_format, lastSurahId) + " · " + lastSurahName;
+            txtHomeContinueSurah.setText(surahTitle);
+        }
+        if (txtHomeContinuePageVerse != null) {
+            txtHomeContinuePageVerse.setText(getString(R.string.home_continue_page_verse_format, lastPage, lastVerseId));
+        }
+        if (progressHomeMushaf != null) {
+            progressHomeMushaf.setProgress(lastPage);
+        }
+
+        String lastBookId = QuranPrefsHelper.getLastBookId(ctx);
+        String lastBookTitle = QuranPrefsHelper.getLastBookTitle(ctx);
+        String lastBookChTitle = QuranPrefsHelper.getLastBookChapterTitle(ctx);
+        if (layoutHomeContinueBook != null && txtHomeContinueBook != null) {
+            if (lastBookId != null && lastBookTitle != null && !lastBookTitle.isEmpty()) {
+                layoutHomeContinueBook.setVisibility(View.VISIBLE);
+                String chDisplay = lastBookChTitle != null ? lastBookChTitle : "";
+                txtHomeContinueBook.setText(getString(R.string.home_continue_book_format, lastBookTitle, chDisplay));
+            } else {
+                layoutHomeContinueBook.setVisibility(View.GONE);
+            }
+        }
+
+        if (homeLibraryAdapter != null) {
+            List<HomeLibraryItem> items = new ArrayList<>();
+            items.add(new HomeLibraryItem(
+                    HomeLibraryItem.TYPE_MUSHAF,
+                    null,
+                    getString(R.string.mushaf_title),
+                    getString(R.string.mushaf_short_badge),
+                    "MUSHAF",
+                    getString(R.string.mushaf_page_indicator_format, lastPage, 604),
+                    0xFF143D32,
+                    0xFF0A211B
+            ));
+
+            int lastTefsirSurah = QuranPrefsHelper.getLastTefsirSurah(ctx);
+            items.add(new HomeLibraryItem(
+                    HomeLibraryItem.TYPE_TEFSIR,
+                    null,
+                    getString(R.string.tefsir_title),
+                    getString(R.string.tefsir_subtitle_elmalili),
+                    "TEFSİR",
+                    getString(R.string.quran_surah_format, lastTefsirSurah),
+                    0xFF1E3A5F,
+                    0xFF0F2038
+            ));
+
+            int[][] palette = {
+                    {0xFF2E2344, 0xFF191226},
+                    {0xFF3E2723, 0xFF201311},
+                    {0xFF1B3B36, 0xFF0D201D},
+                    {0xFF263238, 0xFF131A1D},
+                    {0xFF3B2F18, 0xFF211A0C}
+            };
+            List<LibraryRepository.RisaleBook> catalog = LibraryRepository.getRisaleCatalog(ctx);
+            for (int i = 0; i < catalog.size(); i++) {
+                LibraryRepository.RisaleBook b = catalog.get(i);
+                int chCount = b.chapters != null ? b.chapters.size() : 0;
+                int savedCh = QuranPrefsHelper.getBookLastChapter(ctx, b.id);
+                String progressLabel = savedCh > 0 && chCount > 0
+                        ? (savedCh + 1) + " / " + chCount
+                        : getString(R.string.book_chapters_format, chCount);
+                int[] colors = palette[i % palette.length];
+                items.add(new HomeLibraryItem(
+                        HomeLibraryItem.TYPE_BOOK,
+                        b.id,
+                        b.title,
+                        getString(R.string.said_nursi_author),
+                        "KİTAP",
+                        progressLabel,
+                        colors[0],
+                        colors[1]
+                ));
+            }
+            homeLibraryAdapter.setItems(items);
+        }
+    }
+
+    private static class HomeLibraryItem {
+        static final int TYPE_MUSHAF = 0;
+        static final int TYPE_TEFSIR = 1;
+        static final int TYPE_BOOK = 2;
+
+        final int type;
+        final String bookId;
+        final String title;
+        final String author;
+        final String badge;
+        final String progress;
+        final int colorTop;
+        final int colorBottom;
+
+        HomeLibraryItem(int type, String bookId, String title, String author, String badge,
+                        String progress, int colorTop, int colorBottom) {
+            this.type = type;
+            this.bookId = bookId;
+            this.title = title;
+            this.author = author;
+            this.badge = badge;
+            this.progress = progress;
+            this.colorTop = colorTop;
+            this.colorBottom = colorBottom;
+        }
+    }
+
+    private interface OnLibraryItemClickListener {
+        void onItemClick(HomeLibraryItem item);
+    }
+
+    private static class HomeLibraryAdapter extends RecyclerView.Adapter<HomeLibraryAdapter.ViewHolder> {
+        private final List<HomeLibraryItem> items = new ArrayList<>();
+        private final OnLibraryItemClickListener listener;
+
+        HomeLibraryAdapter(OnLibraryItemClickListener listener) {
+            this.listener = listener;
+        }
+
+        void setItems(List<HomeLibraryItem> newItems) {
+            items.clear();
+            items.addAll(newItems);
+            notifyDataSetChanged();
+        }
+
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_home_library_card, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            HomeLibraryItem item = items.get(position);
+            holder.txtBadge.setText(item.badge);
+            holder.txtTitle.setText(item.title);
+            holder.txtAuthor.setText(item.author);
+            holder.txtProgress.setText(item.progress);
+
+            GradientDrawable bg = new GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    new int[]{item.colorTop, item.colorBottom});
+            holder.viewBg.setBackground(bg);
+
+            if (item.type == HomeLibraryItem.TYPE_MUSHAF) {
+                holder.imgIcon.setImageResource(R.drawable.ic_glass_nav_quran);
+            } else {
+                holder.imgIcon.setImageResource(R.drawable.ic_book);
+            }
+
+            holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
+        }
+
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
+
+        static class ViewHolder extends RecyclerView.ViewHolder {
+            final View viewBg;
+            final ImageView imgIcon;
+            final TextView txtBadge;
+            final TextView txtTitle;
+            final TextView txtAuthor;
+            final TextView txtProgress;
+
+            ViewHolder(@NonNull View itemView) {
+                super(itemView);
+                viewBg = itemView.findViewById(R.id.view_library_bg);
+                imgIcon = itemView.findViewById(R.id.img_library_icon);
+                txtBadge = itemView.findViewById(R.id.txt_library_badge);
+                txtTitle = itemView.findViewById(R.id.txt_library_title);
+                txtAuthor = itemView.findViewById(R.id.txt_library_author);
+                txtProgress = itemView.findViewById(R.id.txt_library_progress);
+            }
+        }
     }
 }

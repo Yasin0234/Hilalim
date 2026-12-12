@@ -16,6 +16,12 @@ public interface QuranDao {
     @Query("SELECT * FROM quran_verses WHERE juz = :juz ORDER BY surahId ASC, verseId ASC")
     List<QuranVerseEntity> getVersesByJuz(int juz);
 
+    @Query("SELECT * FROM quran_verses WHERE page = :page ORDER BY surahId ASC, verseId ASC")
+    List<QuranVerseEntity> getVersesByPage(int page);
+
+    @Query("SELECT COUNT(*) FROM quran_verses WHERE page > 0")
+    int getPagedVerseCount();
+
     @Query("SELECT quran_verses.* FROM quran_verses " +
             "JOIN quran_verses_fts ON quran_verses.id = quran_verses_fts.rowid " +
             "WHERE quran_verses_fts MATCH :ftsQuery " +

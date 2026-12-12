@@ -126,6 +126,18 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Hilalim" />
+        <activity
+            android:name=".MushafReaderActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Hilalim" />
+        <activity
+            android:name=".TefsirActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Hilalim" />
+        <activity
+            android:name=".BookReaderActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Hilalim" />
 
         <service
             android:name=".EzanPlayerService"

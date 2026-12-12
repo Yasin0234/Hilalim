@@ -409,4 +409,42 @@
     <string name="mosques_mode_map">Vollkarte</string>
     <string name="mosques_mode_list">Liste</string>
     <string name="mosques_gps_refresh">Standort aktualisieren</string>
+
+    <!-- Mushaf, Tafsir und Bibliothek -->
+    <string name="quran_font_small">Klein</string>
+    <string name="quran_font_medium">Mittel</string>
+    <string name="quran_font_large">Groß</string>
+    <string name="quran_font_xlarge">Sehr groß</string>
+    <string name="mushaf_title">Heiliger Koran (Mushaf)</string>
+    <string name="mushaf_short_badge">604 Seiten · Live</string>
+    <string name="mushaf_page_indicator_format">%1$d / %2$d</string>
+    <string name="mushaf_header_meta_format">Dschuz %1$d · Seite %2$d</string>
+    <string name="mushaf_paper_theme">Seitenthema</string>
+    <string name="mushaf_theme_cream">Creme-Papier</string>
+    <string name="mushaf_theme_sepia">Sepia-Papier</string>
+    <string name="mushaf_theme_night">Nachtmodus</string>
+    <string name="mushaf_select_surah">Zur Sure springen</string>
+    <string name="mushaf_next_page">Nächste Seite</string>
+    <string name="mushaf_prev_page">Vorherige Seite</string>
+    <string name="mushaf_verse_ref_format">%1$s · Vers %2$d</string>
+    <string name="mushaf_listen_verse">Anhören</string>
+    <string name="mushaf_pause_verse">Pause</string>
+    <string name="mushaf_open_tefsir">Tafsir lesen</string>
+    <string name="mushaf_open_book_btn">Mushaf öffnen</string>
+    <string name="tefsir_title">Koran-Tafsir</string>
+    <string name="tefsir_subtitle_elmalili">Elmalılı Hamdi Yazır</string>
+    <string name="tefsir_badge">114 Suren · Tafsir</string>
+    <string name="tefsir_open_diyanet">Bei Diyanet öffnen</string>
+    <string name="said_nursi_author">Bediüzzaman Said Nursi</string>
+    <string name="book_chapters_format">%d Kapitel</string>
+    <string name="book_prev_chapter">Vorheriges Kapitel</string>
+    <string name="book_next_chapter">Nächstes Kapitel</string>
+    <string name="library_load_error">Inhalt konnte nicht geladen werden. Bitte Internetverbindung prüfen.</string>
+    <string name="home_continue_label">WEITERLESEN</string>
+    <string name="home_continue_mushaf_btn">Mushaf fortsetzen</string>
+    <string name="home_continue_surah_btn">Sure-Ansicht</string>
+    <string name="home_continue_page_verse_format">Seite %1$d · Vers %2$d</string>
+    <string name="home_continue_book_format">Buch: %1$s · %2$s</string>
+    <string name="home_library_title">Tafsir &amp; Islamische Bücher</string>
+    <string name="home_library_swipe_hint">Wischen →</string>
 </resources>

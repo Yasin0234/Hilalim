@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorSurface"
+    android:orientation="vertical"
+    android:padding="@dimen/card_padding">
+
+    <!-- Tutamaç -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@color/card_stroke" />
+
+    <!-- Başlık ve Aksiyon İkonları -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/txt_sheet_ref"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_title_lg"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btn_sheet_bookmark"
+            android:layout_width="@dimen/action_btn_size"
+            android:layout_height="@dimen/action_btn_size"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_tool_icon"
+            android:clickable="true"
+            android:contentDescription="@string/quran_bookmark_toggle"
+            android:focusable="true"
+            android:padding="7dp"
+            android:src="@drawable/ic_heart"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <ImageView
+            android:id="@+id/btn_sheet_share"
+            android:layout_width="@dimen/action_btn_size"
+            android:layout_height="@dimen/action_btn_size"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_tool_icon"
+            android:clickable="true"
+            android:contentDescription="@string/share_title"
+            android:focusable="true"
+            android:padding="7dp"
+            android:src="@drawable/ic_share"
+            app:tint="?attr/colorSecondary" />
+
+        <ImageView
+            android:id="@+id/btn_sheet_copy"
+            android:layout_width="@dimen/action_btn_size"
+            android:layout_height="@dimen/action_btn_size"
+            android:background="@drawable/bg_tool_icon"
+            android:clickable="true"
+            android:contentDescription="@string/quran_verse_copied"
+            android:focusable="true"
+            android:padding="7dp"
+            android:src="@drawable/ic_copy"
+            app:tint="?attr/colorSecondary" />
+
+    </LinearLayout>
+
+    <!-- Arapça Metin -->
+    <TextView
+        android:id="@+id/txt_sheet_ar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="end"
+        android:lineSpacingExtra="8dp"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="@dimen/text_arabic_lg"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="10dp"
+        android:background="@color/card_stroke" />
+
+    <!-- Meal -->
+    <TextView
+        android:id="@+id/txt_sheet_tr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="4dp"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/text_title_md" />
+
+    <!-- Dinle ve Tefsir Butonları -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sheet_listen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/gold"
+            android:minHeight="@dimen/btn_height_md"
+            android:text="@string/mushaf_listen_verse"
+            android:textAllCaps="false"
+            android:textColor="@color/deep_charcoal"
+            android:textStyle="bold"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_play_arrow"
+            app:iconTint="@color/deep_charcoal" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_sheet_tefsir"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:minHeight="@dimen/btn_height_md"
+            android:text="@string/mushaf_open_tefsir"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorPrimary"
+            android:textStyle="bold"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_book"
+            app:iconTint="?attr/colorSecondary"
+            app:strokeColor="@color/card_stroke" />
+
+    </LinearLayout>
+
+</LinearLayout>

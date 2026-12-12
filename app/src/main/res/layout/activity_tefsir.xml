@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tefsir_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface">
+
+    <!-- Üst Cam Başlık -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/tefsir_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginTop="@dimen/screen_padding_v"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_glass_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="8dp">
+
+            <ImageView
+                android:id="@+id/btn_back"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/desc_back"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/header_action_btn_pad"
+                android:src="@drawable/ic_back_arrow"
+                app:tint="@color/gold" />
+
+            <LinearLayout
+                android:id="@+id/btn_tefsir_surah_select"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="2dp">
+
+                <TextView
+                    android:id="@+id/txt_tefsir_surah"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/tefsir_title"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_title_md"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txt_tefsir_source"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/tefsir_subtitle_elmalili"
+                    android:textColor="@color/gold"
+                    android:textSize="@dimen/text_caption"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_tefsir_font"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/quran_text_settings"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:gravity="center"
+                android:text="@string/placeholder_aa"
+                android:textColor="@color/gold"
+                android:textSize="@dimen/text_body_sm"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btn_tefsir_theme"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/mushaf_paper_theme"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/header_action_btn_pad"
+                android:src="@drawable/ic_yatsi"
+                app:tint="@color/gold" />
+
+            <ImageView
+                android:id="@+id/btn_tefsir_diyanet"
+                android:layout_width="@dimen/header_action_btn_size"
+                android:layout_height="@dimen/header_action_btn_size"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/tefsir_open_diyanet"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/header_action_btn_pad"
+                android:src="@drawable/ic_explore_24"
+                app:tint="@color/gold" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Okuma Yüzeyi -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_tefsir"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/card_margin_h"
+        app:layout_constraintBottom_toTopOf="@id/card_tefsir_controls"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tefsir_header"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_tefsir_page"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="?attr/colorSurfaceContainer"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/card_stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    android:id="@+id/txt_tefsir_body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingMultiplier="1.45"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textIsSelectable="true"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/layout_tefsir_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="32dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/library_load_error"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="@dimen/text_body_md" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_tefsir_retry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:backgroundTint="@color/gold"
+                        android:text="@string/mosques_retry"
+                        android:textAllCaps="false"
+                        android:textColor="@color/deep_charcoal"
+                        app:cornerRadius="22dp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progress_tefsir"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminateTint="@color/secondary"
+        app:layout_constraintBottom_toBottomOf="@id/scroll_tefsir"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/scroll_tefsir" />
+
+    <!-- Alt Sure Geçiş Kapsülü -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_tefsir_controls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/card_margin_h"
+        android:layout_marginBottom="@dimen/bottom_nav_margin_b"
+        app:cardCornerRadius="26dp"
+        app:cardElevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero_glass_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp">
+
+            <ImageView
+                android:id="@+id/btn_prev_surah"
+                android:layout_width="@dimen/icon_box_sm"
+                android:layout_height="@dimen/icon_box_sm"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/desc_prev_surah"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
+                android:src="@drawable/ic_back_arrow"
+                app:tint="@color/gold" />
+
+            <TextView
+                android:id="@+id/txt_tefsir_indicator"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_body_sm"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btn_next_surah"
+                android:layout_width="@dimen/icon_box_sm"
+                android:layout_height="@dimen/icon_box_sm"
+                android:background="@drawable/bg_hero_icon"
+                android:clickable="true"
+                android:contentDescription="@string/desc_next_surah"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:padding="7dp"
+                android:src="@drawable/ic_forward_arrow"
+                app:tint="@color/gold" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

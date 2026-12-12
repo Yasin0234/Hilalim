@@ -410,4 +410,42 @@
     <string name="mosques_mode_map">خريطة كاملة</string>
     <string name="mosques_mode_list">قائمة</string>
     <string name="mosques_gps_refresh">تحديث الموقع</string>
+
+    <!-- المصحف والتفسير والمكتبة -->
+    <string name="quran_font_small">صغير</string>
+    <string name="quran_font_medium">متوسط</string>
+    <string name="quran_font_large">كبير</string>
+    <string name="quran_font_xlarge">كبير جداً</string>
+    <string name="mushaf_title">القرآن الكريم (المصحف)</string>
+    <string name="mushaf_short_badge">٦٠٤ صفحة · مباشر</string>
+    <string name="mushaf_page_indicator_format">%1$d / %2$d</string>
+    <string name="mushaf_header_meta_format">الجزء %1$d · صفحة %2$d</string>
+    <string name="mushaf_paper_theme">سمة الصفحة</string>
+    <string name="mushaf_theme_cream">ورق كريمي</string>
+    <string name="mushaf_theme_sepia">ورق سيبيا</string>
+    <string name="mushaf_theme_night">الوضع الليلي</string>
+    <string name="mushaf_select_surah">الانتقال إلى سورة</string>
+    <string name="mushaf_next_page">الصفحة التالية</string>
+    <string name="mushaf_prev_page">الصفحة السابقة</string>
+    <string name="mushaf_verse_ref_format">%1$s · الآية %2$d</string>
+    <string name="mushaf_listen_verse">استماع</string>
+    <string name="mushaf_pause_verse">إيقاف</string>
+    <string name="mushaf_open_tefsir">قراءة التفسير</string>
+    <string name="mushaf_open_book_btn">فتح المصحف</string>
+    <string name="tefsir_title">تفسير القرآن</string>
+    <string name="tefsir_subtitle_elmalili">إلماليلي حمدي يازر</string>
+    <string name="tefsir_badge">١١٤ سورة · تفسير</string>
+    <string name="tefsir_open_diyanet">فتح في ديانت</string>
+    <string name="said_nursi_author">بديع الزمان سعيد النورسي</string>
+    <string name="book_chapters_format">%d فصل</string>
+    <string name="book_prev_chapter">الفصل السابق</string>
+    <string name="book_next_chapter">الفصل التالي</string>
+    <string name="library_load_error">تعذر تحميل المحتوى. يرجى التحقق من الاتصال والمحاولة مرة أخرى.</string>
+    <string name="home_continue_label">متابعة القراءة</string>
+    <string name="home_continue_mushaf_btn">متابعة المصحف</string>
+    <string name="home_continue_surah_btn">عرض السورة</string>
+    <string name="home_continue_page_verse_format">صفحة %1$d · آية %2$d</string>
+    <string name="home_continue_book_format">كتاب: %1$s · %2$s</string>
+    <string name="home_library_title">التفسير والكتب الإسلامية</string>
+    <string name="home_library_swipe_hint">اسحب ←</string>
 </resources>

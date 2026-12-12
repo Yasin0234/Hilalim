@@ -27,6 +27,15 @@ public class QuranPrefsHelper {
     private static final Gson GSON = new Gson();
     private static final String KEY_RECITER_INDEX = "quran_reciter_index";
     private static final String KEY_REPEAT_COUNT = "quran_repeat_count";
+    private static final String KEY_LAST_MUSHAF_PAGE = "last_mushaf_page";
+    private static final String KEY_MUSHAF_PAPER_MODE = "mushaf_paper_mode"; // 0: Cream, 1: Sepia, 2: Night
+    private static final String KEY_MUSHAF_FONT_LEVEL = "mushaf_font_level"; // 0..3
+    private static final String KEY_LAST_TEFSIR_SURAH = "last_tefsir_surah_id";
+    private static final String KEY_LAST_BOOK_ID = "last_book_id";
+    private static final String KEY_LAST_BOOK_TITLE = "last_book_title";
+    private static final String KEY_LAST_BOOK_CHAPTER_IDX = "last_book_chapter_idx";
+    private static final String KEY_LAST_BOOK_CHAPTER_TITLE = "last_book_chapter_title";
+
     public static class Bookmark {
         public int surahId;
         public String surahName;
@@ -53,6 +62,8 @@ public class QuranPrefsHelper {
         if (verseId > 0) {
             editor.putInt(KEY_LAST_VERSE_ID, verseId);
         }
+        int page = MushafPageHelper.getPageForVerse(context, surahId, Math.max(1, verseId));
+        editor.putInt(KEY_LAST_MUSHAF_PAGE, page);
         editor.apply();
     }
 
@@ -61,11 +72,102 @@ public class QuranPrefsHelper {
     }
 
     public static String getLastSurahName(Context context) {
-        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getString(KEY_LAST_SURAH_NAME, "Fatiha");
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getString(KEY_LAST_SURAH_NAME, "Fâtiha");
     }
 
     public static int getLastVerseId(Context context) {
         return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_LAST_VERSE_ID, 1);
+    }
+
+    public static void saveLastMushafPage(Context context, int page) {
+        if (context == null) return;
+        int clamped = Math.max(1, Math.min(MushafPageHelper.TOTAL_PAGES, page));
+        context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit()
+                .putInt(KEY_LAST_MUSHAF_PAGE, clamped)
+                .apply();
+    }
+
+    public static int getLastMushafPage(Context context) {
+        if (context == null) return 1;
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE);
+        if (prefs.contains(KEY_LAST_MUSHAF_PAGE)) {
+            return Math.max(1, Math.min(MushafPageHelper.TOTAL_PAGES, prefs.getInt(KEY_LAST_MUSHAF_PAGE, 1)));
+        }
+        return MushafPageHelper.getPageForVerse(context, getLastSurahId(context), getLastVerseId(context));
+    }
+
+    public static int getMushafPaperMode(Context context) {
+        if (context == null) return 0;
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_MUSHAF_PAPER_MODE, 0);
+    }
+
+    public static void setMushafPaperMode(Context context, int mode) {
+        if (context == null) return;
+        context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit()
+                .putInt(KEY_MUSHAF_PAPER_MODE, Math.max(0, Math.min(2, mode)))
+                .apply();
+    }
+
+    public static int getMushafFontLevel(Context context) {
+        if (context == null) return 1;
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_MUSHAF_FONT_LEVEL, 1);
+    }
+
+    public static void setMushafFontLevel(Context context, int level) {
+        if (context == null) return;
+        context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit()
+                .putInt(KEY_MUSHAF_FONT_LEVEL, Math.max(0, Math.min(3, level)))
+                .apply();
+    }
+
+    public static void saveLastTefsirSurah(Context context, int surahId) {
+        if (context == null) return;
+        context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit()
+                .putInt(KEY_LAST_TEFSIR_SURAH, Math.max(1, Math.min(114, surahId)))
+                .apply();
+    }
+
+    public static int getLastTefsirSurah(Context context) {
+        if (context == null) return 1;
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE)
+                .getInt(KEY_LAST_TEFSIR_SURAH, getLastSurahId(context));
+    }
+
+    public static void saveLastBookRead(Context context, String bookId, String bookTitle, int chapterIdx, String chapterTitle) {
+        if (context == null || bookId == null) return;
+        SharedPreferences.Editor editor = context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).edit();
+        editor.putString(KEY_LAST_BOOK_ID, bookId);
+        if (bookTitle != null) editor.putString(KEY_LAST_BOOK_TITLE, bookTitle);
+        editor.putInt(KEY_LAST_BOOK_CHAPTER_IDX, Math.max(0, chapterIdx));
+        if (chapterTitle != null) editor.putString(KEY_LAST_BOOK_CHAPTER_TITLE, chapterTitle);
+        editor.putInt("book_chapter_" + bookId, Math.max(0, chapterIdx));
+        editor.apply();
+    }
+
+    public static int getBookLastChapter(Context context, String bookId) {
+        if (context == null || bookId == null) return 0;
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE)
+                .getInt("book_chapter_" + bookId, 0);
+    }
+
+    public static String getLastBookId(Context context) {
+        if (context == null) return "";
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getString(KEY_LAST_BOOK_ID, "");
+    }
+
+    public static String getLastBookTitle(Context context) {
+        if (context == null) return "";
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getString(KEY_LAST_BOOK_TITLE, "");
+    }
+
+    public static int getLastBookChapterIdx(Context context) {
+        if (context == null) return 0;
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getInt(KEY_LAST_BOOK_CHAPTER_IDX, 0);
+    }
+
+    public static String getLastBookChapterTitle(Context context) {
+        if (context == null) return "";
+        return context.getSharedPreferences(PREFS_QURAN, Context.MODE_PRIVATE).getString(KEY_LAST_BOOK_CHAPTER_TITLE, "");
     }
 
     public static int getFontLevel(Context context) {

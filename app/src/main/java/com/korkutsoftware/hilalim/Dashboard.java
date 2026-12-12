@@ -376,4 +376,16 @@ public class Dashboard extends BaseActivity implements NavigationView.OnNavigati
         }
         super.onDestroy();
     }
+
+    public void openQuranTab() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, new QuranFragment())
+                .commit();
+        if (bottomNav != null) {
+            bottomNav.setSelectedItemId(R.id.nav_quran, false);
+        }
+        if (navigationView != null) {
+            navigationView.setCheckedItem(R.id.nav_quran);
+        }
+    }
 }

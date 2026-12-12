@@ -430,4 +430,42 @@
     <string name="mosques_mode_map">Tam Harita</string>
     <string name="mosques_mode_list">Liste</string>
     <string name="mosques_gps_refresh">Konumumu Güncelle</string>
+
+    <!-- Mushaf, Tefsir ve Kitaplık -->
+    <string name="quran_font_small">Küçük</string>
+    <string name="quran_font_medium">Orta</string>
+    <string name="quran_font_large">Büyük</string>
+    <string name="quran_font_xlarge">Çok Büyük</string>
+    <string name="mushaf_title">Kur\'an-ı Kerim (Mushaf)</string>
+    <string name="mushaf_short_badge">604 Sayfa · Canlı</string>
+    <string name="mushaf_page_indicator_format">%1$d / %2$d</string>
+    <string name="mushaf_header_meta_format">%1$d. Cüz · Sayfa %2$d</string>
+    <string name="mushaf_paper_theme">Sayfa Teması</string>
+    <string name="mushaf_theme_cream">Krem Mushaf</string>
+    <string name="mushaf_theme_sepia">Sepya Kağıt</string>
+    <string name="mushaf_theme_night">Gece Modu</string>
+    <string name="mushaf_select_surah">Sureye Git</string>
+    <string name="mushaf_next_page">Sonraki Sayfa</string>
+    <string name="mushaf_prev_page">Önceki Sayfa</string>
+    <string name="mushaf_verse_ref_format">%1$s · %2$d. Ayet</string>
+    <string name="mushaf_listen_verse">Dinle</string>
+    <string name="mushaf_pause_verse">Duraklat</string>
+    <string name="mushaf_open_tefsir">Tefsiri Oku</string>
+    <string name="mushaf_open_book_btn">Mushaf\'ı Aç</string>
+    <string name="tefsir_title">Kur\'an Tefsiri</string>
+    <string name="tefsir_subtitle_elmalili">Elmalılı Hamdi Yazır</string>
+    <string name="tefsir_badge">114 Sure · Tefsir</string>
+    <string name="tefsir_open_diyanet">Diyanet\'te Aç</string>
+    <string name="said_nursi_author">Bediüzzaman Said Nursi</string>
+    <string name="book_chapters_format">%d Bölüm</string>
+    <string name="book_prev_chapter">Önceki Bölüm</string>
+    <string name="book_next_chapter">Sonraki Bölüm</string>
+    <string name="library_load_error">İçerik yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="home_continue_label">KALDIĞIN YERDEN DEVAM ET</string>
+    <string name="home_continue_mushaf_btn">Mushaf\'tan Devam Et</string>
+    <string name="home_continue_surah_btn">Sure Listesi</string>
+    <string name="home_continue_page_verse_format">Sayfa %1$d · %2$d. Ayet</string>
+    <string name="home_continue_book_format">Kitap: %1$s · %2$s</string>
+    <string name="home_library_title">Tefsir ve Dini Kitaplar</string>
+    <string name="home_library_swipe_hint">Yana Kaydır →</string>
 </resources>

@@ -221,70 +221,95 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_hero_glass_card"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:paddingHorizontal="@dimen/card_padding"
             android:paddingVertical="14dp">
 
-            <ImageView
-                android:layout_width="@dimen/icon_box_lg"
-                android:layout_height="@dimen/icon_box_lg"
-                android:background="@drawable/bg_hero_icon"
-                android:contentDescription="@null"
-                android:padding="11dp"
-                android:src="@drawable/ic_glass_nav_quran"
-                app:tint="@color/gold" />
-
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="12dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.04"
-                    android:text="@string/quran_continue_reading"
-                    android:textColor="@color/gold"
-                    android:textSize="@dimen/text_micro"
-                    android:textStyle="bold" />
+                <ImageView
+                    android:layout_width="@dimen/icon_box_lg"
+                    android:layout_height="@dimen/icon_box_lg"
+                    android:background="@drawable/bg_hero_icon"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_glass_nav_quran"
+                    app:tint="@color/gold" />
 
-                <TextView
-                    android:id="@+id/txt_last_surah_name"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Fatiha"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/text_title_lg"
-                    android:textStyle="bold" />
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/txt_last_surah_bismillah"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:alpha="0.82"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
-                    android:textColor="@color/white"
-                    android:textSize="@dimen/text_body_sm" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.04"
+                        android:text="@string/quran_continue_reading"
+                        android:textColor="@color/gold"
+                        android:textSize="@dimen/text_micro"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txt_last_surah_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Fatiha"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_title_lg"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txt_last_surah_bismillah"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:alpha="0.82"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_body_sm" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="@dimen/icon_box_sm"
+                    android:layout_height="@dimen/icon_box_sm"
+                    android:background="@drawable/bg_hero_icon"
+                    android:contentDescription="@null"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_forward_arrow"
+                    app:tint="@color/gold" />
 
             </LinearLayout>
 
-            <ImageView
-                android:layout_width="@dimen/icon_box_sm"
-                android:layout_height="@dimen/icon_box_sm"
-                android:background="@drawable/bg_hero_icon"
-                android:contentDescription="@null"
-                android:padding="8dp"
-                android:src="@drawable/ic_forward_arrow"
-                app:tint="@color/gold" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_open_mushaf"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/gold"
+                android:minHeight="40dp"
+                android:text="@string/mushaf_open_book_btn"
+                android:textAllCaps="false"
+                android:textColor="@color/deep_charcoal"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="20dp"
+                app:icon="@drawable/ic_book"
+                app:iconGravity="textStart"
+                app:iconSize="16dp"
+                app:iconTint="@color/deep_charcoal" />
 
         </LinearLayout>
 

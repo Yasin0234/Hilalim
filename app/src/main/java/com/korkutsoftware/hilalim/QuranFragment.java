@@ -101,6 +101,15 @@ public class QuranFragment extends Fragment {
             cardContinueReading.setOnClickListener(v -> openSurah(lastSurahId, lastSurahName, lastVerseId));
         }
 
+        View btnOpenMushaf = view.findViewById(R.id.btn_open_mushaf);
+        if (btnOpenMushaf != null) {
+            btnOpenMushaf.setOnClickListener(v -> {
+                if (getActivity() == null) return;
+                Intent intent = new Intent(getActivity(), MushafReaderActivity.class);
+                startActivity(intent);
+            });
+        }
+
         rv = view.findViewById(R.id.rv_surah);
         rv.setLayoutManager(new LinearLayoutManager(getContext()));
 

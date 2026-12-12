@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class QuranImportHelper {
 
     private static final String TAG = "QuranImportHelper";
-    private static final String KEY_IMPORTED = "quran_db_imported_v1";
+    private static final String KEY_IMPORTED = "quran_db_imported_v2";
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
     private static final AtomicBoolean IN_PROGRESS = new AtomicBoolean(false);
 
@@ -66,7 +66,7 @@ public class QuranImportHelper {
         Context appCtx = context.getApplicationContext();
         QuranDao dao = AppDatabase.getInstance(appCtx).quranDao();
 
-        if (isImported(appCtx) && dao.getVerseCount() > 6000) {
+        if (isImported(appCtx) && dao.getVerseCount() > 6000 && dao.getPagedVerseCount() > 6000) {
             return;
         }
 
@@ -89,11 +89,12 @@ public class QuranImportHelper {
                 if (surah.verses == null) continue;
                 for (JsonVerse verse : surah.verses) {
                     int juz = JuzHelper.getJuzForVerse(surah.surah_id, verse.id);
+                    int page = MushafPageHelper.getPageForVerse(appCtx, surah.surah_id, verse.id);
                     entities.add(new QuranVerseEntity(
                             surah.surah_id,
                             verse.id,
                             juz,
-                            0,
+                            page,
                             verse.ar != null ? verse.ar : "",
                             verse.tr != null ? verse.tr : ""
                     ));
