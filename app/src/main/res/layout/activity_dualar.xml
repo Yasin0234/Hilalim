@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface">
@@ -46,8 +47,9 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:tint="@color/gold" />
 
-            <!-- Sayfa Başlığı -->
+            <!-- Sayfa Başlığı (Kategori seçilince güncellenir) -->
             <TextView
+                android:id="@+id/txt_header_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="10dp"
@@ -84,7 +86,6 @@
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintWidth_max="@dimen/content_max_width">
 
-        <!-- Arama İkonu -->
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"
@@ -92,7 +93,6 @@
             android:src="@drawable/ic_search_rounded"
             app:tint="?attr/colorOnSurfaceVariant" />
 
-        <!-- Dua Arama Alanı -->
         <EditText
             android:id="@+id/et_search_dua"
             android:layout_width="0dp"
@@ -112,42 +112,38 @@
 
     </LinearLayout>
 
-    <!-- Yatay Kaydırılabilir Dua Kategorileri -->
-    <HorizontalScrollView
-        android:id="@+id/chips_scroll"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="@dimen/screen_padding_h"
-        android:scrollbars="none"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/search_container"
-        app:layout_constraintWidth_max="@dimen/content_max_width">
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chip_group_categories"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:selectionRequired="true"
-            app:singleLine="true"
-            app:singleSelection="true" />
-
-    </HorizontalScrollView>
+    <!-- 2 Sütunlu Kategori Grid -->
 
     <!-- Dualar Listesi -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_categories"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="7dp"
+        android:paddingBottom="@dimen/screen_bottom_pad"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/search_container"
+        app:layout_constraintVertical_bias="1.0"
+        app:layout_constraintWidth_max="@dimen/content_max_width"
+        tools:listitem="@layout/item_dua_category" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_dualar"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:clipToPadding="false"
         android:padding="@dimen/screen_padding_h"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/chips_scroll"
+        app:layout_constraintTop_toBottomOf="@id/search_container"
         app:layout_constraintWidth_max="@dimen/content_max_width" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1073,9 +1073,14 @@ public class HomeFragment extends Fragment implements QuranAudioService.AudioSta
             holder.viewBg.setBackground(bg);
 
             if (item.type == HomeLibraryItem.TYPE_MUSHAF) {
-                holder.imgIcon.setImageResource(R.drawable.ic_glass_nav_quran);
+                holder.imgIcon.setImageResource(R.drawable.ic_lib_mushaf);
+            } else if (item.type == HomeLibraryItem.TYPE_TEFSIR) {
+                holder.imgIcon.setImageResource(R.drawable.ic_lib_tefsir);
             } else {
-                holder.imgIcon.setImageResource(R.drawable.ic_book);
+                int iconRes = (item.colorTop == 0xFF3E2723 || item.colorTop == 0xFF3B2F18)
+                        ? R.drawable.ic_lib_kitap_kahve
+                        : R.drawable.ic_lib_kitap_mor;
+                holder.imgIcon.setImageResource(iconRes);
             }
 
             holder.itemView.setOnClickListener(v -> listener.onItemClick(item));

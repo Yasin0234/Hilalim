@@ -41,11 +41,11 @@
 
                 <ImageView
                     android:id="@+id/img_library_icon"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_book"
-                    app:tint="@color/gold" />
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_lib_mushaf" />
 
                 <Space
                     android:layout_width="0dp"
