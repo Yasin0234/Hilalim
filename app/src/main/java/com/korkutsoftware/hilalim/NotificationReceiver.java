@@ -23,16 +23,9 @@ public class NotificationReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent == null) return;
 
-        String action = intent.getAction();
-        if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
-            // Re-schedule prayer alarms and ongoing notification after device reboot or app update
-            AlarmHelper.rescheduleAlarmsFromCache(context);
-            PrayerWidgetProvider.updateAllWidgets(context);
-            return;
-        }
-
         String prayerKey = intent.getStringExtra("prayer_key");
         int typeIndex = intent.getIntExtra("type_index", AlarmHelper.TYPE_EXACT);
+        String scheduledTime = intent.getStringExtra("prayer_time");
 
         if (prayerKey != null) {
             if (typeIndex == AlarmHelper.TYPE_DND_START) {
@@ -40,7 +33,7 @@ public class NotificationReceiver extends BroadcastReceiver {
             } else if (typeIndex == AlarmHelper.TYPE_DND_END) {
                 DndHelper.restoreDndAfterPrayer(context);
             } else {
-                showNotification(context, prayerKey, typeIndex);
+                showNotification(context, prayerKey, typeIndex, scheduledTime);
             }
             // Ertesi günün alarmlarını yenile ve widget/çubuğu güncelle
             AlarmHelper.rescheduleAlarmsFromCache(context);
@@ -48,7 +41,7 @@ public class NotificationReceiver extends BroadcastReceiver {
         }
     }
 
-    private void showNotification(Context context, String prayerKey, int typeIndex) {
+    private void showNotification(Context context, String prayerKey, int typeIndex, String scheduledTime) {
         NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (notificationManager == null) return;
 
@@ -113,8 +106,10 @@ public class NotificationReceiver extends BroadcastReceiver {
                 && soundIndex != EzanPlayerService.SOUND_SILENT
                 && !"sunrise".equals(prayerKey);
 
-        String currentTimeStr = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-                .format(new java.util.Date());
+        String currentTimeStr = (scheduledTime != null && !scheduledTime.trim().isEmpty())
+                ? scheduledTime.trim()
+                : new java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
+                        .format(new java.util.Date());
 
         Intent openIntent;
         if (typeIndex == AlarmHelper.TYPE_EXACT) {

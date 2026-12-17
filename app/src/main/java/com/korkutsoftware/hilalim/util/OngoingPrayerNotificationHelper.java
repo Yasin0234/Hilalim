@@ -118,6 +118,7 @@ public class OngoingPrayerNotificationHelper {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .setSilent(true)
+                .setShowWhen(false)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setContentIntent(openPending)
                 .addAction(R.drawable.ic_settings_rounded, context.getString(R.string.nav_notifications), settingsPending);
@@ -141,6 +142,7 @@ public class OngoingPrayerNotificationHelper {
     private static int findNextPrayerIndex(String[] times) {
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.US);
         Calendar now = Calendar.getInstance();
+        long thresholdMs = now.getTimeInMillis() + 5000L;
         try {
             for (int i = 0; i < times.length; i++) {
                 if (times[i] == null || times[i].isEmpty()) continue;
@@ -149,7 +151,7 @@ public class OngoingPrayerNotificationHelper {
                 Calendar cal = Calendar.getInstance();
                 cal.setTime(parsed);
                 cal.set(now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH));
-                if (cal.after(now)) {
+                if (cal.getTimeInMillis() > thresholdMs) {
                     return i;
                 }
             }

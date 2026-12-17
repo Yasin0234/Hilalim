@@ -86,7 +86,23 @@ public class EzanPlayerService extends Service {
         currentPrayerName = prayerName;
         currentPrayerTime = prayerTime != null ? prayerTime : "";
 
-        startForeground(NOTIFICATION_ID, buildNotification(currentPrayerKey, currentPrayerName, currentPrayerTime));
+        try {
+            Notification notification = buildNotification(currentPrayerKey, currentPrayerName, currentPrayerTime);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                androidx.core.app.ServiceCompat.startForeground(
+                        this,
+                        NOTIFICATION_ID,
+                        notification,
+                        android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                );
+            } else {
+                startForeground(NOTIFICATION_ID, notification);
+            }
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Cannot start Ezan foreground service in current state", e);
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         startAudio();
         return START_NOT_STICKY;
     }

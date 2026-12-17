@@ -121,8 +121,12 @@ public class AlarmHelper {
                     long triggerMs = basePrayerTimeMs + offsetsMs[type];
 
                     // Bugünkü vakit geçtiyse yarının önbellek saatini kullan
+                    String scheduledPrayerTime = (times[i] != null) ? times[i] : "";
                     if (triggerMs <= nowMs) {
                         triggerMs = tomorrowPrayerTimeMs + offsetsMs[type];
+                        if (tomorrowTimes[i] != null && !tomorrowTimes[i].isEmpty()) {
+                            scheduledPrayerTime = tomorrowTimes[i];
+                        }
                     }
 
                     int requestCode = (i * 10) + type;
@@ -130,6 +134,7 @@ public class AlarmHelper {
                     Intent intent = new Intent(context, NotificationReceiver.class);
                     intent.putExtra("prayer_key", PRAYER_KEYS[i]);
                     intent.putExtra("type_index", type);
+                    intent.putExtra("prayer_time", scheduledPrayerTime);
 
                     PendingIntent pendingIntent = PendingIntent.getBroadcast(
                             context,

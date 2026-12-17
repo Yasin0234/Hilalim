@@ -9,3 +9,20 @@
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
 }
+
+# Keep Room entities/database constructors referenced reflectively
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep @androidx.room.Entity class * { *; }
+
+# Keep BroadcastReceivers and Services declared in manifest
+-keep public class com.korkutsoftware.hilalim.BootReceiver { *; }
+-keep public class com.korkutsoftware.hilalim.NotificationReceiver { *; }
+-keep public class com.korkutsoftware.hilalim.EzanPlayerService { *; }
+-keep public class com.korkutsoftware.hilalim.QuranAudioService { *; }
+
+# Ignore missing optional classes in Retrofit / OkHttp / osmdroid
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn retrofit2.**
+-dontwarn org.osmdroid.**
+-dontwarn javax.annotation.**
